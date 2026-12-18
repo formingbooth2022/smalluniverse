@@ -282,6 +282,34 @@ footer a{text-decoration:underline}
 <aside id="pn" role="dialog" aria-modal="true" aria-label="행사 상세"></aside>
 
 <script>
+const MEGU=['동대문','서대문','영등포','강남','강동','강북','강서','관악','광진','구로','금천','노원','도봉','동작','마포','서초','성동','성북','송파','양천','용산','은평','종로','중랑','중구'];
+const MEVGU=[[/예술의전당/,'서초'],[/세종문화회관|성균소극장|북촌창우극장|경복궁아트홀|대학로|혜화|아르코|마로니에/,'종로'],[/국립극장|남산국악당|명동|정동|서울시청|덕수궁/,'중구'],[/꿈의숲아트센터/,'강북'],[/어린이대공원|능동|나루아트센터|유니버설아트센터/,'광진'],[/롯데월드|샤롯데|올림픽공원|잠실/,'송파'],[/국립중앙박물관|블루스퀘어|한남/,'용산'],[/홍대|합정|상암|망원/,'마포'],[/광림아트센터|건설회관|코엑스|삼성동|선릉/,'강남'],[/서울라이티움|서울숲|성수/,'성동'],[/영산아트홀|여의도|문래/,'영등포'],[/마곡|LG아트센터 서울/,'강서'],[/천호/,'강동'],[/신림/,'관악'],[/노원|상계/,'노원'],
+[/링크아트센터|링크더스페이스|나인진홀|봄날아트홀|스케치홀|서연아트홀|유니플렉스|여행자극장|설렘아트홀|서울연극창작센터|레드루즈|라온씨어터|씨어터조이|도토리씨어터|아트포레스트|시윤아트홀|지즐소극장|예스24 ?스테이지|티오엠|예술가의 집|인사아트|아라아트|노화랑|국립현대미술관 서울|국립고궁박물관|서울공예박물관|구름아래소극장|브이씨어터|업스테이지|제이원 씨어터|더 씨어터|한바탕 소극장|동숭|R&J씨어터|씨어터 쿰|소극장 창덕궁|JCC 아트센터|드림아트센터|자유극장|아트원씨어터|대학로|두산아트센터|플러스씨어터|자유소극장|학전|굿씨어터|해오름|열린극장|소극장 혜화당/,'종로'],
+[/금호아트홀 연세|연세대학교|이화여자대학교|모두예술극장|신촌/,'서대문'],[/서강대|무신사 개러지/,'마포'],[/롯데콘서트홀/,'송파'],[/국립국악원|반포심산|국립중앙도서관|서초/,'서초'],
+[/명보아트홀|충무아트센터|서울시립미술관|CKL스테이지|정동극장/,'중구'],[/일신홀|후암스테이지|용산아트홀/,'용산'],[/KBS스포츠월드|KBS아레나/,'강서'],[/entry55|사당/,'동작'],
+[/석관동|국민대학교|미아리|NOL 서경스퀘어|서경대/,'성북'],[/서울대학교/,'관악'],[/뚝섬/,'광진'],[/김근태기념도서관|서울시립 사진미술관|창동/,'도봉'],[/서서울미술관/,'금천'],[/경운박물관|세우아트센터|압구정|청담|도산/,'강남'],
+[/안똔체홉|피카소소극장|연우소극장|선돌극장|미마지아트센터|민송아트홀|블라인드아트홀|정극장|보라 ?아트홀|초록씨어터|나온씨어터|파랑씨어터|극장 봄|코델아트홀|플랫폼74|JS아트홀|틴틴홀|하마씨어터|상명아트홀|루미나아트홀|올웨이즈 ?씨어터|제나아트홀|한성아트홀|콘텐츠박스|아스가르드|댕로홀|에이치씨어터|라온아트홀|컬쳐씨어터|뜻밖의 극장|et theatre|큐씨어터|SH아트홀|소극장 공유|명륜아트홀|아루또소극장|예그린씨어터|해피씨어터|비유아트홀|지인시어터|다케이씨어터|서울돈화문국악당|통의동|서울아트센터|옵신 스페이스|부암아트홀/,'종로'],
+[/삼일로창고극장|장충체육관|남산골한옥마을/,'중구'],[/산울림소극장|롤링홀|웨스트브릿지|성미산마을극장|상상마당 B4|연남스페이스|CJ아지트 광흥창|맥거핀 서교|채널 1969|클럽 프리버드/,'마포'],
+[/한전아트센터/,'서초'],[/GS아트센터|백암아트홀|한국문화의집|KOUS|상상마당 대치/,'강남'],[/현대카드 언더스테이지/,'용산'],[/예스24 라이브홀|세종대학교/,'광진'],
+[/삼청각|고려대학교/,'성북'],[/경희대학교|휘경/,'동대문'],[/KBS \[본관\]|KBS홀/,'영등포'],[/연희예술극장/,'서대문']];
+const MEZONE={'강북':'종로 중구 용산 성동 광진 동대문 중랑 성북 강북 도봉 노원','강서':'은평 서대문 마포 양천 강서 구로 금천 영등포','강남':'동작 관악 서초 강남','강동':'송파 강동'};
+const meGu=(c,v)=>{const t=((c||'')+' '+(v||'')).replace(/^서울\s*/,'');const g=MEGU.find(x=>t.includes(x))||(MEVGU.find(([r])=>r.test(t))||[])[1];return g||''};
+const meZone=(c,v)=>{const g=meGu(c,v);if(!g)return '';for(const z in MEZONE)if(MEZONE[z].split(' ').includes(g))return z;return ''};
+const MEGG='수원 고양 용인 성남 부천 화성 안산 남양주 안양 평택 시흥 파주 의정부 김포 광명 군포 하남 오산 이천 양주 안성 구리 포천 의왕 양평 여주 동두천 과천 가평 연천 광주'.split(' ');
+const meGg=(c,v)=>{const t=(c||'')+' '+(v||'');return MEGG.find(k=>t.includes(k))||''};
+const meRegOk=(key,r,c,v)=>{if(!key)return true;const[a,b]=key.split(':');if(r!==a)return false;if(!b)return true;if(a==='서울')return meZone(c,v)===b;if(a==='경기')return meGg(c,v)===b;return true};
+const meRegLabel=key=>{if(!key)return '전국';const[a,b]=key.split(':');return b?a+' '+b:a};
+const meFix=r=>/전남광주|광주·전남|^광주$|^전남$/.test(r||'')?'광주·전남':(r||'');
+function meRegOptions(list,first){/* list: [{r,c,v}] -> select html */
+ const cnt={},sz={},gc={};list.forEach(x=>{if(!x.r)return;cnt[x.r]=(cnt[x.r]||0)+1;if(x.r==='서울'){const z=meZone(x.c,x.v);if(z)sz[z]=(sz[z]||0)+1}if(x.r==='경기'){const k=meGg(x.c,x.v);if(k)gc[k]=(gc[k]||0)+1}});
+ const o=(v,t)=>`<option value="${v}">${t}</option>`;let h=o('',first||'전국');
+ if(cnt['서울'])h+=`<optgroup label="서울">${o('서울','서울 전체 ('+cnt['서울']+')')}${['강남','강북','강서','강동'].map(z=>o('서울:'+z,'서울 '+z+(sz[z]?' ('+sz[z]+')':''))).join('')}</optgroup>`;
+ if(cnt['경기'])h+=`<optgroup label="경기">${o('경기','경기 전체 ('+cnt['경기']+')')}${Object.keys(gc).sort((a,b)=>gc[b]-gc[a]||a.localeCompare(b,'ko')).map(k=>o('경기:'+k,'경기 '+k+' ('+gc[k]+')')).join('')}</optgroup>`;
+ const rest=Object.keys(cnt).filter(r=>r!=='서울'&&r!=='경기').sort((a,b)=>cnt[b]-cnt[a]);
+ if(rest.length)h+=`<optgroup label="그 밖의 지역">${rest.map(r=>o(r,r+' ('+cnt[r]+')')).join('')}</optgroup>`;return h}
+
+</script>
+<script>
 (function(){
 const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
 const S=(cx,cy,R,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1))}return 'M'+p.join('L')+'z'};
@@ -369,7 +397,7 @@ function poster(e,cls='ph'){const k=((e.kind&&e.kind!=='관람')?`<span class="k
  const c='c'+(1+[...e.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3);
  return `<span class="${cls} np ${c}"><span class="npi">${svgI(iconOf(e))}</span><b>${esc(e.n)}</b><i>${esc(e.g)} · ${esc(e.c||e.r||'')}</i>${k}</span>`}
 let D,ALL,BY={},age='',cat='전체',shown=40,MINE=false,SAT=false,reg='';
-const inReg=e=>!reg||!e.r||e.r===reg;
+const inReg=e=>!reg||!e.r||(typeof meRegOk==='function'?meRegOk(reg,e.r,e.c,e.v):e.r===reg);
 const GU='강남 강동 강북 강서 관악 광진 구로 금천 노원 도봉 동대문 동작 마포 서대문 서초 성동 성북 송파 양천 영등포 용산 은평 종로 중랑'.split(' ');
 const VGU=[[/예술의전당/,'서초'],[/세종문화회관|성균소극장|북촌창우극장|경복궁아트홀|대학로|혜화/,'종로'],[/국립극장|남산국악당|명동/,'중구'],[/꿈의숲아트센터/,'강북'],[/어린이대공원|능동 어린이회관|나루아트센터/,'광진'],[/롯데월드|샤롯데/,'송파'],[/국립중앙박물관/,'용산'],[/홍대|합정/,'마포'],[/광림아트센터|건설회관/,'강남'],[/서울라이티움/,'성동'],[/영산아트홀/,'영등포']];
 const areaOf=e=>{if(!e.c)return '';if(e.c!=='서울')return e.c;const v=e.v||'';const g=GU.find(x=>v.includes(x))||(VGU.find(([r])=>r.test(v))||[])[1];return g?'서울 '+g:''};
@@ -402,7 +430,7 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  document.getElementById('ages').innerHTML='<span class="lb">우리 아이</span>'+[['','전체'],['a0','영유아 0–4세'],['a1','유치 5–7세'],['a2','초등'],['a3','중학']].map(([k,l])=>`<button class="chip" data-age="${k}" aria-pressed="${k===''}">${l}</button>`).join('');
  try{const q=new URLSearchParams(location.search);if(q.has('reg'))localStorage.setItem('su_reg',q.get('reg'));if(q.has('age'))localStorage.setItem('su_age',q.get('age'))}catch(_){}
  {const cnt={};ALL.forEach(e=>{if(e.r)cnt[e.r]=(cnt[e.r]||0)+1});const rs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
-  try{const sr=localStorage.getItem('su_reg');if(sr&&cnt[sr])reg=sr}catch(_){}
+  try{const sr=localStorage.getItem('su_reg');if(sr&&(cnt[sr]||(sr.includes(':')&&cnt[sr.split(':')[0]])))reg=sr}catch(_){}
   document.getElementById('ages').insertAdjacentHTML('beforebegin',`<div class="regrow"><span class="lb">우리 동네</span><select id="myReg" class="myreg" aria-label="우리 동네">${['<option value="">전국</option>',...rs.map(r=>`<option value="${esc(r)}"${r===reg?' selected':''}>${esc(r)} (${cnt[r]})</option>`)].join('')}</select><small>고르면 이번 주 카드·신청·마감이 그 지역만 보여요</small></div>`);}
  try{(JSON.parse(localStorage.getItem(svKey()))||[]).forEach(i=>{if(BY[i])SV.add(i)})}catch(_){};svSync();
  try{const sv=localStorage.getItem('su_age');if(sv!==null&&['','a0','a1','a2','a3'].includes(sv)){age=sv;document.querySelectorAll('[data-age]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.age===age))}}catch(_){}
@@ -427,7 +455,7 @@ function drawEnds(){const d=D;const sat=d.date,sun=new Date(new Date(sat+'T00:00
  const ends=ALL.filter(e=>e.kind==='관람'&&inReg(e)&&e.ed&&e.sd<e.ed&&(e.ed===sat||e.ed===sun)).sort((x,y)=>x.ed.localeCompare(y.ed));
  document.getElementById('endl').innerHTML=ends.map(e=>`<button class="er" data-e="${esc(e.id)}"><em>${md(e.ed)} 끝</em><b>${esc(e.n)}</b><span>${esc(e.c||e.r)} · ${esc(e.v)}</span><span class="p">${esc(won(e))} →</span></button>`).join('')||'<p class="empty">이번 주말에 끝나는 곳이 없어요.</p>';}
  if(reg){document.getElementById('rg').value=reg;drawAll()}
- window.__su={drawGrid,drawAp,drawEnds};
+ window.__su={drawGrid,drawAp,drawEnds,drawAll,get D(){return D},get ALL(){return ALL},get age(){return age},get reg(){return reg},setReg(v){reg=v;try{localStorage.setItem('su_reg',v)}catch(_){}const m=document.getElementById('myReg');if(m)m.value=v.includes(':')?'':v;const rg=document.getElementById('rg');if(rg)rg.value='';drawGrid();drawAp();drawEnds();drawAll()}};
  if(location.hash.startsWith('#e='))openE(decodeURIComponent(location.hash.slice(3)));
 }
 function card(e,i){return `<button class="cd" data-e="${esc(e.id)}">${poster(e)}<span class="hd"><em>${String(i+1).padStart(2,'0')}</em><span>${esc(e.g)}</span></span><b class="tt">${esc(e.n)}</b><span class="hl">${esc(e.h||'')}</span><span class="ag">${e.agel.map(a=>`<i>${esc(a)}</i>`).join('')}</span><span class="bt"><span>${esc(e.c||e.r||'')}</span><span${e.free?' class="fr"':''}>${esc(won(e))}</span></span></button>`}
@@ -435,7 +463,7 @@ function drawGrid(){const L=D.ev.filter(e=>(!age||e.ages.includes(age))&&inReg(e
 function resetAll(){try{document.getElementById('q').value='';for(const id of['rg','ag2','pr','tm']){const e=document.getElementById(id);if(e)e.value=''}cat='전체';MINE=false;SAT=false;document.querySelectorAll('#gch [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat==='전체'));document.querySelectorAll('#satB,#mineB').forEach(b=>b.setAttribute('aria-pressed','false'));drawAll()}catch(_){}}
 function filt(){const q=document.getElementById('q').value.trim().toLowerCase(),rg=document.getElementById('rg').value,a2=document.getElementById('ag2').value,pr=document.getElementById('pr').value,tm=document.getElementById('tm').value;
  const inTm=e=>(e.t||[]).some(x=>{const h=+String(x).slice(0,2);return tm==='am'?h<12:tm==='pm'?(h>=12&&h<17):h>=17});
- return ALL.filter(e=>(!tm||inTm(e))&&(!MINE||SV.has(e.id))&&(!SAT||onSat(e))&&(cat==='전체'||e.g===cat)&&(!rg||e.r===rg)&&(!a2||e.ages.includes(a2))&&(!pr||(pr==='free'?(e.free||e.pm===0):(e.pm!=null&&e.pm<=(pr==='1m'?10000:30000))))&&(!q||[e.n,e.c,e.v,e.r].join(' ').toLowerCase().includes(q))).sort((x,y)=>(x.kind!=='관람')-(y.kind!=='관람')||(!!y.img)-(!!x.img)||x.n.localeCompare(y.n,'ko'))}
+ return ALL.filter(e=>(!tm||inTm(e))&&(!MINE||SV.has(e.id))&&(!SAT||onSat(e))&&(cat==='전체'||e.g===cat)&&(rg?e.r===rg:(!reg||typeof meRegOk!=='function'||meRegOk(reg,e.r,e.c,e.v)))&&(!a2||e.ages.includes(a2))&&(!pr||(pr==='free'?(e.free||e.pm===0):(e.pm!=null&&e.pm<=(pr==='1m'?10000:30000))))&&(!q||[e.n,e.c,e.v,e.r].join(' ').toLowerCase().includes(q))).sort((x,y)=>(x.kind!=='관람')-(y.kind!=='관람')||(!!y.img)-(!!x.img)||x.n.localeCompare(y.n,'ko'))}
 function drawAll(){const L=filt();{const sm=document.getElementById('sum');sm.textContent=`${L.length}곳`+(L.length?'':' · 조건을 바꿔 보세요');if(!L.length){const b=document.createElement('button');b.type='button';b.className='rsall';b.textContent='조건 모두 지우기';b.onclick=resetAll;sm.append(' ',b)}}
  document.getElementById('al').innerHTML=L.slice(0,shown).map((e,i)=>`<li><button class="row" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(e.n)}<small>${esc(e.g)} · ${esc(e.c||e.r||'')} ${esc(e.v||'')}${e.kind==='관람'&&(e.t||[]).length?`<span class="tmob"> · ${esc(e.t.join(', '))}</span>`:''}</small></b><span class="mono c3">${esc(e.a||e.agel.join('·'))}</span><span class="mono c4">${esc(e.kind==='참여·모집'?'신청 '+e.apply:((e.t||[]).join(', ')||period(e)))}</span><span class="pr">${esc(won(e))}</span></button></li>`).join('');
  document.getElementById('more').hidden=L.length<=shown}
@@ -470,5 +498,53 @@ function closeE(){if(!document.body.classList.contains('open'))return;document.b
 document.querySelector('[data-age-jump]').addEventListener('click',()=>setTimeout(()=>document.querySelector('[data-age="a1"]')?.focus(),400));
 })();
 </script>
+<!-- 맞춤 막대(아이 나이+동네) -->
+<style>
+#me{position:relative;z-index:2;max-width:760px;margin:18px auto 0;padding:10px 12px;background:#fff;border:2px solid var(--k);border-radius:18px;text-align:left;scroll-margin-top:84px}
+#me .row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+#me .lb{flex:none;font-size:13.5px;font-weight:900;color:var(--k)}
+#me select{min-width:0;flex:1 1 auto;max-width:220px;height:38px;padding:0 26px 0 12px;border:1.5px solid var(--k);border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:14.5px;font-weight:800;color:var(--k);text-overflow:ellipsis}
+#me select.on{background-color:var(--a2);border-color:var(--a2);color:#fff}
+@media (max-width:480px){#me .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#me select{flex:1 1 0;max-width:none;font-size:14px;padding:0 24px 0 11px}}
+#me .rs{margin:8px 2px 0;font-size:13.5px;font-weight:700;color:var(--m)}
+#me .zero{margin-top:2px;padding:10px 12px;border:1.5px dashed var(--k);border-radius:12px;font-size:13.5px;line-height:1.5}#me .zero b{display:block;margin-bottom:2px}
+#me .nt{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.5}
+#me .lk,#gridEmpty .lk{font:inherit;font-weight:850;color:var(--k);background:none;border:0;border-bottom:2px solid var(--a2);padding:4px 0;margin-right:10px;cursor:pointer}
+#me .rs a{color:var(--k);font-weight:850;text-decoration:none;border-bottom:2px solid var(--a2);margin-right:10px;white-space:nowrap}
+body.me-on .regrow,body.me-on #ages,body.me-on #top .steps{display:none}
+</style>
+<script>
+(function(){let n=0;const t=setInterval(()=>{const S=window.__su;if(S&&S.D&&S.ALL){clearInterval(t);init(S)}else if(++n>100)clearInterval(t)},100);
+function init(S){try{const D=S.D,ALL=S.ALL;
+const AG=[['','모든 나이'],['a0','영유아 0–4세'],['a1','유치 5–7세'],['a2','초등'],['a3','중학']];
+const box=document.createElement('section');box.id='me';box.setAttribute('aria-label','우리 아이 맞춤');
+const sb=document.querySelector('#top .sb');sb?sb.after(box):document.getElementById('top').append(box);
+box.innerHTML=`<div class="row"><label class="lb" for="meA">우리 아이</label><select id="meA">${AG.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select><label class="lb" for="meR">동네</label><select id="meR">${meRegOptions(ALL)}</select></div><div class="rs"></div>`;
+const sa=box.querySelector('#meA'),sel=box.querySelector('#meR');
+let moved=false,ph=null;function lift(on){const top=document.getElementById('top');const els=['picks','grid','gridEmpty'].map(i=>document.getElementById(i)).filter(Boolean);
+ if(on&&!moved){if(!ph){ph=document.createComment('me');els[0].before(ph)}let at=top;els.forEach(e=>{at.after(e);at=e});moved=true}else if(!on&&moved){let at=ph;els.forEach(e=>{at.after(e);at=e});moved=false}}
+function draw(){const age=S.age,reg=S.reg,on=!!(age||reg);document.body.classList.toggle('me-on',on);lift(on);
+ sa.value=age||'';sa.classList.toggle('on',!!age);sel.value=reg||'';if(sel.value!==(reg||''))sel.value='';sel.classList.toggle('on',!!reg);
+ const okA=e=>!age||(e.ages||[]).includes(age),okR=e=>!reg||!e.r||meRegOk(reg,e.r,e.c,e.v),okR2=e=>!reg||meRegOk(reg,e.r,e.c,e.v);
+ const g=D.ev.filter(e=>okA(e)&&okR(e)).length,ap=ALL.filter(e=>e.kind!=='관람'&&okA(e)&&okR(e)).length,all=ALL.filter(e=>okA(e)&&okR2(e)).length;
+ const up=(reg||'').includes(':')?reg.split(':')[0]:'';const cnt=(a,r)=>ALL.filter(e=>(!a||(e.ages||[]).includes(a))&&(!r||meRegOk(r,e.r,e.c,e.v))).length;
+ const nUp=up?cnt(age,up):0,nNoAge=age?cnt('',reg):0;
+ const fb=[up&&nUp?`<button type="button" class="lk" data-me="up">${esc(up)} 전체 ${nUp}곳 보기</button>`:'',age&&nNoAge?`<button type="button" class="lk" data-me="noage">나이 빼고 ${nNoAge}곳 보기</button>`:''].join('');
+ let h=on?`<a href="#picks">추천 ${g}곳</a><a href="#apply">신청 ${ap}건</a><a href="#all">전체 ${all}곳</a>`:'나이와 동네를 고르면 이 페이지가 그 조건으로 다시 짜여요.';
+ if(on&&!all)h=`<div class="zero"><b>${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(x=>x[0]===age)[1]):''}에 맞는 곳이 이번 호에는 아직 없어요.</b>${fb||'<button type="button" class="lk" data-me="reset">조건 지우기</button>'}</div>`;
+ else if(on&&!g&&fb)h+=`<p class="nt">이 조건의 추천은 아직 없어요. ${fb}</p>`;
+ if(on&&reg&&reg.startsWith('서울:')){const unk=ALL.filter(e=>e.r==='서울'&&!meZone(e.c,e.v)&&(!age||(e.ages||[]).includes(age))).length;if(unk)h+=`<p class="nt">위치(구)를 확인하지 못한 서울 행사 ${unk}곳은 <button type="button" class="lk" data-me="up">서울 전체</button>에서 보여요.</p>`}
+ box.querySelector('.rs').innerHTML=h;
+ const ge=document.getElementById('gridEmpty');if(ge)ge.innerHTML=on?`이 조건에 맞는 추천이 이번 호에는 없어요. ${fb||'아래 \'이번 주 전체\'에서 더 찾아보세요.'}`:'이 나이에 맞는 곳이 이번 호에는 없어요. 아래 \'이번 주 전체\'에서 더 찾아보세요.'}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-me]');if(!b)return;ev.preventDefault();ev.stopPropagation();const m=b.dataset.me;
+ if(m==='up'){S.setReg((S.reg||'').split(':')[0]);draw()}
+ else if(m==='noage'||m==='reset'){sa.value='';sa.dispatchEvent(new Event('change'));if(m==='reset'){S.setReg('');draw()}}},true);
+sa.addEventListener('change',ev=>{ev.stopPropagation();const v=sa.value;const ab=document.querySelector(`#ages [data-age="${v}"]`);if(ab)ab.click();const ag2=document.getElementById('ag2');if(ag2){ag2.value=v;ag2.dispatchEvent(new Event('change',{bubbles:true}))}draw()});
+sel.addEventListener('change',ev=>{ev.stopPropagation();S.setReg(sel.value);draw()});
+document.addEventListener('click',ev=>{const j=ev.target.closest('[data-age-jump]');if(j){ev.preventDefault();ev.stopImmediatePropagation();box.scrollIntoView({behavior:'smooth',block:'start'})}},true);
+draw()}catch(err){console.error('su_me',err)}}})();
+</script>
+
 </body>
 </html>
