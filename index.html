@@ -220,7 +220,7 @@ footer a{text-decoration:underline}
 .er{grid-template-columns:72px 1fr;gap:4px 12px}.er span,.er .p{grid-column:2}.er b{font-size:16px}
 #pn{padding:14px 18px 50px}#pn h2{font-size:25px}
 }
-</style>
+.nxp{position:relative;z-index:2;display:table;margin:10px auto 0;font-size:14px;font-weight:800;color:inherit;text-decoration:none;border-bottom:2px solid var(--hi)}.nxp:hover{color:var(--hi)}</style>
 </head>
 <body>
 <header class="nav"><a class="wm" href="/">작은 우주<span>.</span></a>
@@ -377,11 +377,16 @@ const onSat=e=>e.kind!=='관람'||(!(e.sd&&e.sd>D.date)&&!(e.ed&&e.ed<D.date)&&!
 const svKey=()=>'su_save_'+(D?D.no:'');const svSave=()=>{try{localStorage.setItem(svKey(),JSON.stringify([...SV]))}catch(_){}};
 function svSync(){const n=SV.size;document.querySelectorAll('#mineB b').forEach(b=>b.textContent=n);const w=document.getElementById('calAll');if(w){w.hidden=!n;document.getElementById('calAllB').textContent=`내 주말 ${n}곳 캘린더로 받기`}
  const sb=document.querySelector('#pn .sv');if(sb){const on=SV.has(sb.dataset.id);sb.setAttribute('aria-pressed',on);sb.textContent=on?'내 주말에서 빼기':'내 주말에 담기'}}
+function nextLink(I,no){try{const L=(I.issues||[]).filter(x=>x.ev>0).sort((a,b)=>a.date<b.date?-1:1);const i=L.findIndex(x=>x.no===no);const m=document.querySelector('#top .ml');if(!m)return;
+ const a=document.createElement('a');a.className='nxp';
+ if(i>=0&&i<L.length-1){const n=L[i+1],d=n.date.split('-');a.href='?no='+n.no;a.textContent=`다음 주 ${n.no} (${+d[1]}.${+d[2]}) 미리 보기 →`}
+ else if(i>0&&new URLSearchParams(location.search).get('no')){a.href='./';a.textContent='← 이번 주 호로'}else return;
+ m.insertAdjacentElement('afterend',a)}catch(_){}}
 function pickIssue(I){try{const q=new URLSearchParams(location.search).get('no');const L=(I.issues||[]).filter(x=>x.ev>0);if(q&&L.some(x=>x.no===q))return q;
  const k=new Date(Date.now()+9*3600e3);k.setUTCDate(k.getUTCDate()-1);const t=k.toISOString().slice(0,10);
  const n=L.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0];return n?n.no:(L.length?L[L.length-1].no:I.current)}catch(_){return I.current}}
 Promise.all(['issues','feed'].map(f=>fetch(`data/${f}.json`).then(r=>r.json()))).then(([I,F])=>{
- const no=pickIssue(I);return Promise.all([fetch(`data/${no}.json`).then(r=>r.json()),fetch(`data/all_${no}.json`).then(r=>r.json())]).then(([d,a])=>boot(I,F,d,a))});
+ const no=pickIssue(I);return Promise.all([fetch(`data/${no}.json`).then(r=>r.json()),fetch(`data/all_${no}.json`).then(r=>r.json())]).then(([d,a])=>{boot(I,F,d,a);nextLink(I,no)})});
 function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>BY[e.id]={...BY[e.id],...e});
  const dt=new Date(d.date+'T00:00:00');document.getElementById('issNo').textContent=d.no;document.getElementById('issDate').textContent=`${dt.getFullYear()}. ${dt.getMonth()+1}. ${dt.getDate()}. SAT`;
  // 새 소식
