@@ -220,7 +220,7 @@ footer a{text-decoration:underline}
 .er{grid-template-columns:72px 1fr;gap:4px 12px}.er span,.er .p{grid-column:2}.er b{font-size:16px}
 #pn{padding:14px 18px 50px}#pn h2{font-size:25px}
 }
-.nxp{position:relative;z-index:2;display:table;margin:10px auto 0;font-size:14px;font-weight:800;color:inherit;text-decoration:none;border-bottom:2px solid var(--hi)}.nxp:hover{color:var(--hi)}.nw.noimg{grid-template-columns:1fr}.rsall{margin-left:8px;padding:4px 12px;border:1.5px solid currentColor;border-radius:99px;background:#fff;font-weight:800;font-size:13px;cursor:pointer}</style>
+.nxp{position:relative;z-index:2;display:table;margin:10px auto 0;font-size:14px;font-weight:800;color:inherit;text-decoration:none;border-bottom:2px solid var(--hi)}.nxp:hover{color:var(--hi)}.nw.noimg{grid-template-columns:1fr}.rsall{margin-left:8px;padding:4px 12px;border:1.5px solid currentColor;border-radius:99px;background:#fff;font-weight:800;font-size:13px;cursor:pointer}@media(min-width:601px) and (max-width:1259px){.spr{height:auto;padding:96px 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:84px 18px}.spr .hd2{position:static;width:auto;text-align:left;grid-column:1/-1;order:-1;margin-bottom:0}.spr .it{position:relative;left:auto!important;top:auto!important;width:auto}.spr .it .n{font-size:56px;top:-52px}}</style>
 </head>
 <body>
 <header class="nav"><a class="wm" href="/">작은 우주<span>.</span></a>
@@ -449,7 +449,7 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  document.getElementById('allN').textContent=ALL.length;
  drawAll();
  // 마감
- drawEnds();function drawNl(){try{const r=document.getElementById('nlReg'),a=document.getElementById('nlAge');if(!r)return;const rv=localStorage.getItem('su_reg')||'';r.textContent=rv?rv+' 기준':'지역 미선택';const on=[...document.querySelectorAll('.ages button[aria-pressed="true"]')].map(b=>b.textContent.trim()).filter(t=>t!=='전체');a.textContent=on.length?on.join('·'):'나이 미선택'}catch(_){}}
+ drawEnds();function drawNl(){try{const r=document.getElementById('nlReg'),a=document.getElementById('nlAge');if(!r)return;const rv=localStorage.getItem('su_reg')||'';r.textContent=rv?(typeof meRegLabel==='function'?meRegLabel(rv):rv)+' 기준':'지역 미선택';const on=[...document.querySelectorAll('.ages button[aria-pressed="true"]')].map(b=>b.textContent.trim()).filter(t=>t!=='전체');a.textContent=on.length?on.join('·'):'나이 미선택'}catch(_){}}
 document.addEventListener('click',()=>setTimeout(drawNl,0));document.addEventListener('change',()=>setTimeout(drawNl,0));setTimeout(drawNl,300);
 function drawEnds(){const d=D;const sat=d.date,sun=new Date(new Date(sat+'T00:00:00').getTime()+864e5).toISOString().slice(0,10);
  const ends=ALL.filter(e=>e.kind==='관람'&&inReg(e)&&e.ed&&e.sd<e.ed&&(e.ed===sat||e.ed===sun)).sort((x,y)=>x.ed.localeCompare(y.ed));
@@ -512,6 +512,18 @@ document.querySelector('[data-age-jump]').addEventListener('click',()=>setTimeou
 #me .lk,#gridEmpty .lk{font:inherit;font-weight:850;color:var(--k);background:none;border:0;border-bottom:2px solid var(--a2);padding:4px 0;margin-right:10px;cursor:pointer}
 #me .rs a{color:var(--k);font-weight:850;text-decoration:none;border-bottom:2px solid var(--a2);margin-right:10px;white-space:nowrap}
 body.me-on .regrow,body.me-on #ages,body.me-on #top .steps{display:none}
+
+body.me-on #tick,body.me-on #top .tl,body.me-on #top .sb,body.me-on #top .fl,body.me-on #nums,body.me-on #spr,body.me-on .sec:has(+#nums),body.me-on .sn{display:none!important}
+body.me-on #top{padding-bottom:8px;min-height:0}
+body.me-on #rg,body.me-on #ag2{display:none!important}
+.me-hide{display:none!important}
+#myh{max-width:1100px;margin:0 auto;padding:22px var(--px,18px) 4px}
+#myh .mk{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--m,#6f6f6f)}
+#myh h2{margin:0;font-size:clamp(26px,6vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.12;word-break:keep-all}
+#myh .ms{margin:8px 0 0;font-size:15px;color:var(--m,#6f6f6f)}#myh .ms b{color:var(--k,#171717)}
+#myh .mlk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0}
+#myh .mlk a,#myh .lk{font:inherit;font-size:14.5px;font-weight:850;color:var(--k,#171717);text-decoration:none;border-bottom:2px solid var(--a2,#EF7D3C);padding:6px 0;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+#myh .lk{color:var(--m,#6f6f6f);border-bottom-color:#bbb}
 </style>
 <script>
 (function(){let n=0;const t=setInterval(()=>{const S=window.__su;if(S&&S.D&&S.ALL){clearInterval(t);init(S)}else if(++n>100)clearInterval(t)},100);
@@ -521,9 +533,33 @@ const box=document.createElement('section');box.id='me';box.setAttribute('aria-l
 const sb=document.querySelector('#top .sb');sb?sb.after(box):document.getElementById('top').append(box);
 box.innerHTML=`<div class="row"><label class="lb" for="meA">우리 아이</label><select id="meA">${AG.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select><label class="lb" for="meR">동네</label><select id="meR">${meRegOptions(ALL)}</select></div><div class="rs"></div>`;
 const sa=box.querySelector('#meA'),sel=box.querySelector('#meR');
-let moved=false,ph=null;function lift(on){const top=document.getElementById('top');const els=['picks','grid','gridEmpty'].map(i=>document.getElementById(i)).filter(Boolean);
- if(on&&!moved){if(!ph){ph=document.createComment('me');els[0].before(ph)}let at=top;els.forEach(e=>{at.after(e);at=e});moved=true}else if(!on&&moved){let at=ph;els.forEach(e=>{at.after(e);at=e});moved=false}}
-function draw(){const age=S.age,reg=S.reg,on=!!(age||reg);document.body.classList.toggle('me-on',on);lift(on);
+/* 맞춤일 때 페이지 순서: 맞춤 머리 → 이 동네 기사 → 추천 → 에디터 → 신청 → 전체 → 마지막 주말 */
+const $i=id=>document.getElementById(id);
+const secOf=el=>el&&el.previousElementSibling&&el.previousElementSibling.classList.contains('sec')?el.previousElementSibling:null;
+const GROUPS=[[ 'news',$i('newsBox')],['picks',$i('ages'),$i('grid'),$i('gridEmpty')],[secOf($i('pkl')),$i('pkl')],['apply',$i('apl')],['all',...(()=>{const a=$i('all');const r=[];let n=a&&a.nextElementSibling;while(n&&!(n.classList.contains('sec'))){r.push(n);n=n.nextElementSibling}return r})()],[secOf($i('endl')),$i('endl')]].map(g=>g.map(x=>typeof x==='string'?$i(x):x).filter(Boolean));
+const ORDER=GROUPS.flat();const PH=ORDER.map(n=>{const c=document.createComment('me');n.before(c);return c});
+const head=document.createElement('div');head.id='myh';
+let moved=false;function lift(on){const top=$i('top');
+ if(on&&!moved){let at=top;at.after(head);at=head;ORDER.forEach(e=>{at.after(e);at=e});moved=true}
+ else if(!on&&moved){ORDER.forEach((e,k)=>PH[k].after(e));head.remove();moved=false}}
+/* 기사: 관련 행사(지역·나이)로 맞는 것만 */
+let ARTS=null;const byId={};ALL.forEach(e=>{byId[e.id]=e});const NB=$i('newsBox');let NB0=null;
+fetch('data/feed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).then(f=>{const items=f.items||[];const nos=[...new Set(items.map(x=>x.no))];
+ return Promise.all(nos.map(no=>fetch('data/'+no+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(ds=>{const ISS={};ds.forEach((d,k)=>{if(d)ISS[nos[k]]=d});
+  ARTS=items.map(x=>{const d=ISS[x.no];const a=d&&(d.art||[]).find(y=>y.id===x.aid)||{};return {...x,ids:a.ids||[],txt:[x.t,x.d,...(a.info||[])].join(' ')}});draw()})}).catch(()=>{ARTS=[]});
+const regWords=r=>{if(!r)return[];const[a,b]=r.split(':');if(!b)return a==='광주·전남'?['광주','전남']:[a];if(a==='서울')return MEZONE[b].split(' ').map(g=>g+'구');return[b]};
+function artOk(x,age,reg){const rel=(x.ids||[]).map(id=>byId[id]||byId[String(id).split('@')[0]]).filter(Boolean);
+ if(rel.length&&x.aid!=='cover')return rel.some(e=>(!age||(e.ages||[]).includes(age))&&(!reg||meRegOk(reg,e.r,e.c,e.v)));
+ if(!reg)return true;return regWords(reg).some(w=>(x.txt||'').includes(w))||(rel.length&&rel.some(e=>meRegOk(reg,e.r,e.c,e.v)))}
+function news(on,age,reg){if(!NB)return 0;if(NB0===null)NB0=NB.innerHTML;if(!on){NB.innerHTML=NB0;return 0}if(!ARTS){return 0}
+ const L=ARTS.filter(x=>artOk(x,age,reg));
+ NB.innerHTML=L.length?L.slice(0,6).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join(''):`<p class="empty">이번 주에는 ${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(a=>a[0]===age)[1]):''}에 맞는 기사가 아직 없어요. 새 기사가 나오면 여기에 먼저 보여 드려요.</p>`;return L.length}
+/* 나이·동네로 목록 거르기(신청·에디터·마지막 주말) */
+function sieve(on,age,reg){const ok=e=>!e||((!age||(e.ages||[]).includes(age))&&(!reg||!e.r||meRegOk(reg,e.r,e.c,e.v)));
+ [['apl','.ap'],['pkl','.pkn'],['endl','.er']].forEach(([id,q])=>{const box2=$i(id);if(!box2)return;let n=0;box2.querySelectorAll(q).forEach(b=>{const h=on&&!ok(byId[b.dataset.e]);b.classList.toggle('me-hide',h);if(!h)n++});
+  let em=box2.querySelector('.me-empty');if(on&&!n&&box2.querySelector(q)){if(!em){em=document.createElement('p');em.className='empty me-empty';box2.append(em)}em.textContent='이 나이·동네에 맞는 곳이 이번 호에는 없어요.';em.hidden=false}else if(em)em.hidden=true;
+  const sc=secOf(box2);if(sc&&id==='pkl'){sc.classList.toggle('me-hide',on&&!n);box2.classList.toggle('me-hide',on&&!n)}})}
+function draw(){const age=S.age,reg=S.reg,on=!!(age||reg);document.body.classList.toggle('me-on',on);lift(on);const nn=news(on,age,reg);sieve(on,age,reg);setTimeout(()=>{const an=$i('allN');if(an){if(an.dataset.t0===undefined)an.dataset.t0=an.textContent;const sm=$i('sum');an.textContent=on&&sm?(sm.textContent.match(/^\d+/)||[an.dataset.t0])[0]:an.dataset.t0}},0);
  sa.value=age||'';sa.classList.toggle('on',!!age);sel.value=reg||'';if(sel.value!==(reg||''))sel.value='';sel.classList.toggle('on',!!reg);
  const okA=e=>!age||(e.ages||[]).includes(age),okR=e=>!reg||!e.r||meRegOk(reg,e.r,e.c,e.v),okR2=e=>!reg||meRegOk(reg,e.r,e.c,e.v);
  const g=D.ev.filter(e=>okA(e)&&okR(e)).length,ap=ALL.filter(e=>e.kind!=='관람'&&okA(e)&&okR(e)).length,all=ALL.filter(e=>okA(e)&&okR2(e)).length;
@@ -534,7 +570,8 @@ function draw(){const age=S.age,reg=S.reg,on=!!(age||reg);document.body.classLis
  if(on&&!all)h=`<div class="zero"><b>${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(x=>x[0]===age)[1]):''}에 맞는 곳이 이번 호에는 아직 없어요.</b>${fb||'<button type="button" class="lk" data-me="reset">조건 지우기</button>'}</div>`;
  else if(on&&!g&&fb)h+=`<p class="nt">이 조건의 추천은 아직 없어요. ${fb}</p>`;
  if(on&&reg&&reg.startsWith('서울:')){const unk=ALL.filter(e=>e.r==='서울'&&!meZone(e.c,e.v)&&(!age||(e.ages||[]).includes(age))).length;if(unk)h+=`<p class="nt">위치(구)를 확인하지 못한 서울 행사 ${unk}곳은 <button type="button" class="lk" data-me="up">서울 전체</button>에서 보여요.</p>`}
- box.querySelector('.rs').innerHTML=h;
+ box.querySelector('.rs').innerHTML=on?(all?'':h.replace(/^<a[\s\S]*?<\/a><a[\s\S]*?<\/a><a[\s\S]*?<\/a>/,'')):h;
+ head.innerHTML=on?`<p class="mk">우리 아이 맞춤 · ${esc(D.no||'')}</p><h2>${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(x=>x[0]===age)[1]):''}</h2><p class="ms">이번 주 <b>${all}</b>곳 · 추천 <b>${g}</b> · 신청 <b>${ap}</b>${ARTS?` · 기사 <b>${nn}</b>`:''}</p><p class="mlk"><a href="#news">기사</a><a href="#picks">추천</a><a href="#apply">신청</a><a href="#all">전체</a><button type="button" class="lk" data-me="reset">맞춤 해제</button></p>`:'';
  const ge=document.getElementById('gridEmpty');if(ge)ge.innerHTML=on?`이 조건에 맞는 추천이 이번 호에는 없어요. ${fb||'아래 \'이번 주 전체\'에서 더 찾아보세요.'}`:'이 나이에 맞는 곳이 이번 호에는 없어요. 아래 \'이번 주 전체\'에서 더 찾아보세요.'}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-me]');if(!b)return;ev.preventDefault();ev.stopPropagation();const m=b.dataset.me;
