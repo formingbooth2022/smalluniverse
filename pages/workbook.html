@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>공연 다녀와서 활동지 | 작은 우주</title>
+<link rel="icon" href="../favicon-32.png">
+<style>
+:root{--k:#171717;--m:#6f6f6f;--a:#F6C445;--a2:#EF7D3C;--soft:#FBF8F1}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--k);background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid #ddd;background:var(--soft)}
+.bar a{color:var(--k);font-weight:900;text-decoration:none;margin-right:auto}.bar button{font:inherit;font-weight:800;border:1px solid var(--k);border-radius:999px;padding:7px 14px;background:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--k);color:#fff}.bar .pr{background:var(--a2);border-color:var(--a2);color:#fff}
+.sheet{max-width:760px;margin:18px auto;padding:28px 30px;border:1px solid #ddd}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:-.03em}.sub{margin:0 0 18px;color:var(--m);font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.f{border-bottom:2px solid var(--k);padding:6px 0;font-size:14px;font-weight:800}
+.box{border:2px solid var(--k);border-radius:14px;padding:12px 14px;margin-bottom:14px}.box h2{margin:0 0 8px;font-size:16px}
+.draw{height:240px}.lines{background:repeating-linear-gradient(#fff 0 33px,#bbb 33px 34px);height:136px}
+.faces{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:34px}.faces span{white-space:nowrap}.faces span{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700}
+.faces b{font-size:34px;font-weight:400}.stars{font-size:30px;letter-spacing:6px}
+.foot{font-size:11.5px;color:var(--m);margin-top:6px}
+.ko .older{display:none}.el .younger{display:none}
+@media print{.bar{display:none}.sheet{border:0;margin:0;max-width:none;padding:0}@page{size:A4;margin:14mm}}
+</style></head><body class="ko">
+<div class="bar"><a href="../index.html">작은 우주.</a><button type="button" data-v="ko" aria-pressed="true">유아(그리기)</button><button type="button" data-v="el" aria-pressed="false">초등(쓰기)</button><button type="button" class="pr" onclick="print()">인쇄하기</button></div>
+<main class="sheet">
+<h1 id="t">공연 다녀와서 활동지</h1><p class="sub">작은 우주 · 공연·전시를 보고 온 날 아이와 함께 채워 보세요</p>
+<div class="row"><div class="f">이름:</div><div class="f">다녀온 날:</div></div>
+<div class="box"><h2>가장 기억에 남는 장면을 그려 보세요</h2><div class="draw"></div></div>
+<div class="box younger"><h2>오늘 공연은 어땠나요? 동그라미 해 보세요</h2><div class="faces"><span><b>😄</b>신났어요</span><span><b>😮</b>놀랐어요</span><span><b>😢</b>슬펐어요</span><span><b>😨</b>무서웠어요</span><span><b>😴</b>졸렸어요</span></div></div>
+<div class="box younger"><h2>나오는 사람(인물)을 한 명 골라 이름을 써 보세요</h2><div class="lines" style="height:70px"></div></div>
+<div class="box older"><h2>누가 나왔나요? 가장 좋았던 인물과 그 이유</h2><div class="lines"></div></div>
+<div class="box older"><h2>내가 이야기를 바꾼다면 끝을 어떻게 바꾸고 싶나요?</h2><div class="lines"></div></div>
+<div class="box"><h2>별점을 칠해 보세요</h2><div class="stars">☆☆☆☆☆</div></div>
+<div class="box older"><h2>이 공연을 같이 보고 싶은 사람에게 한 줄 편지</h2><div class="lines" style="height:70px"></div></div>
+<p class="foot">smalluniverse.co.kr · 이 활동지는 자유롭게 인쇄해 쓰셔도 됩니다.</p>
+</main>
+<script>
+(function(){var p=new URLSearchParams(location.search).get('t');if(p){p=p.slice(0,60);document.getElementById('t').textContent='〈'+p+'〉 다녀와서';document.title='〈'+p+'〉 활동지 | 작은 우주'}
+document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){document.body.className=b.dataset.v;document.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})();
+</script></body></html>
