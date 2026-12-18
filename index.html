@@ -221,6 +221,9 @@ footer a{text-decoration:underline}
 #pn{padding:14px 18px 50px}#pn h2{font-size:25px}
 }
 .nxp{position:relative;z-index:2;display:table;margin:10px auto 0;font-size:14px;font-weight:800;color:inherit;text-decoration:none;border-bottom:2px solid var(--hi)}.nxp:hover{color:var(--hi)}.nw.noimg{grid-template-columns:1fr}.rsall{margin-left:8px;padding:4px 12px;border:1.5px solid currentColor;border-radius:99px;background:#fff;font-weight:800;font-size:13px;cursor:pointer}@media(min-width:601px) and (max-width:1259px){.spr{height:auto;padding:96px 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:84px 18px}.spr .hd2{position:static;width:auto;text-align:left;grid-column:1/-1;order:-1;margin-bottom:0}.spr .it{position:relative;left:auto!important;top:auto!important;width:auto}.spr .it .n{font-size:56px;top:-52px}}.wkb{display:inline-block;font-style:normal;font-size:11px;font-weight:700;margin-right:6px;padding:1px 6px;border-radius:9px;background:#eef1ff;color:#1f3cff;vertical-align:2px}.wkb.l{background:#fdecea;color:#c0392b}.wkb.s{background:#f1f1f1;color:#666}
+.clx{display:none!important}.clmore{display:block;margin:14px auto 0;border:1.5px solid #171717;background:#fff;border-radius:99px;padding:10px 22px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}.clmore:hover{background:#FFF3D3}
+.tt,.cd b,.ap b{overflow-wrap:anywhere}
+@media(max-width:600px){#top .steps{display:none}#spr .it:nth-of-type(n+3){display:none}}
 </style>
 </head>
 <body>
@@ -589,5 +592,18 @@ document.addEventListener('click',ev=>{const j=ev.target.closest('[data-age-jump
 draw()}catch(err){console.error('su_me',err)}}})();
 </script>
 
+<script>
+/* 긴 목록 접기: 보이는 항목 n개까지만, 나머지는 '더 보기' */
+(function(){const CL=[['apl',6,'신청 프로그램'],['grid',8,'추천'],['endl',8,'곳']];
+function clamp(id,n,lab){const el=document.getElementById(id);if(!el)return;let b=document.getElementById(id+'More');
+ const kids=[...el.children].filter(k=>!k.hidden&&!k.classList.contains('empty'));const lim=+(el.dataset.lim||n);
+ kids.forEach((k,i)=>k.classList.toggle('clx',i>=lim));const rest=kids.length-lim;
+ if(rest>0){if(!b){b=document.createElement('button');b.type='button';b.id=id+'More';b.className='clmore';b.onclick=()=>{el.dataset.lim=lim+(+b.dataset.step);clamp(id,n,lab)};el.after(b)}b.dataset.step=Math.max(n,12);b.hidden=false;b.textContent=`${Math.min(rest,Math.max(n,12))}개 더 보기 · 남은 ${rest}개`}else if(b)b.hidden=true}
+function all(){CL.forEach(c=>clamp(...c))}
+let t;const mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{mo.disconnect();all();obs()},60)});
+function obs(){CL.forEach(([id])=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:false,attributes:true,attributeFilter:['hidden','style'],subtree:true})})}
+document.addEventListener('DOMContentLoaded',()=>{all();obs()});setTimeout(()=>{all();obs()},800);
+document.addEventListener('change',e=>{if(e.target.closest('#me,#top,#regrow,#tools')){CL.forEach(([id])=>{const el=document.getElementById(id);if(el)delete el.dataset.lim})}},true);})();
+</script>
 </body>
 </html>
