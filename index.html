@@ -224,6 +224,15 @@ footer a{text-decoration:underline}
 .clx{display:none!important}.clmore{display:block;margin:14px auto 0;border:1.5px solid #171717;background:#fff;border-radius:99px;padding:10px 22px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}.clmore:hover{background:#FFF3D3}
 .tt,.cd b,.ap b{overflow-wrap:anywhere}
 @media(max-width:600px){#top .steps{display:none}#spr .it:nth-of-type(n+3){display:none}}
+.mlf{align-items:start}.mlform{display:grid;gap:12px;position:relative}.mlform .mll{display:grid;gap:5px;font-size:13.5px;font-weight:800}
+.mlform input[type=email],.mlform select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #171717;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.mlform .mli{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.mlform .mli legend{font-size:13.5px;font-weight:800;margin-bottom:6px;padding:0}
+.mlform .mli label{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid #0003;border-radius:99px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.mlform .mli label:has(input:checked){background:#171717;color:#fff;border-color:#171717}.mlform .mli input{accent-color:#171717}
+.mlform .mla{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#444}.mlform .mla input{margin-top:3px;flex:none}
+.mlform button{font:inherit;font-weight:900;font-size:16px;padding:13px 18px;border:0;border-radius:10px;background:#171717;color:#fff;cursor:pointer}.mlform button[disabled]{opacity:.5}
+.mlmsg{font-size:14px;font-weight:700;margin:0;min-height:1.2em}.mlmsg.err{color:#c0392b}.mln{font-size:13px!important}
+@media(max-width:760px){.mlf{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -275,7 +284,13 @@ footer a{text-decoration:underline}
 <div class="sec"><h2><span class="sn">06</span>이번 주말이 마지막</h2><p>LAST CALL</p></div>
 <div class="endl" id="endl"></div>
 
-<div class="nl"><div><h3>화요일에 미리, 이번 주말 아이와 갈 곳</h3><p>카카오톡 채널로 우리 동네·우리 아이 나이에 맞는 곳만 골라 보내 드릴 예정이에요. 주말 예매와 신청 마감 전에 챙길 수 있게 화요일에 보내요. 지금은 준비 중이에요.</p></div><div class="fm"><span id="nlReg">지역 미선택</span><span id="nlAge">나이 미선택</span><b>카카오톡 채널 준비 중</b></div></div>
+<div class="nl mlf" id="mail"><div><h3>매주 목요일, 우리 동네·우리 아이 나이에 맞는 곳만 메일로</h3><p>지역과 아이 나이를 고르면 이번 주말 갈 만한 공연·체험과 지금 신청 받는 프로그램을 골라 목요일 아침 8시에 보내 드려요. 무료예요.</p><p class="mln">카카오톡 채널(@작은우주)도 열었어요. 채널 대화방 맞춤 안내는 준비 중이에요.</p></div>
+<form class="mlform" novalidate><input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label class="mll">이메일<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label class="mll">지역<select name="reg"><option value="">전국</option><optgroup label="서울"><option value="서울">서울 전체</option><option value="서울:강남">서울 강남</option><option value="서울:강북">서울 강북</option><option value="서울:강서">서울 강서</option><option value="서울:강동">서울 강동</option></optgroup><optgroup label="경기"><option value="경기">경기 전체</option><option value="경기:고양">경기 고양</option><option value="경기:수원">경기 수원</option><option value="경기:성남">경기 성남</option><option value="경기:용인">경기 용인</option><option value="경기:부천">경기 부천</option><option value="경기:안산">경기 안산</option><option value="경기:안양">경기 안양</option><option value="경기:화성">경기 화성</option><option value="경기:남양주">경기 남양주</option><option value="경기:의정부">경기 의정부</option><option value="경기:파주">경기 파주</option><option value="경기:김포">경기 김포</option><option value="경기:평택">경기 평택</option><option value="경기:시흥">경기 시흥</option><option value="경기:하남">경기 하남</option><option value="경기:광명">경기 광명</option><option value="경기:군포">경기 군포</option><option value="경기:오산">경기 오산</option><option value="경기:이천">경기 이천</option><option value="경기:구리">경기 구리</option><option value="경기:과천">경기 과천</option><option value="경기:안성">경기 안성</option><option value="경기:양주">경기 양주</option><option value="경기:포천">경기 포천</option><option value="경기:여주">경기 여주</option><option value="경기:의왕">경기 의왕</option></optgroup><optgroup label="그 밖의 지역"><option>인천</option><option>부산</option><option>대구</option><option>광주·전남</option><option>대전</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>경북</option><option>경남</option><option>제주</option></optgroup></select></label>
+<fieldset class="mli"><legend>아이 나이 (여러 개 고를 수 있어요)</legend><label><input type="checkbox" name="i" value="a0"> 영유아 0–4세</label><label><input type="checkbox" name="i" value="a1"> 유치 5–7세</label><label><input type="checkbox" name="i" value="a2"> 초등</label><label><input type="checkbox" name="i" value="a3"> 중학</label></fieldset>
+<label class="mla"><input type="checkbox" name="agree" value="1" required> <span>개인정보(이메일·지역·아이 나이) 수집·이용과 주간 메일 수신에 동의해요. 목적: 맞춤 소식 발송 · 보관: 수신거부하면 바로 삭제 · 동의하지 않으면 메일을 받을 수 없어요. 만 14세 이상 보호자만 신청할 수 있어요. <a href="pages/privacy.html">개인정보처리방침</a></span></label>
+<button type="submit">무료로 받기</button><p class="mlmsg" role="status" aria-live="polite"></p></form></div>
 
 <footer><div><span class="w">작은 우주<span>.</span></span><p>영유아부터 중학생까지, 아이와 함께 갈 문화·배움·놀이 소식을 매주 골라 전하는 어린이 문화 신문</p></div>
 <div><b>매체 정보</b><p>제호 작은 우주 · 발행처 경험제작소 쿠키<br>인터넷신문 등록 준비 중 · 자매지 <a href="https://cultureindex.co.kr">컬처 인덱스</a></p>
@@ -605,5 +620,21 @@ function obs(){CL.forEach(([id])=>{const el=document.getElementById(id);if(el)mo
 document.addEventListener('DOMContentLoaded',()=>{all();obs()});setTimeout(()=>{all();obs()},800);
 document.addEventListener('change',e=>{if(e.target.closest('#me,#top,#regrow,#tools')){CL.forEach(([id])=>{const el=document.getElementById(id);if(el)delete el.dataset.lim})}},true);})();
 </script>
+<script>(function(){const API="https://script.google.com/macros/s/AKfycbzeWJqt5ZRUwgX99qivwj0VlpqiJzAUS-mc0qAHVWxn2qMWReLu5UHpyw1HNDTSUw0G/exec";const f=document.querySelector('.mlform');if(!f)return;const msg=f.querySelector('.mlmsg');
+const q=new URLSearchParams(location.search);
+function pre(){try{let reg=q.get('reg'),it=(q.get('age')||'').split(',').filter(Boolean);
+ if(!reg&&!it.length){try{const a=document.getElementById('meA'),r=document.getElementById('meR');if(r&&r.value)reg=r.value;if(a&&a.value)it=[a.value]}catch(_){}}
+ if(reg!=null&&[...f.reg.options].some(o=>o.value===reg))f.reg.value=reg;
+ f.querySelectorAll('[name=i]').forEach(c=>{if(it.length)c.checked=it.includes(c.value)})}catch(_){}}
+pre();document.addEventListener('change',e=>{if(e.target.closest('#me,#top,.me')&&!f.dataset.touched)setTimeout(pre,50)},true);f.addEventListener('change',()=>{f.dataset.touched=1});
+if(location.hash==='#mail')setTimeout(()=>document.getElementById('mail').scrollIntoView({block:'start'}),400);
+f.addEventListener('submit',async ev=>{ev.preventDefault();msg.className='mlmsg';
+ const em=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.textContent='이메일 주소를 다시 확인해 주세요.';msg.className='mlmsg err';return}
+ if(!f.agree.checked){msg.textContent='개인정보 수집·이용과 메일 수신에 동의해 주세요.';msg.className='mlmsg err';return}
+ if(!API){msg.textContent='메일 발송을 준비하고 있어요. 곧 열어요.';return}
+ const b=f.querySelector('button');b.disabled=true;msg.textContent='보내는 중…';
+ const body=new URLSearchParams({m:'su',email:em,reg:f.reg.value,i:[...f.querySelectorAll('[name=i]:checked')].map(c=>c.value).join(','),agree:'1',hp:f.hp.value});
+ try{const r=await fetch(API,{method:'POST',body});const j=await r.json();msg.textContent=j.msg||'확인 메일을 보냈어요.';msg.className='mlmsg'+(j.ok?'':' err');if(j.ok)f.reset(),pre()}
+ catch(_){msg.textContent='잠시 후 다시 시도해 주세요.';msg.className='mlmsg err'}finally{b.disabled=false}})})();</script>
 </body>
 </html>
