@@ -397,7 +397,7 @@ function afterHtml(e){const a=afterOf(e);if(!a)return '';const yt=q=>'https://ww
 
 const period=e=>e.sd&&e.ed&&e.sd!==e.ed?`${md(e.sd)} – ${md(e.ed)}`:(md(e.sd||e.ed)+(e.ed?'':' ~'));
 function poster(e,cls='ph'){const k=((e.kind&&e.kind!=='관람')?`<span class="kd${e.kind==='참여·모집'?' ap':''}">${esc(e.kind==='참여·모집'?'신청':e.kind)}</span>`:'')+(isOwn(e)?'<span class="own">자사 공연</span>':'');
- if(e.img)return `<span class="${cls}"><img src="${esc(e.img)}" alt="${esc(e.n)} 포스터">${k}</span>`;
+ if(e.img)return `<span class="${cls}"><img loading="lazy" decoding="async" src="${esc(e.img)}" alt="${esc(e.n)} 포스터">${k}</span>`;
  const c='c'+(1+[...e.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3);
  return `<span class="${cls} np ${c}"><span class="npi">${svgI(iconOf(e))}</span><b>${esc(e.n)}</b><i>${esc(e.g)} · ${esc(e.c||e.r||'')}</i>${k}</span>`}
 let D,ALL,BY={},age='',cat='전체',shown=40,MINE=false,SAT=false,reg='';
@@ -429,7 +429,7 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  // 커버 스프레드
  const cov=d.art.find(x=>x.id===d.cover)||d.art[0];const pos=[[30,110],[270,330],[30,570],[520,110],[540,520],[730,300],[1000,580]];
  const sp=d.ev.filter(e=>e.img).slice(0,7);
- document.getElementById('spr').innerHTML=sp.map((e,i)=>`<button class="it" style="left:${pos[i][0]}px;top:${pos[i][1]}px" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span><img src="${esc(e.img)}" alt=""><span class="cap"><b>${esc(e.n)}</b><span>${esc(e.c||e.r)} · ${esc((e.t||[]).join(', '))}</span></span></button>`).join('')+(cov?`<div class="hd2"><i>SPECIAL · ${esc(cov.s)}</i><h2>${esc(cov.t.replace(/^\[임시\]\s*/,''))}</h2><p>${esc(cov.d)}</p><a class="rd" href="news/${esc(d.no)}-${esc(cov.id)}.html">기사 읽기 →</a></div>`:'');
+ document.getElementById('spr').innerHTML=sp.map((e,i)=>`<button class="it" style="left:${pos[i][0]}px;top:${pos[i][1]}px" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span><img loading="lazy" decoding="async" src="${esc(e.img)}" alt=""><span class="cap"><b>${esc(e.n)}</b><span>${esc(e.c||e.r)} · ${esc((e.t||[]).join(', '))}</span></span></button>`).join('')+(cov?`<div class="hd2"><i>SPECIAL · ${esc(cov.s)}</i><h2>${esc(cov.t.replace(/^\[임시\]\s*/,''))}</h2><p>${esc(cov.d)}</p><a class="rd" href="news/${esc(d.no)}-${esc(cov.id)}.html">기사 읽기 →</a></div>`:'');
  // 나이 칩
  document.getElementById('ages').innerHTML='<span class="lb">우리 아이</span>'+[['','전체'],['a0','영유아 0–4세'],['a1','유치 5–7세'],['a2','초등'],['a3','중학']].map(([k,l])=>`<button class="chip" data-age="${k}" aria-pressed="${k===''}">${l}</button>`).join('');
  try{const q=new URLSearchParams(location.search);if(q.has('reg'))localStorage.setItem('su_reg',q.get('reg'));if(q.has('age'))localStorage.setItem('su_age',q.get('age'))}catch(_){}
@@ -445,7 +445,7 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  drawAp();function drawAp(){const ord={on:0,pre:1,q:2,end:3};const ap=ALL.filter(e=>e.kind==='참여·모집'&&inReg(e)).sort((x,y)=>(ord[(apInfo(x)||{}).cls]??2)-(ord[(apInfo(y)||{}).cls]??2)||(((apInfo(x)||{}).st||9e15)-((apInfo(y)||{}).st||9e15)));
  document.getElementById('apl').innerHTML=ap.map(e=>`<button class="ap" data-e="${esc(e.id)}"><span class="ai">${svgI(iconOf(e))}</span><i>${esc(e.g)} · ${esc(e.c||e.r)} · ${esc(e.agel.join('·'))}</i><b>${esc(e.n)}</b><span>${esc(period(e))}</span><span class="due">${apInfo(e)?`<em class="st ${apInfo(e).cls}">${esc(apInfo(e).lab)}</em>`:''}신청 ${esc(e.apply)}</span></button>`).join('')||'<p class="empty">이 동네에는 지금 신청 받는 프로그램이 없어요. 동네를 전국으로 바꿔 보세요.</p>';}
  // 기사
- const FI=[...F.items].sort((x,y)=>(y.aid===d.cover)-(x.aid===d.cover));document.getElementById('newsBox').innerHTML=FI.slice(0,5).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join('');
+ const FI=[...F.items].sort((x,y)=>(y.aid===d.cover)-(x.aid===d.cover));document.getElementById('newsBox').innerHTML=FI.slice(0,5).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join('');
  // 전체 목록 도구
  const cats=['전체','공연','전시','놀이·체험','축제·행사','배움·클래스','책·그림책','몸놀이·스포츠'];
  document.getElementById('gch').innerHTML=cats.filter(c=>c==='전체'||ALL.some(e=>e.g===c)).map(c=>`<button data-cat="${c}" aria-pressed="${c==='전체'}">${c}<sup>${c==='전체'?ALL.length:ALL.filter(e=>e.g===c).length}</sup></button>`).join('');
@@ -562,7 +562,7 @@ function artOk(x,age,reg){const rel=(x.ids||[]).map(id=>byId[id]||byId[String(id
  if(!reg)return true;return regWords(reg).some(w=>(x.txt||'').includes(w))||(rel.length&&rel.some(e=>meRegOk(reg,e.r,e.c,e.v)))}
 function news(on,age,reg){if(!NB)return 0;if(NB0===null)NB0=NB.innerHTML;if(!on){NB.innerHTML=NB0;return 0}if(!ARTS){return 0}
  const L=ARTS.filter(x=>artOk(x,age,reg));
- NB.innerHTML=L.length?L.slice(0,6).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join(''):`<p class="empty">이번 주에는 ${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(a=>a[0]===age)[1]):''}에 맞는 기사가 아직 없어요. 새 기사가 나오면 여기에 먼저 보여 드려요.</p>`;return L.length}
+ NB.innerHTML=L.length?L.slice(0,6).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join(''):`<p class="empty">이번 주에는 ${esc(meRegLabel(reg))}${age?' · '+esc(AG.find(a=>a[0]===age)[1]):''}에 맞는 기사가 아직 없어요. 새 기사가 나오면 여기에 먼저 보여 드려요.</p>`;return L.length}
 /* 나이·동네로 목록 거르기(신청·에디터·마지막 주말) */
 function sieve(on,age,reg){const ok=e=>!e||((!age||(e.ages||[]).includes(age))&&(!reg||!e.r||meRegOk(reg,e.r,e.c,e.v)));
  [['apl','.ap'],['pkl','.pkn'],['endl','.er']].forEach(([id,q])=>{const box2=$i(id);if(!box2)return;let n=0;box2.querySelectorAll(q).forEach(b=>{const h=on&&!ok(byId[b.dataset.e]);b.classList.toggle('me-hide',h);if(!h)n++});
