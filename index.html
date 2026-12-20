@@ -183,7 +183,7 @@ footer b{display:block;color:#fff;font-size:12px;letter-spacing:.14em;margin-bot
 footer a{text-decoration:underline}
 /* 상세 패널 */
 #shade{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
-#pn{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;z-index:41;overflow-y:auto;overflow-x:hidden;padding:18px 34px 60px;translate:100% 0;transition:translate .45s cubic-bezier(.2,.9,.2,1);visibility:hidden}
+#pn{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:41;overflow-y:auto;overflow-x:hidden;padding:18px 34px 60px;translate:100% 0;transition:translate .45s cubic-bezier(.2,.9,.2,1);visibility:hidden}
 .open #pn{translate:0;visibility:visible}.open #shade{opacity:1;pointer-events:auto}body.open{overflow:hidden}
 #pn .x{display:flex;margin-left:auto;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--k);border-radius:50%;font-size:20px;position:sticky;top:0;background:#fff;z-index:2}
 #pn .pp{position:relative;margin:4px 0 26px}#pn .pp img{width:100%;display:block;animation:rd .8s cubic-bezier(.65,0,.25,1) both}@keyframes rd{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
@@ -194,7 +194,7 @@ footer a{text-decoration:underline}
 #pn .h{font-weight:750;font-size:17px}#pn .b{margin:16px 0 20px;font-size:16.5px;line-height:1.8}
 #pn .why{margin:0 0 20px;padding:14px 16px;background:#FFF3D3;border-radius:10px;font-size:15px;line-height:1.7}#pn .why b{display:block;font-family:var(--mono);font-size:11.5px;color:var(--hi);margin-bottom:4px}
 #pn dl{display:grid;grid-template-columns:4.5em 1fr;gap:9px 14px;margin:0;padding:16px 0;border-top:2px solid var(--k);font-size:15.5px}#pn dt{font-weight:800}#pn dd{margin:0}
-#pn .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#pn .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#pn .acts .go{order:0}#pn .acts .cp{order:1}#pn .acts .sv{order:2}#pn .acts .cal{order:3}#pn .acts .sv:first-child~.cp{grid-column:1/-1}
 #pn .acts a,#pn .acts button{display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:800;border-radius:999px;font-size:15.5px}
 #pn .go{background:var(--a2);color:#fff}#pn .cp{border:1px solid var(--k)}
 #pn .nt{font-size:13px;color:var(--m);margin-top:14px;line-height:1.6}
