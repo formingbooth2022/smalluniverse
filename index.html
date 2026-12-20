@@ -444,6 +444,7 @@ function pickIssue(I){try{const q=new URLSearchParams(location.search).get('no')
  const n=L.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0];return n?n.no:(L.length?L[L.length-1].no:I.current)}catch(_){return I.current}}
 Promise.all(['issues','feed'].map(f=>fetch(`data/${f}.json`).then(r=>r.json()))).then(([I,F])=>{
  const no=pickIssue(I);return Promise.all([fetch(`data/${no}.json`).then(r=>r.json()),fetch(`data/all_${no}.json`).then(r=>r.json())]).then(([d,a])=>{boot(I,F,d,a);nextLink(I,no)})});
+const TD=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),PAST=e=>!!(e&&e.ed&&e.ed<TD);
 function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>BY[e.id]={...BY[e.id],...e});
  const dt=new Date(d.date+'T00:00:00');document.getElementById('issNo').textContent=d.no;document.getElementById('issDate').textContent=`${dt.getFullYear()}. ${dt.getMonth()+1}. ${dt.getDate()}. SAT`;
  // 새 소식
@@ -453,7 +454,7 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  document.getElementById('nums').innerHTML=[[ALL.length,'곳','이번 주 아이와 갈 곳',`공연 ${ALL.filter(e=>e.g==='공연').length} · 그 밖의 분야 ${ALL.length-ALL.filter(e=>e.g==='공연').length}`],[baby,'곳','36개월 아이도 함께','영유아 추천 기준'],[cheap,'곳','1만원 이하','가장 싼 좌석 기준, 무료 포함'],[apply,'건','신청 받는 프로그램','접수 중·접수 예정, 상시 예약 제외']].map(([n,u,l,s])=>`<div><b>${n}<small>${u}</small></b><span>${l}</span><i>${s}</i></div>`).join('');
  // 커버 스프레드
  const cov=d.art.find(x=>x.id===d.cover)||d.art[0];const pos=[[30,110],[270,330],[30,570],[520,110],[540,520],[730,300],[1000,580]];
- const spK=new Set(),sp=d.ev.filter(e=>{if(!e.img)return false;const k=(e.n||'').replace(/[\s〈〉<>《》「」\[\]()]/g,'');if(spK.has(k))return false;spK.add(k);return true}).slice(0,7);
+ const spK=new Set(),sp=d.ev.filter(e=>{if(!e.img||PAST(e))return false;const k=(e.n||'').replace(/[\s〈〉<>《》「」\[\]()]/g,'');if(spK.has(k))return false;spK.add(k);return true}).slice(0,7);
  document.getElementById('spr').innerHTML=sp.map((e,i)=>`<button class="it" style="left:${pos[i][0]}px;top:${pos[i][1]}px" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span><img loading="lazy" decoding="async" src="${esc(e.img)}" alt=""><span class="cap"><b>${esc(e.n)}</b><span>${esc(e.c||e.r)} · ${esc((e.t||[]).join(', '))}</span></span></button>`).join('')+(cov?`<div class="hd2"><i>SPECIAL · ${esc(cov.s)}</i><h2>${esc(cov.t.replace(/^\[임시\]\s*/,''))}</h2><p>${esc(cov.d)}</p><a class="rd" href="news/${esc(d.no)}-${esc(cov.id)}.html">기사 읽기 →</a></div>`:'');
  // 나이 칩
  document.getElementById('ages').innerHTML='<span class="lb">우리 아이</span>'+[['','전체'],['a0','영유아 0–4세'],['a1','유치 5–7세'],['a2','초등'],['a3','중학']].map(([k,l])=>`<button class="chip" data-age="${k}" aria-pressed="${k===''}">${l}</button>`).join('');
@@ -465,10 +466,10 @@ function boot(I,F,d,a){D=d;ALL=a.ev;ALL.forEach(e=>BY[e.id]=e);d.ev.forEach(e=>B
  try{const sv=localStorage.getItem('su_age');if(sv!==null&&['','a0','a1','a2','a3'].includes(sv)){age=sv;document.querySelectorAll('[data-age]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.age===age))}}catch(_){}
  drawGrid();
  // 에디터 추천
- document.getElementById('pkl').innerHTML=d.ev.filter(e=>e.pick).slice(0,3).map((e,i)=>`<button class="pkn" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span>${poster(e,'im')}<span class="tx"><i>${esc(e.g)} · ${esc(e.c||e.r)} · ${esc(e.a||e.agel.join('·'))}</i><b>${esc(e.n)}</b><span>${esc(e.why)}</span><span class="meta">${esc(e.v)} · ${esc((e.t||[]).join(', '))} · ${esc(e.p)}</span></span></button>`).join('');
+ {const pk0=d.ev.filter(e=>e.pick),pk=pk0.filter(e=>!PAST(e));const nx=(I.issues||[]).find(x=>x.ev>0&&x.date>d.date);document.getElementById('pkl').innerHTML=(pk.length<pk0.length?`<p class="nt pkp">에디터가 고른 ${pk0.length}곳 가운데 ${pk0.length-pk.length}곳은 이미 끝나 뺐어요.${nx&&!pk.length?` <a href="?no=${esc(nx.no)}">다음 호 ${esc(nx.no)} 보기 →</a>`:''}</p>`:'')+pk.slice(0,3).map((e,i)=>`<button class="pkn" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span>${poster(e,'im')}<span class="tx"><i>${esc(e.g)} · ${esc(e.c||e.r)} · ${esc(e.a||e.agel.join('·'))}</i><b>${esc(e.n)}</b><span>${esc(e.why)}</span><span class="meta">${esc(period(e))} · ${esc(e.v)}${(e.t||[]).length?' · '+esc(e.t.join(', ')):''} · ${esc(e.p||won(e))}</span></span></button>`).join('')}
  // 신청
  drawAp();function drawAp(){const ord={on:0,pre:1,q:2,end:3};const ap=ALL.filter(e=>e.kind==='참여·모집'&&inReg(e)&&(apInfo(e)||{}).cls!=='end').sort((x,y)=>(!!x.ongoing-!!y.ongoing)||(ord[(apInfo(x)||{}).cls]??2)-(ord[(apInfo(y)||{}).cls]??2)||(((apInfo(x)||{}).st||9e15)-((apInfo(y)||{}).st||9e15)));
- document.getElementById('apl').innerHTML=ap.map(e=>`<button class="ap" data-e="${esc(e.id)}"><span class="ai">${svgI(iconOf(e))}</span><i>${esc(e.g)} · ${esc(e.c||e.r)} · ${esc(e.agel.join('·'))}</i><b>${esc(e.n)}</b><span>${esc(period(e))}</span><span class="due">${apInfo(e)?`<em class="st ${apInfo(e).cls}">${esc(apInfo(e).lab)}</em>`:''}신청 ${esc(fmtAp(e))}</span></button>`).join('')||'<p class="empty">이 동네에는 지금 신청 받는 프로그램이 없어요. 동네를 전국으로 바꿔 보세요.</p>';}
+ document.getElementById('apl').innerHTML=ap.map(e=>`<button class="ap" data-e="${esc(e.id)}"><span class="ai">${svgI(iconOf(e))}</span><i>${esc(e.g)} · ${esc(e.c||e.r)} · ${esc(e.agel.join('·'))}</i><b>${esc(e.n)}</b><span>${esc(period(e))}</span><span class="due">${apInfo(e)?`<em class="st ${apInfo(e).cls}">${esc(apInfo(e).lab)}</em>`:''}신청 ${esc(fmtAp(e))}</span></button>`).join('')||(()=>{const up=(reg||'').includes(':')?reg.split(':')[0]:'';const nu=up?ALL.filter(e=>e.kind==='참여·모집'&&e.r===up&&(apInfo(e)||{}).cls!=='end').length:0;const nt=ALL.filter(e=>e.kind==='참여·모집'&&(apInfo(e)||{}).cls!=='end').length;return `<p class="empty">이 동네에는 지금 신청 받는 프로그램이 없어요. ${nu?`<button type="button" class="lk" data-me="up">${esc(up)} 전체 ${nu}건 보기</button>`:''}${nt?`<button type="button" class="lk" data-me="reset">전국 ${nt}건 보기</button>`:''}</p>`})();}
  // 기사
  const FI=[...F.items].sort((x,y)=>(y.aid===d.cover)-(x.aid===d.cover));document.getElementById('newsBox').innerHTML=FI.slice(0,5).map((x,i)=>`<a class="nw${i===0?' big':''}${x.img?'':' noimg'}" href="news/${esc(x.id)}.html">${x.img?`<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="">`:''}<span><i>${esc(x.s)} · ${esc((x.at||'').slice(0,10))}</i><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join('');
  // 전체 목록 도구
@@ -488,7 +489,7 @@ function drawEnds(){const d=D;const sat=d.date,sun=new Date(new Date(sat+'T00:00
  if(location.hash.startsWith('#e='))openE(decodeURIComponent(location.hash.slice(3)));
 }
 function card(e,i){return `<button class="cd" data-e="${esc(e.id)}">${poster(e)}<span class="hd"><em>${String(i+1).padStart(2,'0')}</em><span>${esc(e.g)}</span></span><b class="tt">${esc(e.n)}</b><span class="hl">${esc(e.h||'')}</span><span class="ag">${e.agel.map(a=>`<i>${esc(a)}</i>`).join('')}</span><span class="bt"><span>${esc(e.c||e.r||'')}</span><span${e.free?' class="fr"':''}>${esc(won(e))}</span></span></button>`}
-function drawGrid(){const L=D.ev.filter(e=>(!age||e.ages.includes(age))&&inReg(e));document.getElementById('grid').innerHTML=L.map((e,i)=>card(e,D.ev.indexOf(e))).join('');document.getElementById('gridEmpty').hidden=!!L.length}
+function drawGrid(){const L=D.ev.filter(e=>!PAST(e)&&(!age||e.ages.includes(age))&&inReg(e));document.getElementById('grid').innerHTML=L.map((e,i)=>card(e,D.ev.indexOf(e))).join('');document.getElementById('gridEmpty').hidden=!!L.length}
 function resetAll(){try{document.getElementById('q').value='';for(const id of['rg','ag2','pr','tm']){const e=document.getElementById(id);if(e)e.value=''}cat='전체';MINE=false;SAT=false;document.querySelectorAll('#gch [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat==='전체'));document.querySelectorAll('#satB,#mineB').forEach(b=>b.setAttribute('aria-pressed','false'));drawAll()}catch(_){}}
 function filt(){const q=document.getElementById('q').value.trim().toLowerCase(),rg=document.getElementById('rg').value,a2=document.getElementById('ag2').value,pr=document.getElementById('pr').value,tm=document.getElementById('tm').value;
  const inTm=e=>(e.t||[]).some(x=>{const h=+String(x).slice(0,2);return tm==='am'?h<12:tm==='pm'?(h>=12&&h<17):h>=17});
@@ -498,7 +499,7 @@ function wkSun(){const d=new Date(D.date+'T00:00:00');d.setDate(d.getDate()+2);r
 function wkTag(e){const m=wkMon(),u=wkSun(),sp=(e.sd&&e.ed)?(new Date(e.ed)-new Date(e.sd))/864e5:0;if(e.sd&&e.sd>=m&&e.sd<=u&&e.ed>u&&sp<=90)return 'new';if(e.ed&&e.ed>=m&&e.ed<=u&&e.sd<m&&sp>=7)return 'last';if(sp>90)return 'long';return ''}
 function wkRank(e){return {new:0,last:1,'':2,long:3}[wkTag(e)]}
 function wkBadge(e){const t=wkTag(e);return t==='new'?'<em class="wkb n">이번 주 시작</em>':t==='last'?'<em class="wkb l">마지막 주</em>':t==='long'?'<em class="wkb s">상시</em>':''}
-function drawAll(){const L=filt();{const sm=document.getElementById('sum');sm.textContent=`${L.length}곳`+(L.length?'':' · 조건을 바꿔 보세요');if(!L.length){const b=document.createElement('button');b.type='button';b.className='rsall';b.textContent='조건 모두 지우기';b.onclick=resetAll;sm.append(' ',b)}}
+function drawAll(){const L=filt();try{const c0=cat;cat='전체';const B=filt();cat=c0;document.querySelectorAll('#gch [data-cat]').forEach(b=>{const su=b.querySelector('sup');if(su)su.textContent=b.dataset.cat==='전체'?B.length:B.filter(e=>e.g===b.dataset.cat).length})}catch(_){}{const sm=document.getElementById('sum');sm.textContent=`${L.length}곳`+(L.length?'':' · 조건을 바꿔 보세요');if(!L.length){const b=document.createElement('button');b.type='button';b.className='rsall';b.textContent='조건 모두 지우기';b.onclick=resetAll;sm.append(' ',b)}}
  document.getElementById('al').innerHTML=L.slice(0,shown).map((e,i)=>`<li><button class="row" data-e="${esc(e.id)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${wkBadge(e)}${esc(e.n)}<small>${esc(e.g)} · ${esc(e.c||e.r||'')} ${esc(e.v||'')}${e.kind==='관람'&&(e.t||[]).length?`<span class="tmob"> · ${esc(e.t.join(', '))}</span>`:''}</small></b><span class="mono c3">${esc(e.a||e.agel.join('·'))}</span><span class="mono c4">${esc(e.kind==='참여·모집'?'신청 '+fmtAp(e):((e.t||[]).join(', ')||period(e)))}</span><span class="pr">${esc(won(e))}</span></button></li>`).join('');
  document.getElementById('more').hidden=L.length<=shown}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-age]');if(b){age=b.dataset.age;try{localStorage.setItem('su_age',age)}catch(_){}document.querySelectorAll('[data-age]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid();return}
@@ -542,6 +543,8 @@ document.querySelector('[data-age-jump]').addEventListener('click',()=>setTimeou
 @media (max-width:480px){#me .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#me select{flex:1 1 0;max-width:none;font-size:14px;padding:0 24px 0 11px}}
 #me .rs{margin:8px 2px 0;font-size:13.5px;font-weight:700;color:var(--m)}
 #me .zero{margin-top:2px;padding:10px 12px;border:1.5px dashed var(--k);border-radius:12px;font-size:13.5px;line-height:1.5}#me .zero b{display:block;margin-bottom:2px}
+.pkp{grid-column:1/-1;font-size:13px;color:var(--m);margin:0 0 10px}.pkp a{color:var(--k);font-weight:800}
+#apl .empty .lk{font:inherit;font-weight:850;color:var(--k);background:none;border:0;border-bottom:2px solid var(--a2);padding:4px 0;margin-right:12px;cursor:pointer}
 #me .nt{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.5}
 #me .lk,#gridEmpty .lk{font:inherit;font-weight:850;color:var(--k);background:none;border:0;border-bottom:2px solid var(--a2);padding:4px 0;margin-right:10px;cursor:pointer}
 #me .rs a{color:var(--k);font-weight:850;text-decoration:none;border-bottom:2px solid var(--a2);margin-right:10px;white-space:nowrap}
@@ -577,7 +580,7 @@ let moved=false;function lift(on){const top=$i('top');
  if(on&&!moved){let at=top;at.after(head);at=head;ORDER.forEach(e=>{at.after(e);at=e});moved=true}
  else if(!on&&moved){ORDER.forEach((e,k)=>PH[k].after(e));head.remove();moved=false}}
 /* 기사: 관련 행사(지역·나이)로 맞는 것만 */
-let ARTS=null;const byId={};ALL.forEach(e=>{byId[e.id]=e});const NB=$i('newsBox');let NB0=null;
+let ARTS=null;const byId={};ALL.forEach(e=>{byId[e.id]=e});(D.ev||[]).forEach(e=>{if(!byId[e.id])byId[e.id]=e});const NB=$i('newsBox');let NB0=null;
 fetch('data/feed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).then(f=>{const items=f.items||[];const nos=[...new Set(items.map(x=>x.no))];
  return Promise.all(nos.map(no=>fetch('data/'+no+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(ds=>{const ISS={};ds.forEach((d,k)=>{if(d)ISS[nos[k]]=d});
   ARTS=items.map(x=>{const d=ISS[x.no];const a=d&&(d.art||[]).find(y=>y.id===x.aid)||{};return {...x,ids:a.ids||[],txt:[x.t,x.d,...(a.info||[])].join(' ')}});draw()})}).catch(()=>{ARTS=[]});
@@ -592,11 +595,12 @@ function news(on,age,reg){if(!NB)return 0;if(NB0===null)NB0=NB.innerHTML;if(!on)
 function sieve(on,age,reg){const ok=e=>!e||((!age||(e.ages||[]).includes(age))&&(!reg||!e.r||meRegOk(reg,e.r,e.c,e.v)));
  [['apl','.ap'],['pkl','.pkn'],['endl','.er']].forEach(([id,q])=>{const box2=$i(id);if(!box2)return;let n=0;box2.querySelectorAll(q).forEach(b=>{const h=on&&!ok(byId[b.dataset.e]);b.classList.toggle('me-hide',h);if(!h)n++});
   let em=box2.querySelector('.me-empty');if(on&&!n&&box2.querySelector(q)){if(!em){em=document.createElement('p');em.className='empty me-empty';box2.append(em)}em.textContent='이 나이·동네에 맞는 곳이 이번 호에는 없어요.';em.hidden=false}else if(em)em.hidden=true;
+  if(id==='pkl'){let k=0;box2.querySelectorAll('.pkn').forEach(b=>{if(!b.classList.contains('me-hide')){const nn=b.querySelector('.n');if(nn)nn.textContent=String(++k).padStart(2,'0')}})}
   const sc=secOf(box2);if(sc&&id==='pkl'){sc.classList.toggle('me-hide',on&&!n);box2.classList.toggle('me-hide',on&&!n)}})}
 function draw(){const age=S.age,reg=S.reg,on=!!(age||reg);document.body.classList.toggle('me-on',on);lift(on);const nn=news(on,age,reg);sieve(on,age,reg);setTimeout(()=>{const an=$i('allN');if(an){if(an.dataset.t0===undefined)an.dataset.t0=an.textContent;const sm=$i('sum');an.textContent=on&&sm?(sm.textContent.match(/^\d+/)||[an.dataset.t0])[0]:an.dataset.t0}},0);
  sa.value=age||'';sa.classList.toggle('on',!!age);sel.value=reg||'';if(sel.value!==(reg||''))sel.value='';sel.classList.toggle('on',!!reg);
  const okA=e=>!age||(e.ages||[]).includes(age),okR=e=>!reg||!e.r||meRegOk(reg,e.r,e.c,e.v),okR2=e=>!reg||meRegOk(reg,e.r,e.c,e.v);
- const g=D.ev.filter(e=>okA(e)&&okR(e)).length,ap=ALL.filter(e=>e.kind!=='관람'&&okA(e)&&okR(e)).length,all=ALL.filter(e=>okA(e)&&okR2(e)).length;
+ const g=D.ev.filter(e=>!(typeof PAST==='function'&&PAST(e))&&okA(e)&&okR(e)).length,ap=ALL.filter(e=>e.kind==='참여·모집'&&(typeof apInfo!=='function'||(apInfo(e)||{}).cls!=='end')&&okA(e)&&okR2(e)).length,all=ALL.filter(e=>okA(e)&&okR2(e)).length;
  const up=(reg||'').includes(':')?reg.split(':')[0]:'';const cnt=(a,r)=>ALL.filter(e=>(!a||(e.ages||[]).includes(a))&&(!r||meRegOk(r,e.r,e.c,e.v))).length;
  const nUp=up?cnt(age,up):0,nNoAge=age?cnt('',reg):0;
  const fb=[up&&nUp?`<button type="button" class="lk" data-me="up">${esc(up)} 전체 ${nUp}곳 보기</button>`:'',age&&nNoAge?`<button type="button" class="lk" data-me="noage">나이 빼고 ${nNoAge}곳 보기</button>`:''].join('');
