@@ -779,6 +779,42 @@
     "MAN-GNHNKK-5d506008",
     "MAN-GNHNKK-bdc3a0bc"
    ]
+  },
+  {
+   "id": "dgkids",
+   "n": "대구어린이세상",
+   "k": "어린이 문화센터",
+   "r": "대구",
+   "c": "대구 수성구",
+   "d": "탐험대 체험과 꾀꼬리극장이 있는 대구의 어린이 회관이다.",
+   "u": "https://dcw.daegu.go.kr/",
+   "ids": [
+    "MAN-DGKIDS-nuri"
+   ]
+  },
+  {
+   "id": "mmca-kids",
+   "n": "국립현대미술관 어린이미술관",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "과천",
+   "d": "과천관 안에 있는 어린이 전용 전시실이다.",
+   "u": "https://www.mmca.go.kr/visitingInfo/childArtMuseumInfo.do",
+   "ids": [
+    "MAN-MMCA-SENSE"
+   ]
+  },
+  {
+   "id": "sema-buk",
+   "n": "서울시립 북서울미술관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 노원구",
+   "d": "해마다 어린이 전시를 여는 시립 미술관이다.",
+   "u": "https://sema.seoul.go.kr/kr/visit/bukseoul",
+   "ids": [
+    "MAN-SEMA-KWON"
+   ]
   }
  ]
 }
