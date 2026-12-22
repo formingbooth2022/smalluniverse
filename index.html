@@ -591,7 +591,7 @@ let PL=[],PLK='';
 const plE=p=>(p.ids||[]).map(i=>BY[i]||BY[i.split('@')[0]]).filter(e=>e&&!(e.kind==='관람'&&PAST(e)));
 /* 장소 사진이 없으면 그곳 프로그램의 사진이나 포스터를 쓰고, 무엇인지 밝힌다 */
 const plP=p=>{if(p.f)return{f:p.f,cr:'사진 '+(p.cr||'')};const E=plE(p),h=E.find(e=>PH[e.id]),m=E.find(e=>e.img);return h?{f:PH[h.id][0].f,cr:`‘${h.n}’ 사진 ${PH[h.id][0].cr}`}:m?{f:m.img,cr:`‘${m.n}’ 포스터`}:null};
-function drawPl(){const near=p=>!reg||meRegOk(reg,p.r,p.c,p.n)?1:0,on=PL.length>=3;for(const i of['plcs','plk','pll'])document.getElementById(i).hidden=!on;if(!on)return;
+function drawPl(){const cap=/^(서울|경기|인천)/,near=p=>!reg||meRegOk(reg,p.r,p.c,p.n)?1:cap.test(reg)&&cap.test(p.r)?.75:0,on=PL.length>=3;for(const i of['plcs','plk','pll'])document.getElementById(i).hidden=!on;if(!on)return;
  const K=[...new Set(PL.map(p=>p.k))],kc={},/* 같은 종류가 줄지어 나오지 않게 섞는다 */L=PL.filter(p=>!PLK||p.k===PLK).map((p,i)=>[near(p)*4+(plP(p)?2:0)+(PL.indexOf(p)<3?3:PL.indexOf(p)<10?1:0),i,p]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>{const g=x[0]+x[2].k;return [...x,kc[g]=(kc[g]||0)+1]}).sort((a,b)=>b[0]-a[0]||a[3]-b[3]||a[1]-b[1]).map(x=>x[2]);
  document.getElementById('pln').textContent=`백화점, 스타필드, 어린이 문화센터 등 ${PL.length}곳`;document.getElementById('plk').innerHTML=['',...K].map(k=>`<button type="button" class="cpx" data-pk="${esc(k)}" aria-pressed="${k===PLK}">${esc(k||'전체')}</button>`).join('')+'<span class="ar"><button type="button" data-pd="-1" aria-label="이전 장소">←</button><button type="button" data-pd="1" aria-label="다음 장소">→</button></span>';
  const IC={'쇼핑몰·백화점':['gift','balloon','star','crayon'],'어린이 문화센터':['mask','palette','crayon'],'과학관·박물관':['rocket','moon','kite'],'도서관':['book']};
