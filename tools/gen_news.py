@@ -47,7 +47,7 @@ PH = json.load(open('data/photos.json')) if os.path.exists('data/photos.json') e
 
 def photo(i, pre):
     """행사 사진 한 장과 출처. 이용 조건이 확인된 것만 data/photos.json에 있다."""
-    x = (PH.get(i) or [None])[0]
+    x = (PH.get(i) or PH.get(i.split('@')[0]) or [None])[0]
     if not x:
         return ''
     cr = f'<a href="{E(x["u"])}" target="_blank" rel="noopener">{E(x["cr"])}</a>' if x.get('u') else E(x['cr'])
