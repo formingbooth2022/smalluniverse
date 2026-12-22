@@ -1,6 +1,58 @@
 {
  "items": [
   {
+   "id": "win-seoulplaza",
+   "n": "서울광장 스케이트장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 중구",
+   "d": "도심 한복판에서 한 시간 1,000원에 스케이트를 탄다.",
+   "u": "https://mediahub.seoul.go.kr/archives/2020215",
+   "ids": [
+    "MANUAL-seoul-on-ice@1226",
+    "MANUAL-seoul-on-ice@0102"
+   ],
+   "ed": "2027-02-09"
+  },
+  {
+   "id": "win-hwacheon",
+   "n": "화천 산천어축제",
+   "k": "겨울 놀이터",
+   "r": "강원",
+   "c": "화천",
+   "d": "언 강 위에서 낚시와 썰매를 즐기는 큰 겨울 축제다.",
+   "u": "https://www.narafestival.com/01_icenara/",
+   "ids": [
+    "MAN-WIN-hwacheon",
+    "MAN-WIN-hwacheon-ice"
+   ],
+   "ed": "2027-02-09"
+  },
+  {
+   "id": "art-sac",
+   "n": "예술의전당 어린이아카데미",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울 서초구",
+   "d": "하루짜리 미술·음악 수업과 전시 보고 만들기 수업이 많다.",
+   "u": "https://www.sac.or.kr/site/main/board/academy_stats/319792",
+   "ids": [
+    "MAN-ART-sac",
+    "MAN-ART-sac-me",
+    "MAN-ART-sac-song",
+    "MAN-ART-sac-sound",
+    "MAN-ART-sac-draw",
+    "MAN-ART-sac-camp",
+    "MAN-ART-sac-paris",
+    "MAN-ART-sac-classic1",
+    "MAN-ART-sac-classic2",
+    "MAN-ART-sac-dan",
+    "MAN-ART-sac-forest",
+    "MAN-ART-sac-mummy",
+    "MAN-ART-sac-mummy2"
+   ]
+  },
+  {
    "id": "starfield-hanam",
    "n": "스타필드 하남",
    "k": "쇼핑몰·백화점",
@@ -49,6 +101,45 @@
     "MAN-YICF-16852",
     "MAN-YICF-16671"
    ]
+  },
+  {
+   "id": "win-hangang",
+   "n": "한강공원 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 광진구·영등포구",
+   "d": "뚝섬과 여의도 한강공원 수영장이 눈썰매장으로 바뀐다.",
+   "u": "https://hangang.seoul.go.kr/www/contents/757.do?mid=506",
+   "ids": [
+    "MAN-WIN-ttukseom",
+    "MAN-WIN-yeouido"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-everland",
+   "n": "에버랜드 스노우 버스터",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "용인",
+   "d": "놀이공원 안의 대형 눈썰매장이다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-everland"
+   ]
+  },
+  {
+   "id": "win-lantern",
+   "n": "서울빛초롱축제",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "청계천을 따라 빛 조형물이 이어진다.",
+   "u": "https://mediahub.seoul.go.kr/archives/2020345",
+   "ids": [
+    "MAN-WIN-lantern"
+   ],
+   "ed": "2027-01-31"
   },
   {
    "id": "starfield-suwon",
@@ -1181,6 +1272,425 @@
    "u": "https://www.jbchild.kr/",
    "ids": [
     "MAN-JBCHILD"
+   ]
+  },
+  {
+   "id": "win-daejeon",
+   "n": "대전 꿈돌이 야외스케이트장",
+   "k": "겨울 놀이터",
+   "r": "대전",
+   "c": "대전 유성구",
+   "d": "스케이트장과 민속썰매장, 얼음썰매장이 함께 있다.",
+   "u": "https://www.timenews.co.kr/article/1796455",
+   "ids": [
+    "MAN-WIN-daejeon"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-seongnam",
+   "n": "성남 스케이트장·썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "성남",
+   "d": "성남시가 여는 겨울 놀이터다.",
+   "u": "https://www.gyeongginambu.com/news/article.html?no=54330",
+   "ids": [
+    "MAN-WIN-sn-skate",
+    "MAN-WIN-sn-sled"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-yangjae",
+   "n": "서초 양재천 눈놀이터",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 서초구",
+   "d": "약 100m 눈썰매장과 얼음썰매장, 컬링장, 꼬마기차가 있다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-yangjae"
+   ],
+   "ed": "2027-02-21"
+  },
+  {
+   "id": "win-dobong",
+   "n": "도봉 윈터파크",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 도봉구",
+   "d": "스케이트장과 눈썰매장, 눈동산, 미니 바이킹, 회전목마가 한곳에 있다.",
+   "u": "https://biz.heraldcorp.com/article/10970072",
+   "ids": [
+    "MAN-WIN-dobong"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-songpa",
+   "n": "송파 하하호호 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 송파구",
+   "d": "송파구가 여는 어린이 전용 썰매장이다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-songpa"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-ddm",
+   "n": "동대문구 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 동대문구",
+   "d": "큰 슬로프와 작은 슬로프, 보호자와 둘이 타는 얼음 슬로프, 눈 놀이터가 있다.",
+   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3787966",
+   "ids": [
+    "MAN-WIN-ddm"
+   ],
+   "ed": "2027-02-10"
+  },
+  {
+   "id": "win-daegu",
+   "n": "대구 신천 스케이트장",
+   "k": "겨울 놀이터",
+   "r": "대구",
+   "c": "대구",
+   "d": "스케이트장과 눈썰매장, 눈놀이터가 모여 있다.",
+   "u": "https://www.viva100.com/article/20261216501189",
+   "ids": [
+    "MAN-WIN-daegu"
+   ],
+   "ed": "2027-01-24"
+  },
+  {
+   "id": "win-cheonan",
+   "n": "천안 야외 스케이트장",
+   "k": "겨울 놀이터",
+   "r": "충남",
+   "c": "천안",
+   "d": "두 곳에서 스케이트와 전통썰매를 탄다.",
+   "u": "https://www.dynews.co.kr/news/articleView.html?idxno=879564",
+   "ids": [
+    "MAN-WIN-cheonan"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-cheongju",
+   "n": "청주 겨울 썰매장",
+   "k": "겨울 놀이터",
+   "r": "충북",
+   "c": "청주",
+   "d": "튜브 썰매와 컬링, 꼬마기차가 있다.",
+   "u": "https://www.anewsa.com/detail.php?number=3226560",
+   "ids": [
+    "MAN-WIN-cj-musim",
+    "MAN-WIN-cj-saeng"
+   ],
+   "ed": "2027-02-12"
+  },
+  {
+   "id": "win-taebaek",
+   "n": "태백산 눈축제",
+   "k": "겨울 놀이터",
+   "r": "강원",
+   "c": "태백",
+   "d": "대형 눈조각이 산 아래를 채우는 겨울 축제다.",
+   "u": "https://www.gwnews.org/news/articleView.html?idxno=273707",
+   "ids": [
+    "MAN-WIN-taebaek"
+   ],
+   "ed": "2027-02-09"
+  },
+  {
+   "id": "win-pctrout",
+   "n": "평창송어축제",
+   "k": "겨울 놀이터",
+   "r": "강원",
+   "c": "평창",
+   "d": "언 강에서 송어를 낚고 눈썰매를 탄다.",
+   "u": "https://www.segye.com/newsView/20261216515505",
+   "ids": [
+    "MAN-WIN-pc-trout"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-hongcheon",
+   "n": "홍천강 꽁꽁축제",
+   "k": "겨울 놀이터",
+   "r": "강원",
+   "c": "홍천",
+   "d": "송어 얼음낚시와 가족 실내낚시, 맨손 송어 잡기를 한다.",
+   "u": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2424383",
+   "ids": [
+    "MAN-WIN-hongcheon"
+   ],
+   "ed": "2027-01-24"
+  },
+  {
+   "id": "win-chilgap",
+   "n": "칠갑산 얼음분수축제",
+   "k": "겨울 놀이터",
+   "r": "충남",
+   "c": "청양",
+   "d": "커다란 얼음분수와 눈 조각 사이에서 소가 끄는 썰매, 튜브 눈썰매, 얼음봅슬레이를 탄다.",
+   "u": "https://www.ardentnews.co.kr/news/articleView.html?idxno=23026",
+   "ids": [
+    "MAN-WIN-chilgap"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-gongju",
+   "n": "겨울공주 군밤축제",
+   "k": "겨울 놀이터",
+   "r": "충남",
+   "c": "공주",
+   "d": "대형 화로에서 군밤을 굽고, 눈 놀이터 ‘겨울공주 눈꽃왕국’에서 논다.",
+   "u": "https://www.gongju.go.kr/prog/tursmCn/tour/sub03_01_09/view.do?cntno=68",
+   "ids": [
+    "MAN-WIN-gongju"
+   ],
+   "ed": "2027-01-24"
+  },
+  {
+   "id": "win-pocheon",
+   "n": "포천 동장군축제",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "포천",
+   "d": "눈썰매와 얼음썰매, 어린이 놀이기구, 얼음낚시, 실내낚시를 즐긴다.",
+   "u": "https://www.eroun.net/news/articleView.html?idxno=99706",
+   "ids": [
+    "MAN-WIN-pocheon"
+   ],
+   "ed": "2027-02-09"
+  },
+  {
+   "id": "win-yangpyeong",
+   "n": "양평빙송어축제",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "양평",
+   "d": "빙어를 뜰채로 뜨고 송어를 맨손으로 잡는다.",
+   "u": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1762432",
+   "ids": [
+    "MAN-WIN-yangpyeong"
+   ],
+   "ed": "2027-03-07"
+  },
+  {
+   "id": "win-siheung",
+   "n": "시흥 거북섬 스케이트장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "시흥",
+   "d": "스케이트장, 눈썰매장, 얼음썰매장이 모여 있다.",
+   "u": "https://www.kifuture.com/news/article.html?no=178294",
+   "ids": [
+    "MAN-WIN-siheung"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-ansan",
+   "n": "안산썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "안산",
+   "d": "120m 슬로프와 60m 유아용 슬로프가 있다.",
+   "u": "https://www.ggnews1.co.kr/news/article.html?no=707071",
+   "ids": [
+    "MAN-WIN-ansan"
+   ],
+   "ed": "2027-02-06"
+  },
+  {
+   "id": "win-gimpo",
+   "n": "김포 사계절썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "김포",
+   "d": "120m 대형 슬로프와 가족 네 명이 함께 타는 80m 슬로프가 있다.",
+   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3785356",
+   "ids": [
+    "MAN-WIN-gimpo"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-namyangju",
+   "n": "남양주 사계절썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "남양주",
+   "d": "어린이비전센터 옆에서 사계절 썰매를 탄다.",
+   "u": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1325296",
+   "ids": [
+    "MAN-WIN-namyangju"
+   ],
+   "ed": "2027-02-28"
+  },
+  {
+   "id": "win-yongin",
+   "n": "용인시청소년수련원 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "용인",
+   "d": "용인시가 겨울마다 여는 눈썰매장이다.",
+   "u": "https://www.gdtimes.kr/1276829",
+   "ids": [
+    "MAN-WIN-yongin"
+   ],
+   "ed": "2027-02-21"
+  },
+  {
+   "id": "win-folk",
+   "n": "한국민속촌 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "용인",
+   "d": "옛 마을을 구경하고 눈썰매도 탄다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-folk"
+   ]
+  },
+  {
+   "id": "win-seoulland",
+   "n": "서울랜드 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "과천",
+   "d": "놀이기구와 눈썰매를 하루에 즐긴다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-seoulland"
+   ]
+  },
+  {
+   "id": "win-childhall",
+   "n": "어린이회관 눈썰매장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 광진구",
+   "d": "능동 어린이회관 안에 있는 눈썰매장이다.",
+   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "ids": [
+    "MAN-WIN-children"
+   ],
+   "ed": "2027-03-01"
+  },
+  {
+   "id": "win-jinju",
+   "n": "진주 야외스케이트장",
+   "k": "겨울 놀이터",
+   "r": "경남",
+   "c": "진주",
+   "d": "스케이트와 썰매를 타는 아이스링크와 튜브 슬라이드가 있다.",
+   "u": "https://www.newspim.com/news/view/20261220000051",
+   "ids": [
+    "MAN-WIN-jinju"
+   ],
+   "ed": "2027-02-14"
+  },
+  {
+   "id": "win-haeundae",
+   "n": "해운대빛축제",
+   "k": "겨울 놀이터",
+   "r": "부산",
+   "c": "부산 해운대구",
+   "d": "해운대 바닷가와 거리를 빛으로 채운다.",
+   "u": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&dataSid=6503&menuCd=DOM_000000204012000000",
+   "ids": [
+    "MAN-WIN-haeundae"
+   ],
+   "ed": "2027-01-10"
+  },
+  {
+   "id": "win-nowon",
+   "n": "노원 화랑대 철도공원 썰매장",
+   "k": "겨울 놀이터",
+   "r": "서울",
+   "c": "서울 노원구",
+   "d": "기차마을 옆에서 90m 얼음 슬라이드를 탄다.",
+   "u": "https://www.nowon.kr/www/culture/culture7/info1_20.jsp",
+   "ids": [
+    "MANUAL-nowon-hwarangdae-sled"
+   ],
+   "ed": "2027-01-31"
+  },
+  {
+   "id": "win-bucheon",
+   "n": "부천 아이스월드 빙파니아",
+   "k": "겨울 놀이터",
+   "r": "경기",
+   "c": "부천",
+   "d": "부천종합운동장 앞에 여는 야외 빙상 놀이터다.",
+   "u": "https://bucheon.go.kr/site/homepage/menu/viewMenu?menuid=145008002",
+   "ids": [
+    "MAN-BUCHEON-95df55cd"
+   ],
+   "ed": "2027-02-09"
+  },
+  {
+   "id": "art-artainer",
+   "n": "수성아트피아 아테이너",
+   "k": "예술교육",
+   "r": "대구",
+   "c": "대구 수성구",
+   "d": "그림책에서 출발해 연극, 건축, 미술, 뮤지컬을 배우는 어린이예술교육센터다.",
+   "u": "https://ssartpia.kr/contents/03_academy/page.html?mid=043257258&mode=view&no=941&v_mid=043046",
+   "ids": [
+    "MAN-ART-ssa-941",
+    "MAN-ART-ssa-943",
+    "MAN-ART-ssa-942",
+    "MAN-ART-ssa-938",
+    "MAN-ART-ssa-937",
+    "MAN-ART-ssa-940",
+    "MAN-ART-ssa-939",
+    "MAN-ART-ssa-949"
+   ]
+  },
+  {
+   "id": "art-sejong",
+   "n": "세종시교육청 교육문화원",
+   "k": "예술교육",
+   "r": "세종",
+   "c": "세종",
+   "d": "방학마다 연극, 요리, 목공을 배우는 수업을 연다.",
+   "u": "https://www.kbcs.kr/news/article.html?no=519134",
+   "ids": [
+    "MAN-ART-sejong"
+   ]
+  },
+  {
+   "id": "art-busan",
+   "n": "부산학생예술문화회관",
+   "k": "예술교육",
+   "r": "부산",
+   "c": "부산",
+   "d": "악기와 도자기, 그림을 닷새 동안 집중해서 배운다.",
+   "u": "https://www.lecturernews.com/news/articleView.html?idxno=215652",
+   "ids": [
+    "MAN-ART-busan"
+   ]
+  },
+  {
+   "id": "art-gwangjin",
+   "n": "광진 꿈의 예술단",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울 광진구",
+   "d": "발레, 오케스트라, 그림책을 무료로 배울 초등학생을 뽑는다.",
+   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3784726",
+   "ids": [
+    "MAN-ART-gwangjin"
    ]
   }
  ]
