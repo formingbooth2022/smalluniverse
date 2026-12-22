@@ -231,7 +231,9 @@
     "MAN-HD-420-44922",
     "MAN-HD-420-44941",
     "MAN-HD-420-45044"
-   ]
+   ],
+   "f": "photos/place-hyundai-420.jpg",
+   "cr": "Choikwangmo25, CC0, 위키미디어 공용"
   },
   {
    "id": "hyundai-450",
@@ -374,7 +376,9 @@
     "MAN-SSG-18-T32699473",
     "MAN-SSG-18-T32689285",
     "MAN-SSG-18-P2240698"
-   ]
+   ],
+   "f": "photos/place-shinsegae-18.jpg",
+   "cr": "Modamoda, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "shinsegae-19",
@@ -442,7 +446,9 @@
     "MAN-SSG-90-P2696651",
     "MAN-SSG-90-T2581423",
     "MAN-SSG-90-P2600168"
-   ]
+   ],
+   "f": "photos/place-shinsegae-90.jpg",
+   "cr": "Minseong Kim, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "shinsegae-d1",
@@ -753,7 +759,9 @@
    "u": "https://www.starfield.co.kr/suwon/main.do",
    "ids": [
     "MAN-SF-suwon-popup"
-   ]
+   ],
+   "f": "photos/place-byeolmadang-suwon.jpg",
+   "cr": "이정우, 문화체육관광부, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "jeungsan",
