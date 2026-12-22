@@ -396,7 +396,9 @@
     "MAN-SSG-19-P2695189",
     "MAN-SSG-19-P2695192",
     "MAN-SSG-19-P2695119"
-   ]
+   ],
+   "f": "photos/place-shinsegae-19.jpg",
+   "cr": "Korail2012, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "shinsegae-40",
@@ -429,7 +431,9 @@
     "MAN-SSG-70-T22600270",
     "MAN-SSG-70-T22587551",
     "MAN-SSG-70-T22587545"
-   ]
+   ],
+   "f": "photos/place-shinsegae-70.jpg",
+   "cr": "hyolee2, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "shinsegae-90",
@@ -475,7 +479,9 @@
    "c": "",
    "d": "겨울학기는 2027년 2월 28일까지다. 지점별 어린이 강좌는 공식 누리집에서 찾는다.",
    "u": "https://culture.lotteshopping.com/",
-   "ids": []
+   "ids": [],
+   "f": "photos/place-lotte-culture.jpg",
+   "cr": "Abasaa, 퍼블릭 도메인, 위키미디어 공용"
   },
   {
    "id": "gcm",
@@ -548,7 +554,9 @@
    "u": "https://www.seoulchildrensmuseum.org/",
    "ids": [
     "MAN-SCM-87935c94"
-   ]
+   ],
+   "f": "photos/place-scm.jpg",
+   "cr": "Peachy1234, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "songpa-kids",
@@ -632,7 +640,9 @@
    "ids": [
     "MAN-NFMKIDS-5c009539",
     "MAN-NFMKIDS-c176d7da"
-   ]
+   ],
+   "f": "photos/place-nfmkids.jpg",
+   "cr": "DtSeoul, CC0, 위키미디어 공용"
   },
   {
    "id": "nmkids",
@@ -645,7 +655,9 @@
    "ids": [
     "MAN-NMKCHILD-4409cf29",
     "KOPIS-PF301113@1226"
-   ]
+   ],
+   "f": "photos/place-nmkids.jpg",
+   "cr": "전한, 코리아넷(2015년 전시), CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "mokag",
@@ -670,7 +682,9 @@
    "ids": [
     "MAN-RAIM-andersen",
     "SEOUL-160526@1226"
-   ]
+   ],
+   "f": "photos/place-raim.jpg",
+   "cr": "Ox1997cow, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "ssm",
@@ -682,7 +696,9 @@
    "u": "https://science.seoul.go.kr/",
    "ids": [
     "MAN-SSM-2438"
-   ]
+   ],
+   "f": "photos/place-ssm.jpg",
+   "cr": "ChongDae, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "icsm",
@@ -709,7 +725,9 @@
    "ids": [
     "MAN-NSM-50398",
     "MAN-NSM-50337"
-   ]
+   ],
+   "f": "photos/place-nsm.jpg",
+   "cr": "Yoo Chung, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "bsm",
@@ -733,7 +751,9 @@
    "u": "https://www.sciencecenter.or.kr/",
    "ids": [
     "MAN-GSM-pokemon"
-   ]
+   ],
+   "f": "photos/place-gsm.jpg",
+   "cr": "이강철, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "byeolmadang",
@@ -822,7 +842,9 @@
    "u": "https://sema.seoul.go.kr/kr/visit/bukseoul",
    "ids": [
     "MAN-SEMA-KWON"
-   ]
+   ],
+   "f": "photos/place-sema-buk.jpg",
+   "cr": "hyolee2, CC BY-SA 3.0, 위키미디어 공용"
   }
  ]
 }
