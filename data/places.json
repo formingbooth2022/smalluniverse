@@ -54,7 +54,9 @@
     "MAN-ART-sac-forest",
     "MAN-ART-sac-mummy",
     "MAN-ART-sac-mummy2"
-   ]
+   ],
+   "f": "photos/place-sac.jpg",
+   "cr": "수업 장소: 예술의전당 | 사진: Piotrus, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "lotteworld",
@@ -81,7 +83,9 @@
    "ids": [
     "MAN-CH-legoland-xmas",
     "MAN-CH-legoland-winter"
-   ]
+   ],
+   "f": "photos/place-lwpan.jpg",
+   "cr": "레고랜드 전경(2024년) | 사진: 열린공감TV, CC BY 3.0, 위키미디어 공용"
   },
   {
    "id": "starfield-hanam",
@@ -1754,7 +1758,9 @@
    "u": "https://craftmuseum.seoul.go.kr/",
    "ids": [
     "MAN-CH-craft-namu"
-   ]
+   ],
+   "f": "photos/place-craft.jpg",
+   "cr": "전시 장소: 서울공예박물관 | 사진: *Youngjin, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "gnsm",
