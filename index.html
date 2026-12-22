@@ -459,7 +459,7 @@ const TD=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),PAST=e=>!ARCH&&
 /* 신청 대상이 초등인데 유치로 표시된 것을 바로잡는다 */
 const AGL={a0:'영유아',a1:'유치',a2:'초등',a3:'중학'};
 function fixAge(e){if(/^MAN-/.test(e.id)&&/\d원/.test(e.p||'')){const w=(e.p.match(/[\d,]+(?=원)/g)||[]).map(x=>+x.replace(/,/g,''));if(w.length)e.pm=Math.min(...w)}
- const a=e.a||'',n=(e.raw||e.n||'')+' '+a;if(!/초등/.test(a)||/유아|유치|어린이\(유|누구나|보호자 동반 유|만 ?[0-6]세/.test(a.replace(/미취학[^)]*불가/,'')))return e;
+ const a=e.a||'',n=(e.raw||e.n||'')+' '+a;if(!/초등/.test(a)||/유아|영아|개월|유치|어린이\(유|누구나|보호자 동반 유|만 ?[0-6]세/.test(a.replace(/미취학[^)]*불가/,'')))return e;
  const hi=/중학|고등|초등학생 이상|이상\)$/.test(a)&&!/중고생 참여 불가/.test(a);e.ages=(hi?['a2','a3']:['a2']);e.agel=e.ages.map(k=>AGL[k]);return e}
 /* 아이와 찾아갈 곳이 아닌 것(시설 견학, 해설 예약, 책 목록 안내, 온라인)은 싣지 않는다 */
 const fitK=e=>!/시설 견학|전시 ?해설|북큐레이션|온라인 북|온라인 전시|간담회|할인 안내/.test(e.raw||e.n||'');
