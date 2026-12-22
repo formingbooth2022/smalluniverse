@@ -257,7 +257,16 @@ footer a{text-decoration:underline}
 #pn .xb{position:static!important;width:100%;height:52px;margin:26px 0 0;border-radius:0;border:0;background:var(--k);color:#fff;font-size:16px;font-weight:800}
 #up{position:fixed;right:18px;bottom:18px;z-index:25;width:48px;height:48px;border:1px solid var(--k);border-radius:50%;background:#fff;color:var(--k);font-size:20px;font-weight:800;opacity:0;visibility:hidden;transition:opacity .2s;cursor:pointer}#up.on{opacity:1;visibility:visible}.open #up{display:none}
 .sec p a,.allk{display:inline-flex;align-items:center;min-height:44px}
-#phl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px var(--px) 8px;scroll-padding:0 var(--px)}#phl[hidden],#phs[hidden]{display:none}#phl button{flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}#phl img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}#phl b{display:block;margin-top:12px;font-size:19px;font-weight:850;line-height:1.35}#phl span{display:block;margin-top:4px;font-size:14.5px;color:var(--m)}#phl small{font-size:12.5px;color:var(--m)}
+/* 이미지로 보는 뉴스 */
+.stv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer;touch-action:pan-y;user-select:none}.sti,.sti img{position:absolute;inset:0;width:100%;height:100%}.sti{overflow:hidden}.sti img{object-fit:cover;display:block;pointer-events:none}
+.sts{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:2}.sts i{flex:1;height:4px;background:#ffffff59;overflow:hidden;box-shadow:0 0 3px #0006}.sts u{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}.sts .d u{transform:none}
+.stb,.stp{position:absolute;z-index:3;width:48px;height:48px;background:#0d0e10cc;color:#fff!important;font-size:19px;font-weight:800;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.stb{top:calc(50% - 24px)}.stb.p{left:0}.stb.n{right:0}.stp{right:0;bottom:0;font-size:13px}.stb:hover,.stp:hover{background:var(--ac)}
+.stc{padding:18px 0 0}.sth{display:block;text-align:left;font-size:clamp(23px,2.4vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.28;background:none;border:0;padding:0;color:inherit;cursor:pointer;font-family:inherit;word-break:keep-all}.stc>span{display:block;margin-top:8px;font-size:16px;font-weight:650;opacity:.85}.stc>small{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;opacity:.7}.stc>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.stc>div button{min-height:46px;padding:0 18px;font:800 15px/1.2 inherit;font-family:inherit;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}.stc>div .str{background:var(--ac);border-color:var(--ac);color:#fff}
+.stl{list-style:none;margin:0;padding:0}.stl button{display:grid;grid-template-columns:128px 1fr;gap:14px;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;padding:9px 0 9px 12px;color:inherit;cursor:pointer;font-family:inherit;opacity:.62;transition:opacity .2s}.stl button:hover,.stl [aria-current]{opacity:1}.stl [aria-current]{border-left-color:var(--ac)}.stl img{width:128px;aspect-ratio:16/9;object-fit:cover;display:block}.stl b{font-size:15.5px;font-weight:800;line-height:1.38;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stl small{display:block;margin-top:4px;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stl span{min-width:0}
+@media(min-width:1001px){.stg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);grid-template-rows:auto auto;gap:0 28px}.stg .stv{grid-column:1}.stg .stc{grid-column:1}.stg .stl{grid-column:2;grid-row:1/3;position:relative;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:1000px){.stv{margin:0 calc(var(--px)*-1)}.stl{display:flex;gap:10px;overflow-x:auto;margin:20px calc(var(--px)*-1) 0;padding:0 var(--px);scroll-padding:0 var(--px);scrollbar-width:none;position:relative}.stl li{flex:0 0 132px}.stl button{display:block;border-left:0;border-top:4px solid transparent;padding:6px 0 0}.stl [aria-current]{border-top-color:var(--ac)}.stl img{width:100%}.stl b{font-size:14px;margin-top:8px}.stl small{display:none}.stc>div button{flex:1}}
+[data-cy]{position:relative;overflow:hidden;display:block}.fr,.fr img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}.fr{overflow:hidden}.fr img{animation:kz 5s linear both}@keyframes kz{from{transform:scale(1)}to{transform:scale(1.1)}}@media(prefers-reduced-motion:reduce){.fr img{animation:none}}
+#phs[hidden],.stg[hidden]{display:none!important}.stg{--ac:var(--hi,#A94409);margin:18px var(--px) 0}
 .exi{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}
 .phb{margin-top:14px}.phs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:0}.phs img{flex:0 0 100%;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;scroll-snap-align:start;display:block}.phs.m img{flex-basis:88%;width:88%}.phc{display:block;font-size:12.5px;line-height:1.5;margin:6px 0 18px;color:var(--m)}.phc a{color:inherit}
 </style></head>
@@ -275,8 +284,8 @@ footer a{text-decoration:underline}
 <a class="allk" id="allk" href="#all">전국에서 찾기 →</a>
 </section>
 
-<div class="sec" id="phs" hidden><h2>사진으로 먼저 보기</h2><p><a href="#all">전체에서 찾기 →</a></p></div>
-<div id="phl" hidden></div>
+<div class="sec" id="phs" hidden><h2>이미지로 보는 소식</h2><p><a href="#all">전체에서 찾기 →</a></p></div>
+<div class="stg" id="stg" hidden></div>
 
 <div class="sec" id="picks"><h2>이번 주 추천</h2><p><a href="#all">전체에서 찾기 →</a></p></div>
 <div class="ages" id="ages" hidden></div>
@@ -319,6 +328,7 @@ footer a{text-decoration:underline}
 <div id="shade"></div>
 <aside id="pn" role="dialog" aria-modal="true" aria-label="행사 상세"></aside>
 
+<script src="stage.js?v=3"></script>
 <script>
 const MEGU=['동대문','서대문','영등포','강남','강동','강북','강서','관악','광진','구로','금천','노원','도봉','동작','마포','서초','성동','성북','송파','양천','용산','은평','종로','중랑','중구'];
 const MEVGU=[[/예술의전당/,'서초'],[/세종문화회관|성균소극장|북촌창우극장|경복궁아트홀|대학로|혜화|아르코|마로니에/,'종로'],[/국립극장|남산국악당|명동|정동|서울시청|덕수궁/,'중구'],[/꿈의숲아트센터/,'강북'],[/어린이대공원|능동|나루아트센터|유니버설아트센터/,'광진'],[/롯데월드|샤롯데|올림픽공원|잠실/,'송파'],[/국립중앙박물관|블루스퀘어|한남/,'용산'],[/홍대|합정|상암|망원/,'마포'],[/광림아트센터|건설회관|코엑스|삼성동|선릉/,'강남'],[/서울라이티움|서울숲|성수/,'성동'],[/영산아트홀|여의도|문래/,'영등포'],[/마곡|LG아트센터 서울/,'강서'],[/천호/,'강동'],[/신림/,'관악'],[/노원|상계/,'노원'],
@@ -516,8 +526,10 @@ async function findIssue(I,no,id){for(const x of (I.issues||[]).filter(x=>x.ev>0
  try{const a=await fetch(`data/all_${x.no}.json`).then(r=>r.json());if(a.ev.some(e=>e.id===id)){location.replace('?no='+encodeURIComponent(x.no)+'#e='+encodeURIComponent(id));return}}catch(_){}}}
 const place=e=>{const c=e.c||e.r||'',v=(e.v||'').replace(/\s*\(.*$/,'').trim();return v.startsWith(c.split(' ')[0])?v:(c+' '+v).trim()};
 function card(e){return `<button type="button" class="cd" data-e="${esc(e.id)}">${poster(e)}<span class="ck">${e.pick?'<em>에디터 추천</em>':''}${esc(e.a||e.agel.join('·'))}</span><b class="tt">${esc(e.n)}</b><span class="hl">${esc(e.pick&&e.why?e.why:e.h||'')}</span><span class="bt"><span>${esc(place(e))}</span><span>${esc([(e.t||[]).slice(0,3).join(', '),won(e)].filter(Boolean).join(' · '))}</span></span></button>`}
-/* 사진으로 보기: 무대·전시 사진이 셋 넘게 모이면 가로로 크게 보여 준다 */
-function drawPho(){const L=ALL.filter(e=>PH[e.id]&&!PAST(e)&&(!age||e.ages.includes(age))&&inReg(e)).slice(0,14),s=document.getElementById('phs');s.hidden=document.getElementById('phl').hidden=L.length<3;document.getElementById('phl').innerHTML=L.map(e=>{const x=PH[e.id][0];return`<button type="button" data-e="${esc(e.id)}"><img src="${esc(x.f)}" alt="" loading="lazy" decoding="async"><b>${esc(e.n)}</b><span>${esc([period(e),e.v].filter(Boolean).join(' · '))}</span><small>사진 ${esc(x.cr)}</small></button>`}).join('')}
+/* 이미지로 보는 소식(stage.js): 사진이 여러 장인 행사부터 */
+let PHK='';
+function drawPho(){const L=ALL.filter(e=>PH[e.id]&&!PAST(e)&&(!age||e.ages.includes(age))&&inReg(e)).sort((a,b)=>Math.min(3,PH[b.id].length)-Math.min(3,PH[a.id].length)).slice(0,14),k=L.map(e=>e.id).join();document.getElementById('phs').hidden=document.getElementById('stg').hidden=L.length<3;
+ if(L.length<3||k===PHK)return;PHK=k;Stage.mount(document.getElementById('stg'),L.map(e=>({id:e.id,h:e.h||e.n,s:[e.h?e.n:'',period(e),place(e),e.a].filter(Boolean).join(' · '),cr:[...new Set(PH[e.id].map(x=>x.cr))].join(' / '),ph:PH[e.id].slice(0,5).map(x=>x.f),a:((D.art||[]).find(a=>(a.ids||[]).includes(e.id))||{}).id})),{open:openE,read:a=>location.href=`news/${encodeURIComponent(D.no+'-'+a)}.html`})}
 function drawGrid(){drawPho();const near=D.ev.map(e=>BY[e.id]).filter(e=>!PAST(e)&&fitK(e)&&e.kind==='관람'&&(!age||e.ages.includes(age))&&inReg(e));const have=new Set(near.map(e=>e.id)),fill=near.length>=8?[]:ALL.filter(e=>!have.has(e.id)&&e.kind==='관람'&&e.img&&(e.t||[]).length&&(!age||e.ages.includes(age))&&inReg(e)&&(age||reg)).slice(0,8-near.length);const L=[...near.sort((x,y)=>(!!(y.img||PH[y.id]))-(!!(x.img||PH[x.id]))||(!!y.pick)-(!!x.pick)),...fill].sort((x,y)=>(!!(y.img||PH[y.id]))-(!!(x.img||PH[x.id])));document.getElementById('grid').innerHTML=L.map(card).join('');document.getElementById('gridEmpty').hidden=!!L.length}
 function resetAll(){try{const m=document.querySelector('[data-me="reset"]')||0;window.__meReset&&window.__meReset();COND.clear();document.getElementById('q').value='';for(const id of['rg','ag2','tm']){const e=document.getElementById(id);if(e)e.value=''}cat='전체';MINE=false;SAT=false;document.querySelectorAll('#gch [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat==='전체'));drawAll()}catch(_){}}
 const COND=new Set(),CDL=[['free','무료'],['cheap','1만원 이하'],['sat','토요일에 갈 수 있는 곳'],['last','이번 주말이 마지막'],['apply','신청 받는 곳']];
