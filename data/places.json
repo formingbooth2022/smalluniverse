@@ -1,0 +1,776 @@
+{
+ "items": [
+  {
+   "id": "starfield-hanam",
+   "n": "스타필드 하남",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "하남",
+   "d": "실내에서 하루를 보내는 대형 쇼핑몰이다.",
+   "u": "https://www.starfield.co.kr/hanam/main.do",
+   "ids": [
+    "MAN-SF-hanam-lego"
+   ]
+  },
+  {
+   "id": "hs-kids",
+   "n": "화성시어린이문화센터",
+   "k": "어린이 문화센터",
+   "r": "경기",
+   "c": "화성",
+   "d": "직업 체험과 전시를 한 건물에서 만난다.",
+   "u": "https://childrenjob.hscity.go.kr/",
+   "ids": [
+    "MAN-HSKIDS-0b7752@1226",
+    "MAN-HSKIDS-00a25edb",
+    "MAN-HSKIDS-BE0007",
+    "MAN-HSKIDS-BE0008",
+    "MAN-HSKIDS-BE0005",
+    "MAN-HSKIDS-BE0004",
+    "MAN-HSKIDS-BE0003",
+    "MAN-HSKIDS-PE0009",
+    "MAN-HSKIDS-PE0010",
+    "MAN-HSKIDS-PE0007",
+    "MAN-HSKIDS-PE0011",
+    "MAN-HSKIDS-PE0027"
+   ]
+  },
+  {
+   "id": "yi-forest",
+   "n": "용인어린이상상의숲",
+   "k": "어린이 문화센터",
+   "r": "경기",
+   "c": "용인",
+   "d": "공연장과 미술·요리 놀이터를 갖춘 어린이 문화 공간이다.",
+   "u": "https://www.yicf.or.kr/lib",
+   "ids": [
+    "KOPIS-PF304807@1226",
+    "MAN-YICF-17033",
+    "MAN-YICF-16852",
+    "MAN-YICF-16671"
+   ]
+  },
+  {
+   "id": "starfield-suwon",
+   "n": "스타필드 수원",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "수원",
+   "d": "별마당 도서관과 별마당 키즈가 있는 쇼핑몰이다.",
+   "u": "https://www.starfield.co.kr/suwon/main.do",
+   "ids": [
+    "MAN-SF-suwon-1225",
+    "MAN-SF-suwon-1226",
+    "MAN-SF-suwon-popup",
+    "MAN-SF-suwon-hong"
+   ]
+  },
+  {
+   "id": "starfield-goyang",
+   "n": "스타필드 고양",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "고양",
+   "d": "성탄 숲과 만들기 체험이 열리는 쇼핑몰이다.",
+   "u": "https://www.starfield.co.kr/goyang/main.do",
+   "ids": [
+    "MAN-SF-goyang-forest",
+    "MAN-SF-goyang-teeniping"
+   ]
+  },
+  {
+   "id": "starfield-anseong",
+   "n": "스타필드 안성",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "안성",
+   "d": "별마당 키즈에서 아이 공연을 연다.",
+   "u": "https://www.starfield.co.kr/anseong/main.do",
+   "ids": [
+    "MAN-SF-anseong-1225",
+    "MAN-SF-anseong-1227",
+    "MAN-SF-anseong-lego"
+   ]
+  },
+  {
+   "id": "starfield-coex",
+   "n": "스타필드 코엑스몰",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 강남구",
+   "d": "별마당 도서관이 있는 지하 쇼핑몰이다.",
+   "u": "https://www.starfield.co.kr/coexmall/main.do",
+   "ids": [
+    "MAN-SF-coex-1225",
+    "MAN-SF-coex-dokkaebi",
+    "MAN-SF-coex-market"
+   ]
+  },
+  {
+   "id": "starfield-wirye",
+   "n": "스타필드 시티 위례",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "하남",
+   "d": "성탄 주간에 가족 공연과 퍼레이드를 연다.",
+   "u": "https://www.starfield.co.kr/wirye/main.do",
+   "ids": [
+    "MAN-SF-wirye-1227",
+    "MANUAL-starfield-wirye-parade"
+   ]
+  },
+  {
+   "id": "starfield-bucheon",
+   "n": "스타필드 시티 부천",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "부천",
+   "d": "2층 별마당 키즈에서 아이 공연을 연다.",
+   "u": "https://www.starfield.co.kr/bucheon/main.do",
+   "ids": [
+    "MAN-SF-bucheon-1226",
+    "MAN-SF-bucheon-parade"
+   ]
+  },
+  {
+   "id": "starfield-myeongji",
+   "n": "스타필드 시티 명지",
+   "k": "쇼핑몰·백화점",
+   "r": "부산",
+   "c": "부산 강서구",
+   "d": "서부산의 가족 쇼핑몰이다.",
+   "u": "https://www.starfield.co.kr/myeongji/main.do",
+   "ids": [
+    "MAN-SF-myeongji-parade"
+   ]
+  },
+  {
+   "id": "hyundai-220",
+   "n": "현대백화점 무역센터점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 강남구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-220-41508",
+    "MAN-HD-220-41702",
+    "MAN-HD-220-41192",
+    "MAN-HD-220-41265",
+    "MAN-HD-220-41349",
+    "MAN-HD-220-41669",
+    "MAN-HD-220-41636"
+   ]
+  },
+  {
+   "id": "hyundai-260",
+   "n": "현대백화점 천호점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 강동구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-260-41545",
+    "MAN-HD-260-41540",
+    "MAN-HD-260-42086",
+    "MAN-HD-260-41999",
+    "MAN-HD-260-41998",
+    "MAN-HD-260-40928",
+    "MAN-HD-260-40732"
+   ]
+  },
+  {
+   "id": "hyundai-270",
+   "n": "현대백화점 신촌점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 서대문구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-270-38569",
+    "MAN-HD-270-38589",
+    "MAN-HD-270-38571",
+    "MAN-HD-270-38562"
+   ]
+  },
+  {
+   "id": "hyundai-410",
+   "n": "현대백화점 미아점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 성북구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-410-51694",
+    "MAN-HD-410-51398",
+    "MAN-HD-410-51420",
+    "MAN-HD-410-51399",
+    "MAN-HD-410-51421"
+   ]
+  },
+  {
+   "id": "hyundai-420",
+   "n": "현대백화점 목동점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 양천구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-420-45048",
+    "MAN-HD-420-44926",
+    "MAN-HD-420-44922",
+    "MAN-HD-420-44941",
+    "MAN-HD-420-45044"
+   ]
+  },
+  {
+   "id": "hyundai-450",
+   "n": "현대백화점 킨텍스점",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "고양",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "KOPIS-PF302779",
+    "MAN-HD-450-32184",
+    "MAN-HD-450-28248",
+    "MAN-HD-450-31867",
+    "MAN-HD-450-32045",
+    "MAN-HD-450-31987",
+    "MAN-HD-450-27345",
+    "MAN-HD-450-31785"
+   ]
+  },
+  {
+   "id": "hyundai-470",
+   "n": "현대백화점 충청점",
+   "k": "쇼핑몰·백화점",
+   "r": "충북",
+   "c": "청주",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-470-24271",
+    "MAN-HD-470-24248",
+    "MAN-HD-470-21396",
+    "MAN-HD-470-24399",
+    "MAN-HD-470-24233"
+   ]
+  },
+  {
+   "id": "hyundai-480",
+   "n": "현대백화점 판교점",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "성남",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-480-21359",
+    "MAN-HD-480-25791",
+    "MAN-HD-480-25566",
+    "MAN-HD-480-25568",
+    "MAN-HD-480-25842"
+   ]
+  },
+  {
+   "id": "hyundai-750",
+   "n": "현대백화점 가든파이브점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 송파구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-750-12955",
+    "MAN-HD-750-12954",
+    "MAN-HD-750-12946",
+    "MAN-HD-750-12956",
+    "MAN-HD-750-12976"
+   ]
+  },
+  {
+   "id": "hyundai-290",
+   "n": "현대백화점 울산점",
+   "k": "쇼핑몰·백화점",
+   "r": "울산",
+   "c": "울산 남구",
+   "d": "문화센터에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.ehyundai.com/newCulture/CT/CT010100_L.do",
+   "ids": [
+    "MAN-HD-290-34213",
+    "MAN-HD-290-34307",
+    "MAN-HD-290-34411",
+    "MAN-HD-290-33232",
+    "MAN-HD-290-34281"
+   ]
+  },
+  {
+   "id": "shinsegae-03",
+   "n": "신세계백화점 타임스퀘어점",
+   "k": "쇼핑몰·백화점",
+   "r": "서울",
+   "c": "서울 영등포구",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-03-T2348801",
+    "MAN-SSG-03-T2348799",
+    "MAN-SSG-03-P2689181",
+    "MAN-SSG-03-T2600360",
+    "MAN-SSG-03-P2691638",
+    "MAN-SSG-03-P2689183",
+    "MAN-SSG-03-P2586397",
+    "MAN-SSG-03-T32699284"
+   ]
+  },
+  {
+   "id": "shinsegae-16",
+   "n": "신세계백화점 사우스시티",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "용인",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-16-P2586784",
+    "MAN-SSG-16-P2694994",
+    "MAN-SSG-16-P2586796",
+    "MAN-SSG-16-P2586782",
+    "MAN-SSG-16-T2469148",
+    "MAN-SSG-16-P2691875",
+    "MAN-SSG-16-P2699359",
+    "MAN-SSG-16-T32699654",
+    "MAN-SSG-16-T32699659"
+   ]
+  },
+  {
+   "id": "shinsegae-18",
+   "n": "신세계백화점 센텀시티점",
+   "k": "쇼핑몰·백화점",
+   "r": "부산",
+   "c": "부산 해운대구",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-18-P2363312",
+    "MAN-SSG-18-T32247309",
+    "MAN-SSG-18-T32695932",
+    "MAN-SSG-18-P2696071",
+    "MAN-SSG-18-T2475065",
+    "MAN-SSG-18-T2475066",
+    "MAN-SSG-18-T2695345",
+    "MAN-SSG-18-T32699473",
+    "MAN-SSG-18-T32689285",
+    "MAN-SSG-18-P2240698"
+   ]
+  },
+  {
+   "id": "shinsegae-19",
+   "n": "신세계백화점 의정부점",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "의정부",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-19-T2698931",
+    "MAN-SSG-19-T22689669",
+    "MAN-SSG-19-T22689668",
+    "MAN-SSG-19-P2581553",
+    "MAN-SSG-19-P2695189",
+    "MAN-SSG-19-P2695192",
+    "MAN-SSG-19-P2695119"
+   ]
+  },
+  {
+   "id": "shinsegae-40",
+   "n": "신세계백화점 스타필드하남점",
+   "k": "쇼핑몰·백화점",
+   "r": "경기",
+   "c": "하남",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-40-P2699159",
+    "MAN-SSG-40-P2699074",
+    "MAN-SSG-40-T2692290",
+    "MAN-SSG-40-T2692292",
+    "MAN-SSG-40-P2699076",
+    "MAN-SSG-40-T2698914"
+   ]
+  },
+  {
+   "id": "shinsegae-70",
+   "n": "신세계백화점 천안아산점",
+   "k": "쇼핑몰·백화점",
+   "r": "충남",
+   "c": "천안",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-70-T22583723",
+    "MAN-SSG-70-T22693244",
+    "MAN-SSG-70-T22600270",
+    "MAN-SSG-70-T22587551",
+    "MAN-SSG-70-T22587545"
+   ]
+  },
+  {
+   "id": "shinsegae-90",
+   "n": "대구신세계",
+   "k": "쇼핑몰·백화점",
+   "r": "대구",
+   "c": "대구 동구",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-90-P2693327",
+    "MAN-SSG-90-P2583809",
+    "MAN-SSG-90-P2696383",
+    "MAN-SSG-90-P2696651",
+    "MAN-SSG-90-T2581423",
+    "MAN-SSG-90-P2600168"
+   ]
+  },
+  {
+   "id": "shinsegae-d1",
+   "n": "대전신세계",
+   "k": "쇼핑몰·백화점",
+   "r": "대전",
+   "c": "대전 유성구",
+   "d": "신세계 아카데미에서 아이와 듣는 하루 수업을 연다.",
+   "u": "https://www.shinsegae.com/culture/academy/lecture.do",
+   "ids": [
+    "MAN-SSG-D1-P2688905",
+    "MAN-SSG-D1-P2698547",
+    "MAN-SSG-D1-P2698551",
+    "MAN-SSG-D1-P2698555",
+    "MAN-SSG-D1-P2698559",
+    "MAN-SSG-D1-P2698563"
+   ]
+  },
+  {
+   "id": "lotte-culture",
+   "n": "롯데백화점 문화센터",
+   "k": "쇼핑몰·백화점",
+   "r": "전국",
+   "c": "",
+   "d": "겨울학기는 2027년 2월 28일까지다. 지점별 어린이 강좌는 공식 누리집에서 찾는다.",
+   "u": "https://culture.lotteshopping.com/",
+   "ids": []
+  },
+  {
+   "id": "gcm",
+   "n": "경기도어린이박물관",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "용인",
+   "d": "층마다 주제가 다른 체험 전시관이다.",
+   "u": "https://gcm.ggcf.kr/",
+   "ids": [
+    "MAN-GCM-ev147",
+    "MAN-GCM-edu177",
+    "MAN-GCM-edu785",
+    "MAN-GCM-edu176",
+    "MAN-GCM-130",
+    "MAN-GCM-128",
+    "MAN-GCM-117",
+    "MAN-GCM-126"
+   ]
+  },
+  {
+   "id": "ngcm",
+   "n": "경기북부어린이박물관",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "동두천",
+   "d": "숲과 공룡을 주제로 한 어린이박물관이다.",
+   "u": "https://ngcm.ggcf.kr/",
+   "ids": [
+    "MAN-NGCM-142",
+    "MAN-NGCM-a74763b0"
+   ]
+  },
+  {
+   "id": "goyangcm",
+   "n": "고양어린이박물관",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "고양",
+   "d": "아이가 만지고 노는 전시관이다.",
+   "u": "https://goyangcm.or.kr/Main/",
+   "ids": [
+    "MANUAL-goyang-kidsmuseum-xmas@1226"
+   ]
+  },
+  {
+   "id": "csc",
+   "n": "국립어린이과학관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "창경궁 옆 어린이 전용 과학관이다. 월요일과 1월 1일은 쉰다.",
+   "u": "https://www.sciencecenter.go.kr/csc/",
+   "ids": [
+    "MAN-CSC-340",
+    "MAN-CSC-345a",
+    "MAN-CSC-345b",
+    "MAN-CSC-334exp",
+    "MAN-CSC-334exh",
+    "MAN-CSC-334ai"
+   ]
+  },
+  {
+   "id": "scm",
+   "n": "서울상상나라",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 광진구",
+   "d": "어린이대공원 옆 체험 전시관이다.",
+   "u": "https://www.seoulchildrensmuseum.org/",
+   "ids": [
+    "MAN-SCM-87935c94"
+   ]
+  },
+  {
+   "id": "songpa-kids",
+   "n": "송파어린이문화회관",
+   "k": "어린이 문화센터",
+   "r": "서울",
+   "c": "서울 송파구",
+   "d": "어린이 공연장 아이소리홀이 있다.",
+   "u": "https://www.songpa.go.kr/songpakids/sub.do?key=4214",
+   "ids": [
+    "KOPIS-PF309120",
+    "KOPIS-PF298148@1226"
+   ]
+  },
+  {
+   "id": "ncm",
+   "n": "국립어린이박물관",
+   "k": "과학관·박물관",
+   "r": "세종",
+   "c": "세종",
+   "d": "어린이만을 위해 지은 국립박물관이다.",
+   "u": "https://child.nmcik.or.kr/",
+   "ids": [
+    "MAN-NCM-pig",
+    "MAN-NCM-mind",
+    "MAN-NCM-city",
+    "MAN-NCM-color",
+    "MAN-NCM-baby"
+   ]
+  },
+  {
+   "id": "djkids",
+   "n": "대전어린이회관",
+   "k": "어린이 문화센터",
+   "r": "대전",
+   "c": "대전 유성구",
+   "d": "월드컵경기장 안에서 요리와 모래, 직업 체험을 한다.",
+   "u": "https://www.djkids.or.kr/",
+   "ids": [
+    "MAN-DJKIDS-58f6d11e",
+    "MAN-DJKIDS-634954de",
+    "MAN-DJKIDS-97d3196b",
+    "MAN-DJKIDS-bb0111e8",
+    "MAN-DJKIDS-1655798a",
+    "MAN-DJKIDS-58805443",
+    "MAN-DJKIDS-037ed11a"
+   ]
+  },
+  {
+   "id": "cachildren",
+   "n": "천안어린이꿈누리터",
+   "k": "어린이 문화센터",
+   "r": "충남",
+   "c": "천안",
+   "d": "공연장을 갖춘 천안의 어린이 회관이다.",
+   "u": "https://www.cachildren.kr/",
+   "ids": [
+    "KOPIS-PF308928"
+   ]
+  },
+  {
+   "id": "robopark",
+   "n": "부천로보파크",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "부천",
+   "d": "로봇을 주제로 한 체험관이다. 월요일은 쉰다.",
+   "u": "https://www.robopark.org/",
+   "ids": [
+    "MAN-ROBO-13333"
+   ]
+  },
+  {
+   "id": "nfmkids",
+   "n": "국립민속박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "도깨비와 별을 주제로 상설전시를 연다.",
+   "u": "https://www.nfm.go.kr/kids/",
+   "ids": [
+    "MAN-NFMKIDS-5c009539",
+    "MAN-NFMKIDS-c176d7da"
+   ]
+  },
+  {
+   "id": "nmkids",
+   "n": "국립중앙박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 용산구",
+   "d": "박물관 유물을 놀이로 만난다.",
+   "u": "https://www.museum.go.kr/",
+   "ids": [
+    "MAN-NMKCHILD-4409cf29",
+    "KOPIS-PF301113@1226"
+   ]
+  },
+  {
+   "id": "mokag",
+   "n": "현대어린이책미술관 모카가든",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "남양주",
+   "d": "그림책과 미술을 함께 보는 미술관이다.",
+   "u": "https://www.hmoka.org/",
+   "ids": [
+    "MAN-MOKAG-224"
+   ]
+  },
+  {
+   "id": "raim",
+   "n": "서울로봇인공지능과학관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 도봉구",
+   "d": "로봇과 인공지능을 다루는 시립 과학관이다.",
+   "u": "https://science.seoul.go.kr/RAIM/",
+   "ids": [
+    "MAN-RAIM-andersen",
+    "SEOUL-160526@1226"
+   ]
+  },
+  {
+   "id": "ssm",
+   "n": "서울시립과학관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 노원구",
+   "d": "생활 속 과학을 다루는 시립 과학관이다.",
+   "u": "https://science.seoul.go.kr/",
+   "ids": [
+    "MAN-SSM-2438"
+   ]
+  },
+  {
+   "id": "icsm",
+   "n": "인천어린이과학관",
+   "k": "과학관·박물관",
+   "r": "인천",
+   "c": "인천 계양구",
+   "d": "어린이 전용 과학관이며 강당에서 공연도 연다.",
+   "u": "https://www.insiseol.or.kr/culture/icsmuseum/",
+   "ids": [
+    "MAN-ICSM-47",
+    "KOPIS-PF304322@1226",
+    "KOPIS-PF307577"
+   ]
+  },
+  {
+   "id": "nsm",
+   "n": "국립중앙과학관",
+   "k": "과학관·박물관",
+   "r": "대전",
+   "c": "대전 유성구",
+   "d": "어린이과학관과 생물탐구관이 함께 있다.",
+   "u": "https://www.science.go.kr/",
+   "ids": [
+    "MAN-NSM-50398",
+    "MAN-NSM-50337"
+   ]
+  },
+  {
+   "id": "bsm",
+   "n": "국립부산과학관",
+   "k": "과학관·박물관",
+   "r": "부산",
+   "c": "부산 기장군",
+   "d": "동부산의 큰 과학관이다.",
+   "u": "https://www.sciport.or.kr/",
+   "ids": [
+    "MAN-BSM-4249"
+   ]
+  },
+  {
+   "id": "gsm",
+   "n": "국립광주과학관",
+   "k": "과학관·박물관",
+   "r": "광주",
+   "c": "광주 북구",
+   "d": "포켓몬 화석 특별전이 열리고 있다.",
+   "u": "https://www.sciencecenter.or.kr/",
+   "ids": [
+    "MAN-GSM-pokemon"
+   ]
+  },
+  {
+   "id": "byeolmadang",
+   "n": "별마당 도서관 코엑스",
+   "k": "도서관",
+   "r": "서울",
+   "c": "서울 강남구",
+   "d": "쇼핑몰 한가운데 있는 열린 도서관이다.",
+   "u": "https://www.starfield.co.kr/coexmall/main.do",
+   "ids": [
+    "MAN-SF-coex-dokkaebi"
+   ]
+  },
+  {
+   "id": "byeolmadang-suwon",
+   "n": "별마당 도서관 수원",
+   "k": "도서관",
+   "r": "경기",
+   "c": "수원",
+   "d": "1월 31일까지 팝업북 전시를 연다.",
+   "u": "https://www.starfield.co.kr/suwon/main.do",
+   "ids": [
+    "MAN-SF-suwon-popup"
+   ]
+  },
+  {
+   "id": "jeungsan",
+   "n": "구립증산도서관",
+   "k": "도서관",
+   "r": "서울",
+   "c": "서울 은평구",
+   "d": "어린이열람실과 가족열람실이 따로 있다.",
+   "u": "https://www.eplib.or.kr/jslib/",
+   "ids": [
+    "MANUAL-jeungsan-lib-xmas-gift"
+   ]
+  },
+  {
+   "id": "gaepo",
+   "n": "개포하늘꿈도서관",
+   "k": "도서관",
+   "r": "서울",
+   "c": "서울 강남구",
+   "d": "그림책 활동과 가족 영화 상영을 연다.",
+   "u": "https://library.gangnam.go.kr/hnkklib/",
+   "ids": [
+    "MAN-GNHNKK-5d506008",
+    "MAN-GNHNKK-bdc3a0bc"
+   ]
+  }
+ ]
+}
