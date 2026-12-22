@@ -257,9 +257,9 @@ footer a{text-decoration:underline}
 #pn .xb{position:static!important;width:100%;height:52px;margin:26px 0 0;border-radius:0;border:0;background:var(--k);color:#fff;font-size:16px;font-weight:800}
 #up{position:fixed;right:18px;bottom:18px;z-index:25;width:48px;height:48px;border:1px solid var(--k);border-radius:50%;background:#fff;color:var(--k);font-size:20px;font-weight:800;opacity:0;visibility:hidden;transition:opacity .2s;cursor:pointer}#up.on{opacity:1;visibility:visible}.open #up{display:none}
 .sec p a,.allk{display:inline-flex;align-items:center;min-height:44px}
-#phl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px var(--px) 8px;scroll-padding:0 var(--px)}#phl[hidden],#phs[hidden]{display:none}#phl button{flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}#phl img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:6px}#phl b{display:block;margin-top:12px;font-size:19px;font-weight:850;line-height:1.35}#phl span{display:block;margin-top:4px;font-size:14.5px;color:var(--m)}#phl small{font-size:12.5px;color:var(--m)}
+#phl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px var(--px) 8px;scroll-padding:0 var(--px)}#phl[hidden],#phs[hidden]{display:none}#phl button{flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}#phl img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}#phl b{display:block;margin-top:12px;font-size:19px;font-weight:850;line-height:1.35}#phl span{display:block;margin-top:4px;font-size:14.5px;color:var(--m)}#phl small{font-size:12.5px;color:var(--m)}
 .exi{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}
-.phf{margin:14px 0}.phf img{width:100%;height:auto;display:block}.phf figcaption{font-size:12.5px;color:var(--m);margin-top:5px}
+.phb{margin-top:14px}.phs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:0}.phs img{flex:0 0 100%;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;scroll-snap-align:start;display:block}.phs.m img{flex-basis:88%;width:88%}.phc{display:block;font-size:12.5px;line-height:1.5;margin:6px 0 18px;color:var(--m)}.phc a{color:inherit}
 </style></head>
 <body>
 <header class="nav"><a class="wm" href="./">작은 우주<span>.</span></a>
@@ -578,7 +578,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#e=')&&D)
 let BACK='',LAST=null,SKR=0;
 /* 공연·전시 사진(data/photos.json). 이용 조건이 확인된 것만 들어 있고, 출처를 반드시 함께 적는다 */
 fetch('data/photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{PH=j;if(!Object.keys(j).length)return;const t=()=>D&&D.ev?(drawGrid(),drawPho(),window.__su&&window.__su.drawEx&&window.__su.drawEx()):setTimeout(t,200);t()}).catch(()=>{});
-const phs=id=>(PH[id]||[]).map(x=>`<figure class="phf"><img src="${esc(x.f)}" alt="" loading="lazy" decoding="async"><figcaption>사진 ${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.cr)}</a>`:esc(x.cr)}</figcaption></figure>`).join('');
+const phs=id=>{const L=PH[id]||[];return L.length?`<div class="phb"><div class="phs${L.length>1?' m':''}"${L.length>1?` tabindex="0" role="group" aria-label="사진 ${L.length}장, 옆으로 넘겨 보기"`:''}>${L.map(x=>`<img src="${esc(x.f)}" alt="" decoding="async">`).join('')}</div>${[...new Map(L.map(x=>[x.cr,x])).values()].map(x=>`<span class="phc">사진 ${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.cr)}</a>`:esc(x.cr)}</span>`).join('')}</div>`:''};
 /* 휴대폰의 뒤로 가기는 상세만 닫는다. 목록은 그 자리에 그대로 둔다 */
 const shutE=()=>{document.body.classList.remove('open');LAST&&LAST.isConnected&&LAST.focus({preventScroll:true})};
 addEventListener('popstate',()=>{if(document.body.classList.contains('open')&&!location.hash.startsWith('#e=')){SKR=1;setTimeout(()=>SKR=0,80);shutE()}});

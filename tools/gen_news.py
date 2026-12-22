@@ -42,17 +42,32 @@ def card(i, cls='ecard'):
             f'<span class="ewh">{E(when(e))}</span><span class="epl">{E(pl)}</span><span class="ech">{ch}</span></span></a>')
 
 
+PH = json.load(open('data/photos.json')) if os.path.exists('data/photos.json') else {}
+
+
+def photo(i, pre):
+    """행사 사진 한 장과 출처. 이용 조건이 확인된 것만 data/photos.json에 있다."""
+    x = (PH.get(i) or [None])[0]
+    if not x:
+        return ''
+    cr = f'<a href="{E(x["u"])}" target="_blank" rel="noopener">{E(x["cr"])}</a>' if x.get('u') else E(x['cr'])
+    return f'<figure class="pho"><img src="{pre}{E(x["f"])}" alt="" loading="lazy"><figcaption>사진 {cr}</figcaption></figure>'
+
+
 def body(a):
-    out, run, used = [], [], set()
+    out, run, used, ids = [], [], set(), []
 
     def flush():
         if run:
+            out.append(next((f for f in (photo(i, '../') for i in ids) if f), ''))
+            ids.clear()
             out.append(f'<div class="egrid">{"".join(run)}</div>')
             run.clear()
     for b in a['b']:
         m = re.fullmatch(r'\[\[(.+)\]\]', b)
         if m:
             run.append(card(m[1]))
+            ids.append(m[1])
             used.add(m[1])
             continue
         flush()
@@ -67,7 +82,7 @@ def body(a):
 CSS = ('<style id="nv2">:root{--m:#5c5a55;--hi:#A94409}.kick,.by,figcaption,.list small,.box h3{font-family:inherit!important;font-size:14px!important}'
        '.top nav a{font-size:15.5px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}.egrid{margin:18px 0 26px}.ecard .syml{font-weight:900;font-size:14px;text-align:center}'
        '.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}'
-       '.next{margin:44px 0 0;border-top:3px solid var(--k);padding-top:16px}.next h3{font-size:19px;font-weight:900;margin:0 0 10px}.next .n{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #0002;color:var(--k);text-decoration:none;font-weight:800;line-height:1.45}.next .n:hover{color:var(--hi)}.next .n img,.next .n i{width:72px;aspect-ratio:3/4;object-fit:cover;background:#f4efe4;display:block}.next small{display:block;font-size:14px;color:var(--hi)}'
+       '.pho img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}.next{margin:44px 0 0;border-top:3px solid var(--k);padding-top:16px}.next h3{font-size:19px;font-weight:900;margin:0 0 10px}.next .n{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #0002;color:var(--k);text-decoration:none;font-weight:800;line-height:1.45}.next .n:hover{color:var(--hi)}.next .n img,.next .n i{width:72px;aspect-ratio:3/4;object-fit:cover;background:#f4efe4;display:block}.next small{display:block;font-size:14px;color:var(--hi)}'
        '.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--k);color:var(--k);font-weight:800;text-decoration:none}.bt a:first-child{background:var(--k);color:#fff}</style>')
 NAV = '<nav><a href="../index.html#all">찾기</a><a href="../index.html#all?c=apply">신청 받는 곳</a><a href="../news/index.html">기사</a></nav></header>'
 base = open(f'news/{no}-cover.html').read()
