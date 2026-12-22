@@ -11,6 +11,7 @@ for e in D['ev']:
     ev[e['id']] = {**ev.get(e['id'], {}), **e}
 feed = json.load(open('data/feed.json'))
 miss = []
+TMP = re.compile(r'^\s*\[임시\]\s*')
 
 
 def md(d):
@@ -65,7 +66,9 @@ def body(a):
 
 CSS = ('<style id="nv2">:root{--m:#5c5a55;--hi:#A94409}.kick,.by,figcaption,.list small,.box h3{font-family:inherit!important;font-size:14px!important}'
        '.top nav a{font-size:15.5px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}.egrid{margin:18px 0 26px}.ecard .syml{font-weight:900;font-size:14px;text-align:center}'
-       '.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}</style>')
+       '.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}'
+       '.next{margin:44px 0 0;border-top:3px solid var(--k);padding-top:16px}.next h3{font-size:19px;font-weight:900;margin:0 0 10px}.next .n{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #0002;color:var(--k);text-decoration:none;font-weight:800;line-height:1.45}.next .n:hover{color:var(--hi)}.next .n img,.next .n i{width:72px;aspect-ratio:3/4;object-fit:cover;background:#f4efe4;display:block}.next small{display:block;font-size:14px;color:var(--hi)}'
+       '.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--k);color:var(--k);font-weight:800;text-decoration:none}.bt a:first-child{background:var(--k);color:#fff}</style>')
 NAV = '<nav><a href="../index.html#all">찾기</a><a href="../index.html#all?c=apply">신청 받는 곳</a><a href="../news/index.html">기사</a></nav></header>'
 base = open(f'news/{no}-cover.html').read()
 
@@ -81,11 +84,15 @@ def page(a, src):
     fig = f'<figure><img src="../{E(a["img"])}" alt="{E(a["imgcap"])} 포스터"><figcaption>{E(a["imgcap"])} 포스터 · KOPIS 공연예술통합전산망</figcaption></figure>' if a.get('img') else ''
     fix = f'<div class="box"><h3>고친 내용</h3>{"".join(f"<p>{E(x)}</p>" for x in a["fix"])}</div>' if a.get('fix') else ''
     src_ = ''.join('<li>' + re.sub(r'(https?://\S+)', r'<a href="\1" target="_blank" rel="noopener">\1</a>', E(x)) + '</li>' for x in a.get('src', []))
-    rel = ''.join(f'<a href="{no}-{x["id"]}.html">{E(x["t"])}</a>' for x in D['art'] if x['id'] != a['id'])
-    art = (f'<main><article><p class="kick">{no} · {E(a["s"])}</p><h1>{E(a["t"])}</h1>\n<p class="dek">{E(a["d"])}</p>'
+    more = [x for x in D['art'] if x['id'] != a['id']]
+    more = [dict(id=f'{no}-{x["id"]}', t=x['t'], s=x['s'], img=x.get('img')) for x in more] + [x for x in feed['items'] if x['no'] != no]
+    rel = ''.join(f'<a class="n" href="{x["id"]}.html">' + (f'<img src="../{E(x["img"])}" alt="" loading="lazy">' if x.get('img') else '<i></i>')
+                  + f'<span><small>{E(x["s"])}</small>{E(TMP.sub("", x["t"]))}</span></a>' for x in more[:4])
+    rel = f'<nav class="next" aria-label="이어서 읽을 기사"><h3>이어서 읽을 기사</h3>{rel}<div class="bt"><a href="../index.html">메인으로</a><a href="index.html">기사 모두 보기</a><a href="../index.html#all">갈 곳 찾기</a></div></nav>'
+    art = (f'<main><article><p class="kick">{no} · {E(a["s"])}{" · 임시 기사" if TMP.match(a["t"]) else ""}</p><h1>{E(TMP.sub("", a["t"]))}</h1>\n<p class="dek">{E(a["d"])}</p>'
            f'<p class="by">글 작은 우주 편집부 · AI 초안, 편집부 검토 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{body(a)}{fix}'
-           f'<div class="box"><h3>자료</h3><ol>{src_}</ol></div><div class="box rel"><h3>함께 읽기</h3>{rel}</div>'
-           '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수한다.</p></div></article></main>')
+           f'<div class="box"><h3>자료</h3><ol>{src_}</ol></div>'
+           '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수한다.</p></div>' + rel + '</article></main>')
     return s[:s.index('<main>')] + art + s[s.index('</main>') + 7:]
 
 
@@ -97,7 +104,7 @@ new = [x for x in new if x['aid'] == 'cover'] + sorted((x for x in new if x['aid
 feed['items'] = new + [x for x in feed['items'] if x['no'] != no]
 json.dump(feed, open('data/feed.json', 'w'), ensure_ascii=False)
 li = ''.join(f'<li>{"<img src=%s alt=%s loading=lazy>" % (chr(34) + "../" + E(x["img"]) + chr(34), chr(34) * 2) if x.get("img") else "<span class=syml>기사</span>"}'
-             f'<span><a href="{x["id"]}.html">{E(x["t"])}</a><small>{x["no"]} · {E(x["s"])} · {E(x["at"][:10])}</small><p>{E(x["d"])}</p></span></li>' for x in feed['items'])
+             f'<span><a href="{x["id"]}.html">{E(TMP.sub("", x["t"]))}</a><small>{x["no"]} · {E(x["s"])}{" · 임시 기사" if TMP.match(x["t"]) else ""} · {E(x["at"][:10])}</small><p>{E(x["d"])}</p></span></li>' for x in feed['items'])
 s = open('news/index.html').read()
 s = s[:s.index('<ul class="list">')] + f'<ul class="list">{li}</ul></main>' + s[s.index('</main>') + 7:]
 open('news/index.html', 'w').write(s)
