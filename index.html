@@ -486,8 +486,11 @@ function drawEnds(){const d=D;const sat=d.date,sun=new Date(new Date(sat+'T00:00
  document.getElementById('endl').innerHTML=ends.map(e=>`<button class="er" data-e="${esc(e.id)}"><em>${md(e.ed)} 끝</em><b>${esc(e.n)}</b><span>${esc(e.c||e.r)} · ${esc(e.v)}</span><span class="p">${esc(won(e))} →</span></button>`).join('')||'<p class="empty">이번 주말에 끝나는 곳이 없어요.</p>';}
  if(reg){document.getElementById('rg').value=reg;drawAll()}
  window.__su={drawGrid,drawAp,drawEnds,drawAll,get D(){return D},get ALL(){return ALL},get age(){return age},get reg(){return reg},setReg(v){reg=v;try{localStorage.setItem('su_reg',v)}catch(_){}const m=document.getElementById('myReg');if(m)m.value=v.includes(':')?'':v;const rg=document.getElementById('rg');if(rg)rg.value='';drawGrid();drawAp();drawEnds();drawAll()}};
- if(location.hash.startsWith('#e='))openE(decodeURIComponent(location.hash.slice(3)));
+ if(location.hash.startsWith('#e=')){const id=decodeURIComponent(location.hash.slice(3));BY[id]?openE(id):findIssue(I,d.no,id)}
 }
+/* 이번 호에 없는 행사 주소로 들어오면 그 행사가 실린 호를 찾아 연다 */
+async function findIssue(I,no,id){for(const x of (I.issues||[]).filter(x=>x.ev>0&&x.no!==no).sort((a,b)=>a.date<b.date?1:-1)){
+ try{const a=await fetch(`data/all_${x.no}.json`).then(r=>r.json());if(a.ev.some(e=>e.id===id)){location.replace('?no='+encodeURIComponent(x.no)+'#e='+encodeURIComponent(id));return}}catch(_){}}}
 function card(e,i){return `<button class="cd" data-e="${esc(e.id)}">${poster(e)}<span class="hd"><em>${String(i+1).padStart(2,'0')}</em><span>${esc(e.g)}</span></span><b class="tt">${esc(e.n)}</b><span class="hl">${esc(e.h||'')}</span><span class="ag">${e.agel.map(a=>`<i>${esc(a)}</i>`).join('')}</span><span class="bt"><span>${esc(e.c||e.r||'')}</span><span${e.free?' class="fr"':''}>${esc(won(e))}</span></span></button>`}
 function drawGrid(){const L=D.ev.filter(e=>!PAST(e)&&(!age||e.ages.includes(age))&&inReg(e));document.getElementById('grid').innerHTML=L.map((e,i)=>card(e,D.ev.indexOf(e))).join('');document.getElementById('gridEmpty').hidden=!!L.length}
 function resetAll(){try{document.getElementById('q').value='';for(const id of['rg','ag2','pr','tm']){const e=document.getElementById(id);if(e)e.value=''}cat='전체';MINE=false;SAT=false;document.querySelectorAll('#gch [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat==='전체'));document.querySelectorAll('#satB,#mineB').forEach(b=>b.setAttribute('aria-pressed','false'));drawAll()}catch(_){}}
