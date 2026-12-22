@@ -12,7 +12,9 @@
     "MANUAL-seoul-on-ice@1226",
     "MANUAL-seoul-on-ice@0102"
    ],
-   "ed": "2027-02-09"
+   "ed": "2027-02-09",
+   "f": "photos/place-rink3.jpg",
+   "cr": "2015년 서울광장 스케이트장 | 사진: Republic of Korea, CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "win-hwacheon",
@@ -64,7 +66,9 @@
    "u": "https://adventure.lotteworld.com/",
    "ids": [
     "MAN-CH-lotteworld"
-   ]
+   ],
+   "f": "photos/place-lwrink.jpg",
+   "cr": "롯데월드 아이스링크(2018년) | 사진: Christophe95, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "legoland",
