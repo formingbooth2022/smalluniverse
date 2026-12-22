@@ -1333,7 +1333,7 @@
    "r": "경기",
    "c": "성남",
    "d": "성남시가 여는 겨울 놀이터다.",
-   "u": "https://www.gyeongginambu.com/news/article.html?no=54330",
+   "u": "https://seongnam-winter.imweb.me/18",
    "ids": [
     "MAN-WIN-sn-skate",
     "MAN-WIN-sn-sled"
@@ -1425,7 +1425,7 @@
    "r": "충북",
    "c": "청주",
    "d": "튜브 썰매와 컬링, 꼬마기차가 있다.",
-   "u": "https://www.anewsa.com/detail.php?number=3226560",
+   "u": "https://www.newscj.com/news/articleView.html?idxno=3457989",
    "ids": [
     "MAN-WIN-cj-musim",
     "MAN-WIN-cj-saeng"
@@ -1439,7 +1439,7 @@
    "r": "강원",
    "c": "태백",
    "d": "대형 눈조각이 산 아래를 채우는 겨울 축제다.",
-   "u": "https://www.gwnews.org/news/articleView.html?idxno=273707",
+   "u": "https://www.taebaeksnow.com/",
    "ids": [
     "MAN-WIN-taebaek"
    ],
@@ -1454,11 +1454,11 @@
    "r": "강원",
    "c": "평창",
    "d": "언 강에서 송어를 낚고 눈썰매를 탄다.",
-   "u": "https://www.segye.com/newsView/20261216515505",
+   "u": "https://festival700.or.kr/board/view?bo_board=notice&bo_no=71&bo_view=view",
    "ids": [
     "MAN-WIN-pc-trout"
    ],
-   "ed": "2027-01-31",
+   "ed": "2027-02-09",
    "f": "photos/place-trout.jpg",
    "cr": "지난 축제 | 사진: Republic of Korea, CC BY-SA 2.0, 위키미디어 공용"
   },
@@ -1469,7 +1469,7 @@
    "r": "강원",
    "c": "홍천",
    "d": "송어 얼음낚시와 가족 실내낚시, 맨손 송어 잡기를 한다.",
-   "u": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2424383",
+   "u": "https://www.fnnews.com/news/202612161719087592",
    "ids": [
     "MAN-WIN-hongcheon"
    ],
@@ -1482,7 +1482,7 @@
    "r": "충남",
    "c": "청양",
    "d": "커다란 얼음분수와 눈 조각 사이에서 소가 끄는 썰매, 튜브 눈썰매, 얼음봅슬레이를 탄다.",
-   "u": "https://www.ardentnews.co.kr/news/articleView.html?idxno=23026",
+   "u": "https://alpsvill.com/%ea%b2%a8%ec%9a%b8%ec%b6%95%ec%a0%9c/%ec%96%bc%ec%9d%8c%eb%b6%84%ec%88%98%ec%b6%95%ec%a0%9c-%ec%86%8c%ea%b0%9c/",
    "ids": [
     "MAN-WIN-chilgap"
    ],
@@ -1507,8 +1507,8 @@
    "k": "겨울 놀이터",
    "r": "경기",
    "c": "포천",
-   "d": "눈썰매와 얼음썰매, 어린이 놀이기구, 얼음낚시, 실내낚시를 즐긴다.",
-   "u": "https://www.eroun.net/news/articleView.html?idxno=99706",
+   "d": "눈썰매와 회전썰매, 실내 낚시, 이글루를 즐긴다.",
+   "u": "https://www.dongjangkun.com/bbs/board.php?bo_table=notice&wr_id=10",
    "ids": [
     "MAN-WIN-pocheon"
    ],
@@ -1533,8 +1533,8 @@
    "k": "겨울 놀이터",
    "r": "경기",
    "c": "시흥",
-   "d": "스케이트장, 눈썰매장, 얼음썰매장이 모여 있다.",
-   "u": "https://www.kifuture.com/news/article.html?no=178294",
+   "d": "스케이트장, 얼음썰매장, 씽씽슬라이드가 모여 있다.",
+   "u": "https://www.shsi.or.kr/",
    "ids": [
     "MAN-WIN-siheung"
    ],
@@ -1560,7 +1560,7 @@
    "r": "경기",
    "c": "김포",
    "d": "120m 대형 슬로프와 가족 네 명이 함께 타는 80m 슬로프가 있다.",
-   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3785356",
+   "u": "https://www.fgy.or.kr/sledgepark/mainPage.do",
    "ids": [
     "MAN-WIN-gimpo"
    ],
@@ -1573,7 +1573,7 @@
    "r": "경기",
    "c": "남양주",
    "d": "어린이비전센터 옆에서 사계절 썰매를 탄다.",
-   "u": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1325296",
+   "u": "https://www.ncuc.or.kr/children/2336",
    "ids": [
     "MAN-WIN-namyangju"
    ],
@@ -1586,7 +1586,7 @@
    "r": "경기",
    "c": "용인",
    "d": "용인시가 겨울마다 여는 눈썰매장이다.",
-   "u": "https://www.gdtimes.kr/1276829",
+   "u": "https://www.yiyf.or.kr/yytc/lay1/bbs/S48T112C457/A/41/view.do?article_seq=311341",
    "ids": [
     "MAN-WIN-yongin"
    ],
@@ -1636,7 +1636,7 @@
    "r": "경남",
    "c": "진주",
    "d": "스케이트와 썰매를 타는 아이스링크와 튜브 슬라이드가 있다.",
-   "u": "https://www.newspim.com/news/view/20261220000051",
+   "u": "https://www.jinju.go.kr/yeyak/08871/10132/10133.web",
    "ids": [
     "MAN-WIN-jinju"
    ],
@@ -1719,7 +1719,7 @@
    "r": "부산",
    "c": "부산",
    "d": "악기와 도자기, 그림을 닷새 동안 집중해서 배운다.",
-   "u": "https://www.lecturernews.com/news/articleView.html?idxno=215652",
+   "u": "https://home.pen.go.kr/bacs/cm/cntnts/cntntsView.do?mi=10355&cntntsId=862",
    "ids": [
     "MAN-ART-busan"
    ]
@@ -1731,7 +1731,7 @@
    "r": "서울",
    "c": "서울 광진구",
    "d": "발레, 오케스트라, 그림책을 무료로 배울 초등학생을 뽑는다.",
-   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3784726",
+   "u": "https://www.naruart.or.kr/academy/art_view.php?idx=10119",
    "ids": [
     "MAN-ART-gwangjin"
    ]
