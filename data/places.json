@@ -26,7 +26,9 @@
     "MAN-WIN-hwacheon",
     "MAN-WIN-hwacheon-ice"
    ],
-   "ed": "2027-02-09"
+   "ed": "2027-02-09",
+   "f": "photos/place-hwacheon.jpg",
+   "cr": "2023년 축제 | 사진: Republic of Korea, CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "art-sac",
@@ -50,6 +52,31 @@
     "MAN-ART-sac-forest",
     "MAN-ART-sac-mummy",
     "MAN-ART-sac-mummy2"
+   ]
+  },
+  {
+   "id": "lotteworld",
+   "n": "롯데월드 어드벤처",
+   "k": "놀이공원",
+   "r": "서울",
+   "c": "서울 송파구",
+   "d": "실내에서 하루 종일 노는 놀이공원이다. 겨울에는 쿠키런 왕국으로 바뀐다.",
+   "u": "https://adventure.lotteworld.com/",
+   "ids": [
+    "MAN-CH-lotteworld"
+   ]
+  },
+  {
+   "id": "legoland",
+   "n": "레고랜드 코리아",
+   "k": "놀이공원",
+   "r": "강원",
+   "c": "춘천",
+   "d": "겨울에는 실내 놀이기구와 레고 체험을 모아 연다.",
+   "u": "https://www.legoland.kr/",
+   "ids": [
+    "MAN-CH-legoland-xmas",
+    "MAN-CH-legoland-winter"
    ]
   },
   {
@@ -118,15 +145,18 @@
   },
   {
    "id": "win-everland",
-   "n": "에버랜드 스노우 버스터",
-   "k": "겨울 놀이터",
+   "n": "에버랜드",
+   "k": "놀이공원",
    "r": "경기",
    "c": "용인",
-   "d": "놀이공원 안의 대형 눈썰매장이다.",
-   "u": "https://www.seoul.go.kr/story/skate/pc.html",
+   "d": "먼작귀 겨울축제와 대형 눈썰매장을 함께 즐긴다.",
+   "u": "https://web.everland.com/pick/2026/holiday-wish/index.html",
    "ids": [
+    "MAN-CH-everland",
     "MAN-WIN-everland"
-   ]
+   ],
+   "f": "photos/place-everland.jpg",
+   "cr": "지난 겨울 | 사진: Whitetiger, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "win-lantern",
@@ -815,7 +845,8 @@
    "u": "https://www.science.go.kr/",
    "ids": [
     "MAN-NSM-50398",
-    "MAN-NSM-50337"
+    "MAN-NSM-50337",
+    "MAN-ART-nsm"
    ],
    "f": "photos/place-nsm.jpg",
    "cr": "Yoo Chung, CC BY-SA 3.0, 위키미디어 공용"
@@ -1404,7 +1435,9 @@
    "ids": [
     "MAN-WIN-taebaek"
    ],
-   "ed": "2027-02-09"
+   "ed": "2027-02-09",
+   "f": "photos/place-taebaek1.jpg",
+   "cr": "2019년 축제 | 사진: 칼빈500, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "win-pctrout",
@@ -1417,7 +1450,9 @@
    "ids": [
     "MAN-WIN-pc-trout"
    ],
-   "ed": "2027-01-31"
+   "ed": "2027-01-31",
+   "f": "photos/place-trout.jpg",
+   "cr": "지난 축제 | 사진: Republic of Korea, CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "win-hongcheon",
@@ -1691,6 +1726,67 @@
    "u": "https://www.gukjenews.com/news/articleView.html?idxno=3784726",
    "ids": [
     "MAN-ART-gwangjin"
+   ]
+  },
+  {
+   "id": "lotteworld-bs",
+   "n": "롯데월드 어드벤처 부산",
+   "k": "놀이공원",
+   "r": "부산",
+   "c": "부산 기장군",
+   "d": "쿠키런 마법학당으로 꾸민 겨울 축제가 열린다.",
+   "u": "https://adventure.lotteworld.com/",
+   "ids": [
+    "MAN-CH-lotteworld-bs"
+   ]
+  },
+  {
+   "id": "craftkids",
+   "n": "서울공예박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "나무와 공예를 만지며 노는 무료 어린이박물관이다.",
+   "u": "https://craftmuseum.seoul.go.kr/",
+   "ids": [
+    "MAN-CH-craft-namu"
+   ]
+  },
+  {
+   "id": "gnsm",
+   "n": "국립과천과학관",
+   "k": "과학관·박물관",
+   "r": "경기",
+   "c": "과천",
+   "d": "공룡과 우주, 곤충을 하루에 만나는 큰 과학관이다.",
+   "u": "https://www.sciencecenter.go.kr/gnsm/",
+   "ids": [
+    "MAN-CH-gnsm-dark"
+   ]
+  },
+  {
+   "id": "dnsm",
+   "n": "국립대구과학관",
+   "k": "과학관·박물관",
+   "r": "대구",
+   "c": "대구 달성군",
+   "d": "음식 과학전과 양띠 해 전시가 함께 열린다.",
+   "u": "https://www.dnsm.or.kr/",
+   "ids": [
+    "MAN-CH-dnsm-food",
+    "MAN-CH-dnsm-sheep"
+   ]
+  },
+  {
+   "id": "cnosm",
+   "n": "국립청주해양과학관",
+   "k": "과학관·박물관",
+   "r": "충북",
+   "c": "청주",
+   "d": "살아 있는 해파리를 무료로 본다.",
+   "u": "https://www.cnosm.or.kr/",
+   "ids": [
+    "MAN-CH-cnosm-jelly"
    ]
   }
  ]
