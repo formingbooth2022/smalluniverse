@@ -318,7 +318,7 @@ footer a{text-decoration:underline}
 <div class="cvx" id="cvx" hidden></div><p class="cvr" id="cvr"></p>
 </section>
 
-<div class="sec" id="plcs" hidden><h2>아이와 자주 가는 곳</h2><p>백화점·스타필드·어린이 문화센터</p></div>
+<div class="sec" id="plcs" hidden><h2>아이와 자주 가는 곳</h2><p id="pln"></p></div>
 <div class="plk" id="plk" hidden></div><div class="pll" id="pll" hidden></div>
 
 <div class="sec" id="phs" hidden><h2>이미지로 보는 소식</h2><p><a href="#all">전체에서 찾기 →</a></p></div>
@@ -479,7 +479,7 @@ function afterHtml(e){const a=afterOf(e);if(!a)return '';const yt=q=>'https://ww
 
 const yOf=s=>(s||'').slice(0,4),issY=()=>yOf(D&&D.date);
 const mdy=s=>s?(yOf(s)!==issY()?yOf(s)+'.':'')+md(s):'';
-const period=e=>e.sd&&e.ed&&e.sd!==e.ed?(yOf(e.sd)!==yOf(e.ed)?`${yOf(e.sd)}.${md(e.sd)} – ${yOf(e.ed)}.${md(e.ed)}`:`${mdy(e.sd)} – ${mdy(e.ed)}`):(mdy(e.sd||e.ed)+(e.ed?'':' ~'));
+const period=e=>!e.sd&&!e.ed?'상시 운영':e.sd&&e.ed&&e.sd!==e.ed?(yOf(e.sd)!==yOf(e.ed)?`${yOf(e.sd)}.${md(e.sd)} – ${yOf(e.ed)}.${md(e.ed)}`:`${mdy(e.sd)} – ${mdy(e.ed)}`):(mdy(e.sd||e.ed)+(e.ed?'':' ~'));
 const SRCL={KOPIS:'공연예술통합전산망(KOPIS)','서울문화포털':'서울문화포털','서울공공예약':'서울시 공공서비스예약','문화정보원':'한국문화정보원'};
 const srcLab=e=>{const s=e.src||'';for(const k in SRCL)if(s.startsWith(k))return SRCL[k];return s.replace(/_/g,' ')};
 const apTm=(h,mi)=>(+h===0&&+mi<=2)||(+h===23&&+mi===59)?'':` ${+h}시${+mi?' '+(+mi)+'분':''}`;
@@ -588,11 +588,13 @@ function drawNews(items){const box=document.getElementById('newsBox'),M=x=>(D.ar
 /* 아이와 자주 가는 곳(data/places.json): 백화점, 어린이 문화센터, 과학관, 도서관 */
 let PL=[],PLK='';
 const plE=p=>(p.ids||[]).map(i=>BY[i]||BY[i.split('@')[0]]).filter(e=>e&&!(e.kind==='관람'&&PAST(e)));
+/* 장소 사진이 없으면 그곳 프로그램의 사진이나 포스터를 쓰고, 무엇인지 밝힌다 */
+const plP=p=>{if(p.f)return{f:p.f,cr:'사진 '+(p.cr||'')};const E=plE(p),h=E.find(e=>PH[e.id]),m=E.find(e=>e.img);return h?{f:PH[h.id][0].f,cr:`‘${h.n}’ 사진 ${PH[h.id][0].cr}`}:m?{f:m.img,cr:`‘${m.n}’ 포스터`}:null};
 function drawPl(){const near=p=>!reg||meRegOk(reg,p.r,p.c,p.n)?1:0,on=PL.length>=3;for(const i of['plcs','plk','pll'])document.getElementById(i).hidden=!on;if(!on)return;
- const K=[...new Set(PL.map(p=>p.k))],L=PL.filter(p=>!PLK||p.k===PLK).map((p,i)=>[near(p)*4+(p.f?2:0)+(plE(p).length?1:0),i,p]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[2]);
- document.getElementById('plk').innerHTML=['',...K].map(k=>`<button type="button" class="cpx" data-pk="${esc(k)}" aria-pressed="${k===PLK}">${esc(k||'전체')}</button>`).join('')+'<span class="ar"><button type="button" data-pd="-1" aria-label="이전 장소">←</button><button type="button" data-pd="1" aria-label="다음 장소">→</button></span>';
- const IC={'쇼핑몰·백화점':'gift','어린이 문화센터':'crayon','과학관·박물관':'rocket','도서관':'book'};
- document.getElementById('pll').innerHTML=L.map((p,i)=>{const E=plE(p);return `<article class="plc"><a class="pli${p.f?'':' ty'}" href="${esc(p.u)}" target="_blank" rel="noopener"${p.f?'':` style="background:${tint(i)}"`}>${p.f?`<img src="${esc(p.f)}" alt="" loading="lazy" decoding="async">`:svgI(IC[p.k]||'star')}<span><i>${esc([p.r,p.c].filter((x,j,a)=>x&&a.indexOf(x)===j).join(' '))}</i><b>${esc(p.n)}</b></span></a>${p.cr?`<small>사진 ${esc(p.cr)}</small>`:''}${E.length?`<ul>${E.slice(0,3).map(e=>`<li><button type="button" data-e="${esc(e.id)}">${esc(e.n)}<small>${esc(rowT(e))}</small></button></li>`).join('')}</ul>`:`<p>${esc(p.d||'')}</p>`}<a class="lnk" href="${esc(p.u)}" target="_blank" rel="noopener">공식 누리집 →</a></article>`}).join('')}
+ const K=[...new Set(PL.map(p=>p.k))],kc={},/* 같은 종류가 줄지어 나오지 않게 섞는다 */L=PL.filter(p=>!PLK||p.k===PLK).map((p,i)=>[near(p)*4+(plP(p)?2:0)+(PL.indexOf(p)<10?1:0),i,p]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>{const g=x[0]+x[2].k;return [...x,kc[g]=(kc[g]||0)+1]}).sort((a,b)=>b[0]-a[0]||a[3]-b[3]||a[1]-b[1]).map(x=>x[2]);
+ document.getElementById('pln').textContent=`백화점, 스타필드, 어린이 문화센터 등 ${PL.length}곳`;document.getElementById('plk').innerHTML=['',...K].map(k=>`<button type="button" class="cpx" data-pk="${esc(k)}" aria-pressed="${k===PLK}">${esc(k||'전체')}</button>`).join('')+'<span class="ar"><button type="button" data-pd="-1" aria-label="이전 장소">←</button><button type="button" data-pd="1" aria-label="다음 장소">→</button></span>';
+ const IC={'쇼핑몰·백화점':['gift','balloon','star','crayon'],'어린이 문화센터':['mask','palette','crayon'],'과학관·박물관':['rocket','moon','kite'],'도서관':['book']};
+ document.getElementById('pll').innerHTML=L.map((p,i)=>{const E=plE(p),F=plP(p);return `<article class="plc"><a class="pli${F?'':' ty'}" href="${esc(p.u)}" target="_blank" rel="noopener"${F?'':` style="background:${tint(i)}"`}>${F?`<img src="${esc(F.f)}" alt="" loading="lazy" decoding="async">`:svgI((IC[p.k]||['star'])[i%(IC[p.k]||[1]).length])}<span><i>${esc((p.c||'').startsWith(p.r)?p.c:[p.r,p.c].filter(Boolean).join(' '))}</i><b>${esc(p.n)}</b></span></a>${F?`<small>${esc(F.cr)}</small>`:''}${E.length?`<ul>${E.slice(0,3).map(e=>`<li><button type="button" data-e="${esc(e.id)}">${esc(e.n)}<small>${esc(rowT(e))}</small></button></li>`).join('')}</ul>`:`<p>${esc(p.d||'')}</p>`}<a class="lnk" href="${esc(p.u)}" target="_blank" rel="noopener">공식 누리집 →</a></article>`}).join('')}
 document.addEventListener('click',ev=>{const k=ev.target.closest('[data-pk]'),d=ev.target.closest('[data-pd]'),l=document.getElementById('pll');if(k){PLK=k.dataset.pk;drawPl();l.scrollLeft=0}else if(d)l.scrollBy({left:+d.dataset.pd*l.clientWidth*.8,behavior:'smooth'})});
 fetch('data/places.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{PL=j.items||[];const t=()=>D&&window.__su?drawPl():setTimeout(t,200);if(PL.length)t()}).catch(()=>{});
 /* 아이콘 줄: 누를 때마다 이번 주에 갈 곳 하나를 뽑는다. 고른 나이와 동네가 있으면 거기에서 뽑는다 */
