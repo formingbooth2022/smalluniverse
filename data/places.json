@@ -63,7 +63,9 @@
     "MAN-SF-suwon-1226",
     "MAN-SF-suwon-popup",
     "MAN-SF-suwon-hong"
-   ]
+   ],
+   "f": "photos/place-starfield-suwon.jpg",
+   "cr": "Bykim2012, CC0, 위키미디어 공용"
   },
   {
    "id": "starfield-goyang",
@@ -76,7 +78,9 @@
    "ids": [
     "MAN-SF-goyang-forest",
     "MAN-SF-goyang-teeniping"
-   ]
+   ],
+   "f": "photos/place-starfield-goyang.jpg",
+   "cr": "Choikwangmo25, CC0, 위키미디어 공용"
   },
   {
    "id": "starfield-anseong",
@@ -104,7 +108,9 @@
     "MAN-SF-coex-1225",
     "MAN-SF-coex-dokkaebi",
     "MAN-SF-coex-market"
-   ]
+   ],
+   "f": "photos/place-starfield-coex.jpg",
+   "cr": "Dr. Thomas Liptak, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "starfield-wirye",
@@ -733,7 +739,9 @@
    "u": "https://www.starfield.co.kr/coexmall/main.do",
    "ids": [
     "MAN-SF-coex-dokkaebi"
-   ]
+   ],
+   "f": "photos/place-byeolmadang.jpg",
+   "cr": "chsyang, 퍼블릭 도메인, 위키미디어 공용"
   },
   {
    "id": "byeolmadang-suwon",
