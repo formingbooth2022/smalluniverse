@@ -178,6 +178,8 @@ for d in ('news', 'pages'):
             s = re.sub(r'<nav><a href=.*?</nav></header>', NAV, s, count=1, flags=re.S)
             if f != 'workbook.html' and 'exit.js' not in s:
                 s = s.replace('</head>', '<script src="/exit.js?v=1" defer></script></head>', 1)
+            if 'count.js' not in s:
+                s = s.replace('</head>', '<script src="/count.js?v=1" defer></script></head>', 1)
             open(p, 'w').write(s.replace('</head>', CSS + '</head>', 1))
 if bare:
     print('사진도 포스터도 없는 행사 칸:', ', '.join(dict.fromkeys(bare)))
