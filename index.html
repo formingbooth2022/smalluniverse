@@ -369,7 +369,7 @@ footer a{text-decoration:underline}
 <div id="shade"></div>
 <aside id="pn" role="dialog" aria-modal="true" aria-label="행사 상세"></aside>
 
-<script src="stage.js?v=6"></script>
+<script src="stage.js?v=7"></script>
 <script src="dong.js?v=1"></script>
 <script>
 const MEGU=['동대문','서대문','영등포','강남','강동','강북','강서','관악','광진','구로','금천','노원','도봉','동작','마포','서초','성동','성북','송파','양천','용산','은평','종로','중랑','중구'];
@@ -578,20 +578,22 @@ const kin=e=>(/호두까기|난타|마술|인형극/.exec(e.n)||[e.id])[0];
 const vary=L=>{const c={};return L.map((e,i)=>[(c[kin(e)]=(c[kin(e)]||0)+1)*100+i,e]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
 const crs=L=>[...new Set(L.map(x=>x.cr))].join(' / ');
 const kidly=e=>(e.ages.includes('a0')?2:0)+(/어린이|인형|마술|놀이|체험|겨울왕국|미녀와|두들|꿈공장|마하/.test(e.n)&&!/특별공연, /.test(e.n)?3:0);
-function drawPho(){/* 고른 나이와 동네에 맞는 것을 앞에 두고, 모자라면 다른 곳으로 채운다 */const ok=e=>(!age||e.ages.includes(age)?2:0)+(inReg(e)?1:0),L=vary(ALL.filter(e=>PH[e.id]&&!PAST(e)).sort((a,b)=>ok(b)-ok(a)||kidly(b)-kidly(a)||Math.min(3,PH[b.id].length)-Math.min(3,PH[a.id].length))).slice(0,16),k=L.map(e=>e.id).join();document.getElementById('phs').hidden=document.getElementById('stg').hidden=L.length<3;
- if(L.length<3||k===PHK)return;PHK=k;drawCov();Stage.mount(document.getElementById('stg'),L.map(e=>({id:e.id,h:e.h||e.n,s:[e.h?e.n:'',period(e),place(e),e.a].filter(Boolean).join(' · '),cr:crs(PH[e.id]),ph:PH[e.id].slice(0,5).map(x=>x.f),a:((D.art||[]).find(a=>(a.ids||[]).includes(e.id))||{}).id})),{open:openE,read:a=>location.href=`news/${encodeURIComponent(D.no+'-'+a)}.html`})}
+/* 큰 자리에는 가로 1,200픽셀 이상인 사진을 먼저 쓴다. 건물 사진은 커도 앞세우지 않는다. 넉넉하면 작은 사진은 뺀다 */
+const hqX=x=>x.w>=1200&&!/장소|구청|옛 |^참고 사진/.test(x.cr),hq=L=>{const b=L.filter(hqX);return b.length>2?b:[...b,...L.filter(x=>!hqX(x))]},hqN=i=>(PH[i]||[]).some(hqX)?0:1;
+function drawPho(){/* 고른 나이와 동네에 맞는 것을 앞에 두고, 모자라면 다른 곳으로 채운다 */const ok=e=>(!age||e.ages.includes(age)?2:0)+(inReg(e)?1:0),L=vary(ALL.filter(e=>PH[e.id]&&!PAST(e)).sort((a,b)=>ok(b)-ok(a)||hqN(a.id)-hqN(b.id)||kidly(b)-kidly(a)||Math.min(3,PH[b.id].length)-Math.min(3,PH[a.id].length))).slice(0,16),k=L.map(e=>e.id).join();document.getElementById('phs').hidden=document.getElementById('stg').hidden=L.length<3;
+ if(L.length<3||k===PHK)return;PHK=k;drawCov();Stage.mount(document.getElementById('stg'),L.map(e=>({id:e.id,h:e.h||e.n,s:[e.h?e.n:'',period(e),place(e),e.a].filter(Boolean).join(' · '),cr:crs(PH[e.id]),ph:hq(PH[e.id]).slice(0,5).map(x=>x.f),a:((D.art||[]).find(a=>(a.ids||[]).includes(e.id))||{}).id})),{open:openE,read:a=>location.href=`news/${encodeURIComponent(D.no+'-'+a)}.html`})}
 /* 첫 화면 큰 사진: 어린아이도 들어가고 이번 호가 고른 행사를 앞에 둔다. 한 행사에서 한 장, 너무 길거나 작은 사진은 뺀다 */
 let COV=0;
 function drawCov(){if(COV)return;const inA=new Set((D.art||[]).flatMap(a=>a.ids||[])),big=x=>x.w>=700&&!/^참고 사진/.test(x.cr)&&x.w/x.h<2.1&&x.w/x.h>1.2;
- const L=vary(ALL.filter(e=>(PH[e.id]||[]).some(big)&&!PAST(e)&&e.ages.some(a=>a==='a0'||a==='a1')).map(e=>[(inA.has(e.id)?3:0)+(e.pick?2:0)+(e.ed>D.date?1:0)+kidly(e),e]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])).slice(0,8);if(L.length<3)return;COV=1;
- const S2=L.map(e=>({x:PH[e.id].filter(big).sort((a,b)=>Math.abs(a.w/a.h-1.35)-Math.abs(b.w/b.h-1.35))[0],e})),el=document.getElementById('cvx');document.getElementById('top').classList.add('big');el.hidden=false;
+ const L=vary(ALL.filter(e=>(PH[e.id]||[]).some(big)&&!PAST(e)&&e.ages.some(a=>a==='a0'||a==='a1')).map(e=>[(inA.has(e.id)?3:0)+(e.pick?2:0)+(e.ed>D.date?1:0)+kidly(e)+(PH[e.id].some(x=>big(x)&&hqX(x))?6:0),e]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])).slice(0,8);if(L.length<3)return;COV=1;
+ const S2=L.map(e=>({x:PH[e.id].filter(big).sort((a,b)=>hqX(b)-hqX(a)||Math.abs(a.w/a.h-1.35)-Math.abs(b.w/b.h-1.35))[0],e})),el=document.getElementById('cvx');document.getElementById('top').classList.add('big');el.hidden=false;
  Stage.cover(el,S2.map(({x,e})=>({f:x.f,id:e.id,t:e.n,s:[period(e),place(e),e.a].filter(Boolean).join(' · ')})),{open:openE,show:i=>document.getElementById('cvr').textContent='사진 '+S2[i].x.cr});el.addEventListener('click',ev=>{if(ev.target.closest('.cvv')){const t=el.querySelector('.cvt');t&&t.click()}})}
 const TINT=['#FFD9C2','#CFE3FB','#FFE79E','#D3ECC9','#E6D7F3','#FAD3DD'],tint=i=>TINT[i%TINT.length];
 const apIcon=e=>{const t=e.raw||e.n||'';return /빙상|스케이트|아이스/.test(t)?'shoe':/수영|한강|아리수|샛강/.test(t)?'wave':/독서|도서관|그림책/.test(t)?'book':/그리|그려|김홍도|한국화/.test(t)?'palette':/초롱|판잣|역사|유적|장충단|독립/.test(t)?'lantern':/새들|숲|정원/.test(t)?'kite':/탐정|탐험|박물관/.test(t)?'rocket':/공예|엮기|만들/.test(t)?'crayon':iconOf(e)};
 /* 기획기사: 사진이 있으면 돌아가며 보이고, 없으면 포스터, 그것도 없으면 그림을 놓는다 */
 let NK='';
 function drawNews(items){const box=document.getElementById('newsBox'),M=x=>(D.art||[]).find(a=>D.no===x.no&&a.id===x.aid)||{},L=[...items].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).sort((x,y)=>(y.no===D.no)-(x.no===D.no)).slice(0,5),k=L.map(x=>x.id).join()+Object.keys(PH).length;if(k===NK)return;NK=k;
- box.innerHTML=L.map((x,i)=>{const E=(x.ids||M(x).ids||[]).map(j=>BY[j]).filter(Boolean),F=[...new Map(E.flatMap(e=>(PH[e.id]||[]).slice(0,2)).map(y=>[y.f,y])).values()].filter(y=>y.w/y.h<2.4&&y.w/y.h>.9).slice(0,6),P=[...new Set([x.img,...E.map(e=>e.img)].filter(Boolean))].slice(0,3);
+ box.innerHTML=L.map((x,i)=>{const E=(x.ids||M(x).ids||[]).map(j=>BY[j]).filter(Boolean),F=hq([...new Map(E.flatMap(e=>hq(PH[e.id]||[]).slice(0,2)).map(y=>[y.f,y])).values()].filter(y=>y.w/y.h<2.4&&y.w/y.h>.9)).slice(0,6),P=[...new Set([x.img,...E.map(e=>e.img)].filter(Boolean))].slice(0,3);
   return `<a class="acp${i?'':' on'}" href="news/${esc(x.id)}.html">${F.length?`<span class="fsh one" data-cy="${esc(JSON.stringify(F.map(y=>y.f)))}"><img src="${esc(F[0].f)}" alt="" loading="lazy" decoding="async"></span>`:P.length?`<span class="fsh n${P.length}">${P.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join('')}</span>`:`<span class="fsh ty" style="--tc:${tint(i+2)}">${svgI(/강습|특강|도서관/.test(x.t)?'crayon':'star')}</span>`}<em>${esc(x.s)}</em><span class="act"><i>${esc(x.s)}${/^\[임시\]/.test(x.t)?' · 임시 기사':''}</i><b>${esc(x.t.replace(/^\[임시\]\s*/,''))}</b><span>${esc(x.d)}</span>${F.length?`<small>사진 ${esc(crs(F))}</small>`:''}</span></a>`}).join('');if(L.length)Stage.accordion(box)}
 /* 아이와 자주 가는 곳(data/places.json): 백화점, 어린이 문화센터, 과학관, 도서관 */
 /* 사진도 포스터도 없는 프로그램은 열리는 장소의 사진을 빌려 쓰고, 출처를 함께 적는다 */
