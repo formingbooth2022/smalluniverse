@@ -582,7 +582,7 @@ function drawPho(){/* 고른 나이와 동네에 맞는 것을 앞에 두고, �
  if(L.length<3||k===PHK)return;PHK=k;drawCov();Stage.mount(document.getElementById('stg'),L.map(e=>({id:e.id,h:e.h||e.n,s:[e.h?e.n:'',period(e),place(e),e.a].filter(Boolean).join(' · '),cr:crs(PH[e.id]),ph:PH[e.id].slice(0,5).map(x=>x.f),a:((D.art||[]).find(a=>(a.ids||[]).includes(e.id))||{}).id})),{open:openE,read:a=>location.href=`news/${encodeURIComponent(D.no+'-'+a)}.html`})}
 /* 첫 화면 큰 사진: 어린아이도 들어가고 이번 호가 고른 행사를 앞에 둔다. 한 행사에서 한 장, 너무 길거나 작은 사진은 뺀다 */
 let COV=0;
-function drawCov(){if(COV)return;const inA=new Set((D.art||[]).flatMap(a=>a.ids||[])),big=x=>x.w>=700&&x.w/x.h<2.1&&x.w/x.h>1.2;
+function drawCov(){if(COV)return;const inA=new Set((D.art||[]).flatMap(a=>a.ids||[])),big=x=>x.w>=700&&!/^참고 사진/.test(x.cr)&&x.w/x.h<2.1&&x.w/x.h>1.2;
  const L=vary(ALL.filter(e=>(PH[e.id]||[]).some(big)&&!PAST(e)&&e.ages.some(a=>a==='a0'||a==='a1')).map(e=>[(inA.has(e.id)?3:0)+(e.pick?2:0)+(e.ed>D.date?1:0)+kidly(e),e]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])).slice(0,8);if(L.length<3)return;COV=1;
  const S2=L.map(e=>({x:PH[e.id].filter(big).sort((a,b)=>Math.abs(a.w/a.h-1.35)-Math.abs(b.w/b.h-1.35))[0],e})),el=document.getElementById('cvx');document.getElementById('top').classList.add('big');el.hidden=false;
  Stage.cover(el,S2.map(({x,e})=>({f:x.f,id:e.id,t:e.n,s:[period(e),place(e),e.a].filter(Boolean).join(' · ')})),{open:openE,show:i=>document.getElementById('cvr').textContent='사진 '+S2[i].x.cr});el.addEventListener('click',ev=>{if(ev.target.closest('.cvv')){const t=el.querySelector('.cvt');t&&t.click()}})}
