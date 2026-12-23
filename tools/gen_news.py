@@ -119,10 +119,39 @@ def body(a):
 CSS = ('<style id="nv2">:root{--m:#5c5a55;--hi:#A94409}.kick,.by,figcaption,.list small,.box h3{font-family:inherit!important;font-size:14px!important}'
        '.top nav a{font-size:15.5px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}.egrid{margin:18px 0 26px}.ecard .syml{font-weight:900;font-size:14px;text-align:center}'
        ':root{--exr:99px;--exh:#A94409}.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.ecard .ech i{border-radius:12px;padding:3px 10px;line-height:1.45}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}b,h1,h2,h3,p,li,a{overflow-wrap:anywhere}header.top nav{white-space:nowrap}.wm{white-space:nowrap}@media(max-width:374px){header.top{gap:6px!important;padding:0 12px!important}.top nav a{font-size:13.5px!important;margin-left:8px!important}}'
+       '''.k3{margin:0 0 28px;padding:18px 20px;background:#FBF8F1;border-radius:20px}.k3 h3{font-size:15px;font-weight:900;margin:0 0 10px}.k3 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.k3 dt{font-weight:800;color:var(--hi);white-space:nowrap;font-size:15.5px;line-height:1.6}.k3 dd{margin:0;font-size:16px;line-height:1.6}@media(max-width:600px){.k3 dl{grid-template-columns:1fr;gap:0}.k3 dd{margin-bottom:10px}.k3 dd:last-child{margin-bottom:0}}.qb{margin:36px 0 0;padding:22px 20px;background:#F6C445;color:#171717;border-radius:20px}.qb small{display:block;font-size:14px;font-weight:800;margin-bottom:6px;opacity:.85}.qb b{display:block;font-size:21px;font-weight:850;line-height:1.45;letter-spacing:-.02em}.trb{margin:30px 0 0;border-top:3px solid var(--k);padding-top:14px}.trb h3{font-size:19px;font-weight:900;margin:0 0 6px}.trb p{margin:0 0 10px;font-size:15.5px;line-height:1.6}.trb a{display:block;padding:10px 0;border-top:1px solid #0002;font-weight:800;font-size:16px;line-height:1.45;color:var(--k);text-decoration:none}.trb a:hover{text-decoration:underline}'''
        '.pho img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}.pho.v img{object-fit:contain;background:#f4efe4}.next{margin:44px 0 0;border-top:3px solid var(--k);padding-top:16px}.next h3{font-size:19px;font-weight:900;margin:0 0 10px}.next .n{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #0002;color:var(--k);text-decoration:none;font-weight:800;line-height:1.45}.next .n:hover{color:var(--hi)}.next .n img,.next .n i{width:72px;aspect-ratio:3/4;object-fit:cover;background:#f4efe4;display:block}.next small{display:block;font-size:14px;color:var(--hi)}'
        '.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--k);color:var(--k);font-weight:800;text-decoration:none}.bt a:first-child{background:var(--k);color:#fff}</style>')
 NAV = '<nav><a href="../index.html#all">찾기</a><a href="../index.html#all?c=apply">신청 받는 곳</a><a href="../news/index.html">기사</a><a href="../about.html">소개</a></nav></header>'
 base = open(f'news/{no}-cover.html').read()
+
+
+TR = json.load(open('data/trends.json'))['items'] if os.path.exists('data/trends.json') else []
+
+
+def key_box(a):
+    """긴 기사 앞의 요점. 기사 JSON의 k: [[이름, 한 줄], ...]"""
+    return '<section class="k3"><h3>먼저 읽는 요점</h3><dl>' + ''.join(f'<dt>{E(x)}</dt><dd>{E(y)}</dd>' for x, y in a['k']) + '</dl></section>' if a.get('k') else ''
+
+
+def q_box(a):
+    """기사 끝의 물음 하나. '아이와 나눌 질문: '이 앞에 있으면 작은 제목으로 뗀다."""
+    if not a.get('q'):
+        return ''
+    h, _, q = a['q'].rpartition(': ')
+    return f'<aside class="qb"><small>{E(h or "보러 가기 전에")}</small><b>{E(q)}</b></aside>'
+
+
+def trend_box(a):
+    """이 기사가 들어간 흐름(data/trends.json)과 그 흐름의 다른 기사"""
+    me = f'{no}-{a["id"]}'
+    T = {x['id']: x['t'] for x in feed['items']}
+    T.update({f'{no}-{x["id"]}': x['t'] for x in D['art']})
+    for t in TR:
+        if me in t['ids'] and (L := [i for i in t['ids'] if i != me and i in T]):
+            return (f'<section class="trb"><h3>요즘 흐름 · {E(t["t"])}</h3><p>{E(t["d"])}</p>'
+                    + ''.join(f'<a href="{i}.html">{E(TMP.sub("", T[i]))}</a>' for i in L) + '</section>')
+    return ''
 
 
 def page(a, src):
@@ -151,7 +180,7 @@ def page(a, src):
                   + f'<span><small>{E(x["s"])}</small>{E(TMP.sub("", x["t"]))}</span></a>' for x in more[:4])
     rel = f'<nav class="next" aria-label="이어서 읽을 기사"><h3>이어서 읽을 기사</h3>{rel}<div class="bt"><a href="../index.html">메인으로</a><a href="index.html">기사 모두 보기</a><a href="../index.html#all">갈 곳 찾기</a></div></nav>'
     art = (f'<main><article><p class="kick">{no} · {E(a["s"])}{" · 임시 기사" if TMP.match(a["t"]) else ""}</p><h1>{E(TMP.sub("", a["t"]))}</h1>\n<p class="dek">{E(a["d"])}</p>'
-           f'<p class="by">글 작은 우주 편집부 · AI 초안, 편집부 검토 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{body(a)}{fix}'
+           f'<p class="by">글 작은 우주 편집부 · AI 초안, 편집부 검토 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{key_box(a)}{body(a)}{q_box(a)}{trend_box(a)}{fix}'
            f'<div class="box"><h3>자료</h3><ol>{src_}</ol></div>'
            '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수합니다.</p></div>' + rel + '</article></main>')
     return s[:s.index('<main>')] + art + s[s.index('</main>') + 7:]
