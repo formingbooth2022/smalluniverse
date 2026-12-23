@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""찾기 목록의 작은 포스터(thumbs/<행사 id>.webp, 폭 180px)를 만든다. 이미 있는 것은 건너뛴다.
+"""찾기 목록의 작은 포스터(thumbs/<행사 id>.webp, 폭 640px, 원본이 작으면 원본 크기)를 만든다. 이미 있는 것은 건너뛴다.
 사용: python3 tools/thumbs.py No.02   (저장소 맨 위에서 실행). 못 받은 포스터가 있으면 오류로 끝난다."""
 import io, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -20,10 +20,11 @@ def make(e):
     except Exception:
         return i
     if not os.path.exists(f'posters/{i}.jpg'):
-        b = im.resize((600, round(im.height * 600 / im.width))) if im.width > 600 else im
-        b.save(f'posters/{i}.jpg', quality=84)
-    im = im.resize((180, round(im.height * 180 / im.width)))
-    im.crop((0, 0, 180, min(im.height, 270))).save(d, quality=70)
+        b = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS) if im.width > 1000 else im
+        b.save(f'posters/{i}.jpg', quality=87)
+    w = min(640, im.width)
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    im.crop((0, 0, w, min(im.height, w * 3 // 2))).save(d, quality=78)
 
 
 bad = [x for x in ThreadPoolExecutor(3).map(make, json.load(open(f'data/all_{sys.argv[1]}.json'))['ev']) if x]
