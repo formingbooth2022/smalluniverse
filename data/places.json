@@ -97,7 +97,9 @@
    "u": "https://www.starfield.co.kr/hanam/main.do",
    "ids": [
     "MAN-SF-hanam-lego"
-   ]
+   ],
+   "f": "photos/sf-hanam-3.jpg",
+   "cr": "스타필드 하남 | 사진: 스타필드 누리집"
   },
   {
    "id": "hs-kids",
@@ -120,7 +122,9 @@
     "MAN-HSKIDS-PE0007",
     "MAN-HSKIDS-PE0011",
     "MAN-HSKIDS-PE0027"
-   ]
+   ],
+   "f": "photos/place-hs-kids-0.jpg",
+   "cr": "화성시어린이문화센터 | 사진: 화성시어린이문화센터 누리집"
   },
   {
    "id": "yi-forest",
@@ -149,7 +153,9 @@
     "MAN-WIN-ttukseom",
     "MAN-WIN-yeouido"
    ],
-   "ed": "2027-02-14"
+   "ed": "2027-02-14",
+   "f": "photos/place-win-hangang-0.jpg",
+   "cr": "한강공원 눈썰매장 | 사진: 한강공원 누리집"
   },
   {
    "id": "win-everland",
@@ -177,7 +183,9 @@
    "ids": [
     "MAN-WIN-lantern"
    ],
-   "ed": "2027-01-31"
+   "ed": "2027-01-31",
+   "f": "photos/place-win-lantern-0.jpg",
+   "cr": "서울빛초롱축제 | 사진: 내 손안에 서울 누리집"
   },
   {
    "id": "starfield-suwon",
@@ -223,7 +231,9 @@
     "MAN-SF-anseong-1225",
     "MAN-SF-anseong-1227",
     "MAN-SF-anseong-lego"
-   ]
+   ],
+   "f": "photos/sf-anseong-7.jpg",
+   "cr": "스타필드 안성 | 사진: 스타필드 누리집"
   },
   {
    "id": "starfield-coex",
@@ -252,7 +262,9 @@
    "ids": [
     "MAN-SF-wirye-1227",
     "MANUAL-starfield-wirye-parade"
-   ]
+   ],
+   "f": "photos/sf-wirye-16.jpg",
+   "cr": "스타필드 시티 위례 | 사진: 스타필드 누리집"
   },
   {
    "id": "starfield-bucheon",
@@ -265,7 +277,9 @@
    "ids": [
     "MAN-SF-bucheon-1226",
     "MAN-SF-bucheon-parade"
-   ]
+   ],
+   "f": "photos/sf-bucheon-22.jpg",
+   "cr": "스타필드 시티 부천 | 사진: 스타필드 누리집"
   },
   {
    "id": "starfield-myeongji",
@@ -277,7 +291,9 @@
    "u": "https://www.starfield.co.kr/myeongji/main.do",
    "ids": [
     "MAN-SF-myeongji-parade"
-   ]
+   ],
+   "f": "photos/sf-myeongji-33.jpg",
+   "cr": "스타필드 시티 명지 | 사진: 스타필드 누리집"
   },
   {
    "id": "hyundai-220",
@@ -317,7 +333,9 @@
     "MAN-HD-220-40691",
     "MAN-HD-220-40689",
     "MAN-HD-220-39916"
-   ]
+   ],
+   "f": "photos/hd-21.jpg",
+   "cr": "‘키즈 플라워: 겨울 열매와 원형 폼 센터피스’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-260",
@@ -355,7 +373,9 @@
     "MAN-HD-260-41590",
     "MAN-HD-260-42058",
     "MAN-HD-260-40698"
-   ]
+   ],
+   "f": "photos/hd-34.jpg",
+   "cr": "‘통아트 신통방통 미술나라: 잭과 콩나무’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-270",
@@ -390,7 +410,9 @@
     "MAN-HD-270-5130",
     "MAN-HD-270-21060",
     "MAN-HD-270-38553"
-   ]
+   ],
+   "f": "photos/hd-57.jpg",
+   "cr": "‘신기한 과학교실’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-410",
@@ -429,7 +451,9 @@
     "MAN-HD-410-43001",
     "MAN-HD-410-50999",
     "MAN-HD-410-51629"
-   ]
+   ],
+   "f": "photos/hd-58.jpg",
+   "cr": "‘롤리팝 쿠키 만들기’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-420",
@@ -509,7 +533,9 @@
     "MAN-HD-450-31758",
     "MAN-HD-450-15478",
     "MAN-HD-450-25841"
-   ]
+   ],
+   "f": "photos/hd-87.jpg",
+   "cr": "‘동물 시계 만들기’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-470",
@@ -547,7 +573,9 @@
     "MAN-HD-470-24213",
     "MAN-HD-470-22021",
     "MAN-HD-470-24156"
-   ]
+   ],
+   "f": "photos/hd-106.jpg",
+   "cr": "‘ABC 꼬마 쉐프 놀이터 감자 스마일 샌드위치’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-480",
@@ -580,7 +608,9 @@
     "MAN-HD-480-25393",
     "MAN-HD-480-25531",
     "MAN-HD-480-25323"
-   ]
+   ],
+   "f": "photos/hd-108.jpg",
+   "cr": "‘과학교실: 시어버터핸크림’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-750",
@@ -618,7 +648,9 @@
     "MAN-HD-750-12879",
     "MAN-HD-750-9716",
     "MAN-HD-750-12860"
-   ]
+   ],
+   "f": "photos/hd-129.jpg",
+   "cr": "‘슛돌이쌤과 함께 아만타타: 한 칸 한 칸 올라가요!’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "hyundai-290",
@@ -656,7 +688,9 @@
     "MAN-HD-290-31438",
     "MAN-HD-290-29626",
     "MAN-HD-290-15179"
-   ]
+   ],
+   "f": "photos/hd-152.jpg",
+   "cr": "‘루미루미아트 퍼포먼스 미술: 점과 선으로 멋진 화가가 될 수 있어요 (털실)’ 강좌 | 사진: 현대백화점 문화센터 누리집"
   },
   {
    "id": "shinsegae-03",
@@ -694,7 +728,9 @@
     "MAN-SSG-03-P2353284",
     "MAN-SSG-03-P2476920",
     "MAN-SSG-03-P2586966"
-   ]
+   ],
+   "f": "photos/ssg-14.jpg",
+   "cr": "‘소풍가는 하마 온가족 클래스-쉐프님 멋져요!’ 강좌 | 사진: 신세계 아카데미 누리집"
   },
   {
    "id": "shinsegae-16",
@@ -726,7 +762,9 @@
     "MAN-SSG-16-P2586712",
     "MAN-SSG-16-P2689685",
     "MAN-SSG-16-P2698327"
-   ]
+   ],
+   "f": "photos/ssg-24.jpg",
+   "cr": "‘눈사람 케이크 만들기’ 강좌 | 사진: 신세계 아카데미 누리집"
   },
   {
    "id": "shinsegae-18",
@@ -851,7 +889,9 @@
     "MAN-SSG-40-P2359298",
     "MAN-SSG-40-P2472282",
     "MAN-SSG-40-P2692357"
-   ]
+   ],
+   "f": "photos/ssg-40.jpg",
+   "cr": "‘그림책 미술 〈새해 마음 달력〉’ 강좌 | 사진: 신세계 아카데미 누리집"
   },
   {
    "id": "shinsegae-70",
@@ -957,7 +997,9 @@
     "MAN-SSG-D1-T22688753",
     "MAN-SSG-D1-P2689404",
     "MAN-SSG-D1-P2698534"
-   ]
+   ],
+   "f": "photos/ssg-47.jpg",
+   "cr": "‘넥스페리움 과학탐험 〈화산 양초〉’ 강좌 | 사진: 신세계 아카데미 누리집"
   },
   {
    "id": "lotte-culture",
@@ -988,7 +1030,9 @@
     "MAN-GCM-128",
     "MAN-GCM-117",
     "MAN-GCM-126"
-   ]
+   ],
+   "f": "photos/place-gcm-0.jpg",
+   "cr": "경기도어린이박물관 | 사진: 경기도어린이박물관 누리집"
   },
   {
    "id": "ngcm",
@@ -1001,7 +1045,9 @@
    "ids": [
     "MAN-NGCM-142",
     "MAN-NGCM-a74763b0"
-   ]
+   ],
+   "f": "photos/place-ngcm-1.jpg",
+   "cr": "경기북부어린이박물관 | 사진: 경기북부어린이박물관 누리집"
   },
   {
    "id": "goyangcm",
@@ -1013,7 +1059,9 @@
    "u": "https://goyangcm.or.kr/Main/",
    "ids": [
     "MANUAL-goyang-kidsmuseum-xmas@1226"
-   ]
+   ],
+   "f": "photos/place-goyangcm-0.jpg",
+   "cr": "고양어린이박물관 | 사진: 고양어린이박물관 누리집"
   },
   {
    "id": "csc",
@@ -1073,7 +1121,9 @@
     "MAN-NCM-city",
     "MAN-NCM-color",
     "MAN-NCM-baby"
-   ]
+   ],
+   "f": "photos/place-ncm-0.jpg",
+   "cr": "국립어린이박물관 | 사진: 국립어린이박물관 누리집"
   },
   {
    "id": "djkids",
@@ -1091,7 +1141,9 @@
     "MAN-DJKIDS-1655798a",
     "MAN-DJKIDS-58805443",
     "MAN-DJKIDS-037ed11a"
-   ]
+   ],
+   "f": "photos/place-djkids-1.jpg",
+   "cr": "대전어린이회관 | 사진: 대전어린이회관 누리집"
   },
   {
    "id": "cachildren",
@@ -1329,7 +1381,9 @@
    "u": "https://dcw.daegu.go.kr/",
    "ids": [
     "MAN-DGKIDS-nuri"
-   ]
+   ],
+   "f": "photos/place-dgkids-0.jpg",
+   "cr": "대구어린이세상 | 사진: 대구어린이세상 누리집"
   },
   {
    "id": "mmca-kids",
@@ -1341,7 +1395,9 @@
    "u": "https://www.mmca.go.kr/visitingInfo/childArtMuseumInfo.do",
    "ids": [
     "MAN-MMCA-SENSE"
-   ]
+   ],
+   "f": "photos/place-mmca-kids-0.jpg",
+   "cr": "국립현대미술관 어린이미술관 | 사진: 국립현대미술관 누리집"
   },
   {
    "id": "sema-buk",
@@ -1658,7 +1714,9 @@
    "u": "https://www.astrocamp.net/sub01/03.php?ca_id=80",
    "ids": [
     "MAN-AST-ansan"
-   ]
+   ],
+   "f": "photos/place-astro-ansan-1.jpg",
+   "cr": "안산어린이천문대 | 사진: 어린이천문대 누리집"
   },
   {
    "id": "astro",
@@ -1680,7 +1738,9 @@
     "MAN-AST-gwanggyo",
     "MAN-AST-seoseoul",
     "MAN-AST-sejong"
-   ]
+   ],
+   "f": "photos/place-astro-0.jpg",
+   "cr": "어린이천문대 | 사진: 어린이천문대 누리집"
   },
   {
    "id": "jbchild",
@@ -1719,7 +1779,9 @@
     "MAN-WIN-sn-skate",
     "MAN-WIN-sn-sled"
    ],
-   "ed": "2027-02-14"
+   "ed": "2027-02-14",
+   "f": "photos/place-win-seongnam-0.jpg",
+   "cr": "성남 스케이트장·썰매장 | 사진: 성남 겨울 놀이터 누리집"
   },
   {
    "id": "win-yangjae",
@@ -1867,7 +1929,9 @@
    "ids": [
     "MAN-WIN-chilgap"
    ],
-   "ed": "2027-02-14"
+   "ed": "2027-02-14",
+   "f": "photos/place-win-chilgap-0.jpg",
+   "cr": "칠갑산 얼음분수축제 | 사진: 칠갑산 알프스마을 누리집"
   },
   {
    "id": "win-gongju",
@@ -1906,7 +1970,9 @@
    "ids": [
     "MAN-WIN-yangpyeong"
    ],
-   "ed": "2027-03-07"
+   "ed": "2027-03-07",
+   "f": "photos/place-win-yangpyeong-1.jpg",
+   "cr": "양평빙송어축제 | 사진: 대한민국 구석구석 누리집"
   },
   {
    "id": "win-siheung",
@@ -1945,7 +2011,9 @@
    "ids": [
     "MAN-WIN-gimpo"
    ],
-   "ed": "2027-02-14"
+   "ed": "2027-02-14",
+   "f": "photos/place-win-gimpo-0.jpg",
+   "cr": "김포 사계절썰매장 | 사진: 김포 사계절썰매장 누리집"
   },
   {
    "id": "win-namyangju",
@@ -1983,7 +2051,9 @@
    "u": "https://www.seoul.go.kr/story/skate/pc.html",
    "ids": [
     "MAN-WIN-folk"
-   ]
+   ],
+   "f": "photos/place-win-folk-0.jpg",
+   "cr": "한국민속촌 눈썰매장 | 사진: 한국민속촌 누리집"
   },
   {
    "id": "win-seoulland",
@@ -1995,7 +2065,9 @@
    "u": "https://www.seoul.go.kr/story/skate/pc.html",
    "ids": [
     "MAN-WIN-seoulland"
-   ]
+   ],
+   "f": "photos/place-win-seoulland-0.jpg",
+   "cr": "서울랜드 눈썰매장 | 사진: 서울랜드 누리집"
   },
   {
    "id": "win-childhall",
@@ -2166,7 +2238,9 @@
    "ids": [
     "MAN-CH-dnsm-food",
     "MAN-CH-dnsm-sheep"
-   ]
+   ],
+   "f": "photos/place-dnsm-0.jpg",
+   "cr": "국립대구과학관 | 사진: 국립대구과학관 누리집"
   },
   {
    "id": "cnosm",
@@ -2178,7 +2252,9 @@
    "u": "https://www.cnosm.or.kr/",
    "ids": [
     "MAN-CH-cnosm-jelly"
-   ]
+   ],
+   "f": "photos/place-cnosm-1.jpg",
+   "cr": "국립청주해양과학관 | 사진: 국립청주해양과학관 누리집"
   },
   {
    "id": "shinsegae-15",
@@ -2235,7 +2311,9 @@
    "u": "https://www.konjiamresort.co.kr/ski/sled.dev",
    "ids": [
     "MAN-RS-konjiam"
-   ]
+   ],
+   "f": "photos/place-rs-konjiam-1.jpg",
+   "cr": "곤지암리조트 | 사진: 곤지암리조트 누리집"
   },
   {
    "id": "rs-jeju-hw",
@@ -2250,7 +2328,9 @@
     "MAN-RS-hw-keyring",
     "MAN-RS-hw-gift",
     "MAN-RS-hw-tangerine"
-   ]
+   ],
+   "f": "photos/place-rs-jeju-hw-4.jpg",
+   "cr": "한화리조트 제주 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-geoje-hw",
@@ -2263,7 +2343,9 @@
    "ids": [
     "MAN-RS-hw-bubble",
     "MAN-RS-hw-concert"
-   ]
+   ],
+   "f": "photos/place-rs-geoje-hw-0.jpg",
+   "cr": "한화리조트 거제 벨버디어 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-waterpia",
@@ -2275,7 +2357,9 @@
    "u": "https://www.hanwharesort.co.kr/irsweb/resort3/event/event_view.do?et_seq=3463",
    "ids": [
     "MAN-RS-hw-waterpia"
-   ]
+   ],
+   "f": "photos/place-rs-waterpia-6.jpg",
+   "cr": "설악 워터피아 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-oakvalley",
@@ -2287,7 +2371,9 @@
    "u": "https://oakvalley.co.kr/ski/snow-park",
    "ids": [
     "MAN-RS-oakvalley"
-   ]
+   ],
+   "f": "photos/place-rs-oakvalley-0.jpg",
+   "cr": "오크밸리 | 사진: 오크밸리 누리집"
   },
   {
    "id": "rs-high1",
@@ -2314,7 +2400,9 @@
    "ids": [
     "MAN-RS-hw-berry",
     "MAN-RS-hw-hat"
-   ]
+   ],
+   "f": "photos/place-rs-daecheon-1.jpg",
+   "cr": "한화리조트 대천 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-jindo",
@@ -2326,7 +2414,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-jindo"
-   ]
+   ],
+   "f": "photos/place-rs-jindo-0.jpg",
+   "cr": "쏠비치 진도 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-namhae",
@@ -2338,7 +2428,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-namhae"
-   ]
+   ],
+   "f": "photos/place-rs-namhae-1.jpg",
+   "cr": "쏠비치 남해 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-cheongsong",
@@ -2350,7 +2442,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-cheongsong"
-   ]
+   ],
+   "f": "photos/place-rs-cheongsong-3.jpg",
+   "cr": "소노벨 청송 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-byeonsan",
@@ -2362,7 +2456,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-byeonsan"
-   ]
+   ],
+   "f": "photos/place-rs-byeonsan-4.jpg",
+   "cr": "소노벨 변산 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-danyang",
@@ -2374,7 +2470,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-danyang"
-   ]
+   ],
+   "f": "photos/place-rs-danyang-5.jpg",
+   "cr": "소노벨 단양 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-cheonan",
@@ -2386,7 +2484,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-cheonan"
-   ]
+   ],
+   "f": "photos/place-rs-cheonan-6.jpg",
+   "cr": "소노벨 천안 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-sonogeoje",
@@ -2398,7 +2498,9 @@
    "u": "https://www.sonohotelsresorts.com/",
    "ids": [
     "MAN-RS-rudolph-geoje"
-   ]
+   ],
+   "f": "photos/place-rs-sonogeoje-2.jpg",
+   "cr": "소노캄 거제 | 사진: 소노호텔앤리조트 누리집"
   },
   {
    "id": "rs-forest",
@@ -2411,7 +2513,9 @@
    "ids": [
     "MAN-RS-resom-snowman",
     "MAN-RS-resom-terrarium"
-   ]
+   ],
+   "f": "photos/place-rs-forest-0.jpg",
+   "cr": "포레스트 리솜 | 사진: 리솜리조트 누리집"
   },
   {
    "id": "rs-splas",
@@ -2448,7 +2552,9 @@
    "ids": [
     "MAN-RS-ks-pc",
     "MAN-RS-ks-kidscamp"
-   ]
+   ],
+   "f": "photos/place-rs-kspc-0.jpg",
+   "cr": "켄싱턴호텔 평창 | 사진: 켄싱턴호텔 평창 누리집"
   },
   {
    "id": "rs-ksseorak",
@@ -2500,7 +2606,9 @@
    "u": "https://www.hanwharesort.co.kr/",
    "ids": [
     "MAN-RS-hw-cake"
-   ]
+   ],
+   "f": "photos/place-rs-sanjeong-2.jpg",
+   "cr": "한화리조트 산정호수 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-yongin",
@@ -2512,7 +2620,9 @@
    "u": "https://www.hanwharesort.co.kr/",
    "ids": [
     "MAN-RS-hw-mug"
-   ]
+   ],
+   "f": "photos/place-rs-yongin-3.jpg",
+   "cr": "한화리조트 용인 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-yangyang",
@@ -2524,7 +2634,9 @@
    "u": "https://www.hanwharesort.co.kr/irsweb/resort3/event/event_view.do?et_seq=3454",
    "ids": [
     "MAN-RS-hw-cookie"
-   ]
+   ],
+   "f": "photos/place-rs-yangyang-5.jpg",
+   "cr": "브리드호텔 양양 | 사진: 한화리조트 누리집"
   },
   {
    "id": "rs-shinhwa",
@@ -2536,7 +2648,9 @@
    "u": "https://www.shinhwaworld.com/",
    "ids": [
     "MAN-RS-shinhwa"
-   ]
+   ],
+   "f": "photos/place-rs-shinhwa-0.jpg",
+   "cr": "제주신화월드 | 사진: 제주신화월드 누리집"
   },
   {
    "id": "rs-paradise",
@@ -2548,7 +2662,9 @@
    "u": "https://www.busanparadisehotel.co.kr/",
    "ids": [
     "MAN-RS-paradise"
-   ]
+   ],
+   "f": "photos/place-rs-paradise-0.jpg",
+   "cr": "파라다이스 호텔 부산 | 사진: 파라다이스 호텔 부산 누리집"
   },
   {
    "id": "rs-walkerhill",
@@ -2560,7 +2676,9 @@
    "u": "https://www.walkerhill.com/",
    "ids": [
     "MAN-RS-walkerhill"
-   ]
+   ],
+   "f": "photos/place-rs-walkerhill-0.jpg",
+   "cr": "워커힐 | 사진: 워커힐 누리집"
   },
   {
    "id": "rs-aq-yeosu",
@@ -2586,7 +2704,9 @@
    "u": "https://m.aquaplanet.co.kr/jeju/index.do",
    "ids": [
     "MAN-RS-aq-jeju"
-   ]
+   ],
+   "f": "photos/place-rs-aq-jeju-0.jpg",
+   "cr": "아쿠아플라넷 제주 | 사진: 아쿠아플라넷 누리집"
   },
   {
    "id": "rs-aq-gwanggyo",
@@ -2598,7 +2718,9 @@
    "u": "https://m.aquaplanet.co.kr/gwanggyo/index.do",
    "ids": [
     "MAN-RS-aq-gwanggyo"
-   ]
+   ],
+   "f": "photos/place-rs-aq-gwanggyo-0.jpg",
+   "cr": "아쿠아플라넷 광교 | 사진: 아쿠아플라넷 누리집"
   },
   {
    "id": "jj-acc",
@@ -2647,7 +2769,9 @@
    "ids": [
     "MAN-JJ-mmsm-xmas",
     "MAN-JJ-mmsm"
-   ]
+   ],
+   "f": "photos/place-jj-mmsm-0.jpg",
+   "cr": "목포어린이바다과학관 | 사진: 목포어린이바다과학관 누리집"
   },
   {
    "id": "jj-mnhm",
@@ -2720,7 +2844,9 @@
     "MAN-JJ-ymms-snow",
     "MAN-JJ-ymms-jet",
     "MAN-JJ-ymms"
-   ]
+   ],
+   "f": "photos/place-jj-ymms-0.jpg",
+   "cr": "국립여수해양기상과학관 | 사진: 국립여수해양기상과학관 누리집"
   },
   {
    "id": "jj-fishsci",
@@ -2732,7 +2858,9 @@
    "u": "https://jgmfsm.jeonnam-gwangju.go.kr/",
    "ids": [
     "MAN-JJ-fishsci"
-   ]
+   ],
+   "f": "photos/place-jj-fishsci-4.jpg",
+   "cr": "전남 해양수산과학관 | 사진: 전남 해양수산과학관 누리집"
   },
   {
    "id": "jj-jnm",
@@ -2760,7 +2888,9 @@
    "ids": [
     "MAN-JJ-dino",
     "MAN-JJ-dino-slide"
-   ]
+   ],
+   "f": "photos/place-jj-dino-0.jpg",
+   "cr": "익산 다이노키즈월드 | 사진: 익산시 누리집"
   },
   {
    "id": "jj-jewel",
@@ -2773,7 +2903,9 @@
    "ids": [
     "MAN-JJ-jewel-xmas",
     "MAN-JJ-jewel-sheep"
-   ]
+   ],
+   "f": "photos/place-jj-jewel-0.jpg",
+   "cr": "익산 보석박물관 | 사진: 익산 보석박물관 누리집"
   },
   {
    "id": "jj-sangha",
@@ -2785,7 +2917,9 @@
    "u": "https://www.sanghafarm.co.kr/",
    "ids": [
     "MAN-JJ-sangha"
-   ]
+   ],
+   "f": "photos/place-jj-sangha-0.jpg",
+   "cr": "상하농원 | 사진: 상하농원 누리집"
   },
   {
    "id": "jj-namwon",
@@ -2854,7 +2988,9 @@
    "u": "https://www.snoopygarden.com/",
    "ids": [
     "MAN-JJ-snoopy"
-   ]
+   ],
+   "f": "photos/place-jj-snoopy-0.jpg",
+   "cr": "스누피가든 | 사진: 스누피가든 누리집"
   },
   {
    "id": "jj-ecoland",
@@ -2878,7 +3014,9 @@
    "u": "https://artemuseum.com/jeju",
    "ids": [
     "MAN-JJ-arte"
-   ]
+   ],
+   "f": "photos/place-jj-arte-0.jpg",
+   "cr": "아르떼뮤지엄 제주 | 사진: 아르떼뮤지엄 누리집"
   },
   {
    "id": "jj-citrus",
@@ -2890,7 +3028,9 @@
    "u": "https://culture.seogwipo.go.kr/citrus/index.htm",
    "ids": [
     "MAN-JJ-citrus"
-   ]
+   ],
+   "f": "photos/place-jj-citrus-1.jpg",
+   "cr": "서귀포 감귤박물관 | 사진: 서귀포 감귤박물관 누리집"
   },
   {
    "id": "jj-jejulib",
