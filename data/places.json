@@ -3153,6 +3153,544 @@
    "d": "초등학생이 여러 재료와 공구로 만들고 싶은 것을 만드는 작업실이다. 예약하고 간다.",
    "u": "https://www.gdlibrary.or.kr/ja/menu/717/content",
    "ids": []
+  },
+  {
+   "id": "gov-kc-dj",
+   "n": "동작구 서울형 키즈카페 18곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 동작구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-DJ230901",
+    "MAN-GOV-KC-DJ250901",
+    "MAN-GOV-KC-DJ260602",
+    "MAN-GOV-KC-DJ260901",
+    "MAN-GOV-KC-DJ260401",
+    "MAN-GOV-KC-DJ260201",
+    "MAN-GOV-KC-DJ251003",
+    "MAN-GOV-KC-DJ241203",
+    "MAN-GOV-KC-DJ241201",
+    "MAN-GOV-KC-DJ241202",
+    "MAN-GOV-KC-DJ221102",
+    "MAN-GOV-KC-DJ240701",
+    "MAN-GOV-KC-DJ241008",
+    "MAN-GOV-KC-DJ260205",
+    "MAN-GOV-KC-DJ241006",
+    "MAN-GOV-KC-DJ230701",
+    "MAN-GOV-KC-DJ241204",
+    "MAN-GOV-KC-DJ241004"
+   ]
+  },
+  {
+   "id": "gov-kc-yc",
+   "n": "양천구 서울형 키즈카페 11곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 양천구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-YC231201",
+    "MAN-GOV-KC-YC260201",
+    "MAN-GOV-KC-YC260601",
+    "MAN-GOV-KC-YC251204",
+    "MAN-GOV-KC-YC251003",
+    "MAN-GOV-KC-YC250501",
+    "MAN-GOV-KC-YC250603",
+    "MAN-GOV-KC-YC250202",
+    "MAN-GOV-KC-YC250201",
+    "MAN-GOV-KC-YC231206",
+    "MAN-GOV-KC-YC221101"
+   ]
+  },
+  {
+   "id": "gov-kc-db",
+   "n": "도봉구 서울형 키즈카페 8곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 도봉구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-DB231001",
+    "MAN-GOV-KC-DB260801",
+    "MAN-GOV-KC-DB241103",
+    "MAN-GOV-KC-DB241101",
+    "MAN-GOV-KC-DB241102",
+    "MAN-GOV-KC-DB250401",
+    "MAN-GOV-KC-DB231201",
+    "MAN-GOV-KC-DB231202"
+   ]
+  },
+  {
+   "id": "gov-kc-gj",
+   "n": "광진구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 광진구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GJ240401",
+    "MAN-GOV-KC-GJ251101",
+    "MAN-GOV-KC-GJ260101",
+    "MAN-GOV-KC-GJ230202",
+    "MAN-GOV-KC-GJ240903",
+    "MAN-GOV-KC-GJ240902",
+    "MAN-GOV-KC-GJ241001"
+   ]
+  },
+  {
+   "id": "gov-kc-gs",
+   "n": "강서구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 강서구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GS260401",
+    "MAN-GOV-KC-GS241101",
+    "MAN-GOV-KC-GS230801",
+    "MAN-GOV-KC-GS240802",
+    "MAN-GOV-KC-GS241201",
+    "MAN-GOV-KC-GS260601",
+    "MAN-GOV-KC-GS261202"
+   ]
+  },
+  {
+   "id": "gov-kc-sp",
+   "n": "송파구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 송파구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-SP260101",
+    "MAN-GOV-KC-SP240401",
+    "MAN-GOV-KC-SP250301",
+    "MAN-GOV-KC-SP250401",
+    "MAN-GOV-KC-SP250402",
+    "MAN-GOV-KC-SP251101",
+    "MAN-GOV-KC-SP260102"
+   ]
+  },
+  {
+   "id": "gov-kc-ga",
+   "n": "관악구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 관악구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GA240101",
+    "MAN-GOV-KC-GA241201",
+    "MAN-GOV-KC-GA241203",
+    "MAN-GOV-KC-GA250301",
+    "MAN-GOV-KC-GA250401",
+    "MAN-GOV-KC-GA251101",
+    "MAN-GOV-KC-GA261101"
+   ]
+  },
+  {
+   "id": "gov-kc-sb",
+   "n": "성북구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 성북구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-SB240201",
+    "MAN-GOV-KC-SB251201",
+    "MAN-GOV-KC-SB240903",
+    "MAN-GOV-KC-SB240702",
+    "MAN-GOV-KC-SB240801",
+    "MAN-GOV-KC-SB240902",
+    "MAN-GOV-KC-SB260302"
+   ]
+  },
+  {
+   "id": "gov-kc-ep",
+   "n": "은평구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 은평구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-EP260501",
+    "MAN-GOV-KC-EP260502",
+    "MAN-GOV-KC-EP260503",
+    "MAN-GOV-KC-EP250501",
+    "MAN-GOV-KC-EP250301",
+    "MAN-GOV-KC-EP250601",
+    "MAN-GOV-KC-EP260302"
+   ]
+  },
+  {
+   "id": "gov-kc-jr",
+   "n": "중랑구 서울형 키즈카페 7곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 중랑구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-JR240501",
+    "MAN-GOV-KC-JR220801",
+    "MAN-GOV-KC-JR251102",
+    "MAN-GOV-KC-JR250401",
+    "MAN-GOV-KC-JR251101",
+    "MAN-GOV-KC-JR250504",
+    "MAN-GOV-KC-JR260301"
+   ]
+  },
+  {
+   "id": "gov-kc-mp",
+   "n": "마포구 서울형 키즈카페 6곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 마포구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-MP260701",
+    "MAN-GOV-KC-MP230802",
+    "MAN-GOV-KC-MP251201",
+    "MAN-GOV-KC-MP260201",
+    "MAN-GOV-KC-MP260705",
+    "MAN-GOV-KC-MP260706"
+   ]
+  },
+  {
+   "id": "gov-kc-gd",
+   "n": "강동구 서울형 키즈카페 6곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 강동구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GD230201",
+    "MAN-GOV-KC-GD250601",
+    "MAN-GOV-KC-GD250101",
+    "MAN-GOV-KC-GD230202",
+    "MAN-GOV-KC-GD231201",
+    "MAN-GOV-KC-GD240101"
+   ]
+  },
+  {
+   "id": "gov-kc-sm",
+   "n": "서대문구 서울형 키즈카페 6곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 서대문구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-SM240501",
+    "MAN-GOV-KC-SM251101",
+    "MAN-GOV-KC-SM241101",
+    "MAN-GOV-KC-SM250101",
+    "MAN-GOV-KC-SM250102",
+    "MAN-GOV-KC-SM260101"
+   ]
+  },
+  {
+   "id": "gov-kc-sc",
+   "n": "서초구 서울형 키즈카페 6곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 서초구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-SC231001",
+    "MAN-GOV-KC-SC231201",
+    "MAN-GOV-KC-SC240404",
+    "MAN-GOV-KC-SC240801",
+    "MAN-GOV-KC-SC251201",
+    "MAN-GOV-KC-SC260801"
+   ]
+  },
+  {
+   "id": "gov-kc-dmm",
+   "n": "동대문구 서울형 키즈카페 5곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 동대문구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-DM250102",
+    "MAN-GOV-KC-DM250301",
+    "MAN-GOV-KC-DM250103",
+    "MAN-GOV-KC-DM250901",
+    "MAN-GOV-KC-DM250304"
+   ]
+  },
+  {
+   "id": "gov-kc-gr",
+   "n": "구로구 서울형 키즈카페 4곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 구로구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GR241001",
+    "MAN-GOV-KC-GR261001",
+    "MAN-GOV-KC-GR250201",
+    "MAN-GOV-KC-GR250505"
+   ]
+  },
+  {
+   "id": "gov-kc-jg",
+   "n": "중구 서울형 키즈카페 4곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 중구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-JG250301",
+    "MAN-GOV-KC-JG240301",
+    "MAN-GOV-KC-JG250701",
+    "MAN-GOV-KC-JG251201"
+   ]
+  },
+  {
+   "id": "gov-kc-jn",
+   "n": "종로구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-JN251201",
+    "MAN-GOV-KC-JN220501",
+    "MAN-GOV-KC-JN260701"
+   ]
+  },
+  {
+   "id": "gov-kc-sd",
+   "n": "성동구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 성동구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-SD260401",
+    "MAN-GOV-KC-SD221201",
+    "MAN-GOV-KC-SD240701"
+   ]
+  },
+  {
+   "id": "gov-kc-nw",
+   "n": "노원구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 노원구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-NW240901",
+    "MAN-GOV-KC-NW240701",
+    "MAN-GOV-KC-NW260302"
+   ]
+  },
+  {
+   "id": "gov-kc-kc",
+   "n": "금천구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 금천구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-KC240902",
+    "MAN-GOV-KC-KC240901",
+    "MAN-GOV-KC-KC260501"
+   ]
+  },
+  {
+   "id": "gov-kc-yf",
+   "n": "영등포구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 영등포구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-YF231001",
+    "MAN-GOV-KC-YF241001",
+    "MAN-GOV-KC-YF260101"
+   ]
+  },
+  {
+   "id": "gov-kc-ys",
+   "n": "용산구 서울형 키즈카페 3곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 용산구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-YS231001",
+    "MAN-GOV-KC-YS241201",
+    "MAN-GOV-KC-YS260401"
+   ]
+  },
+  {
+   "id": "gov-kc-gn",
+   "n": "강남구 서울형 키즈카페 2곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 강남구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GN251201",
+    "MAN-GOV-KC-GN240902"
+   ]
+  },
+  {
+   "id": "gov-kc-gb",
+   "n": "강북구 서울형 키즈카페 2곳",
+   "k": "공공 키즈카페",
+   "r": "서울",
+   "c": "서울 강북구",
+   "d": "구마다 있는 공공 실내 놀이터다. 우리동네키움포털에서 예약한다.",
+   "u": "https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeList.do",
+   "ids": [
+    "MAN-GOV-KC-GB230601",
+    "MAN-GOV-KC-GB251001"
+   ]
+  },
+  {
+   "id": "gov-icsafe",
+   "n": "인천국민안전체험관",
+   "k": "과학관·박물관",
+   "r": "인천",
+   "c": "인천",
+   "d": "작은 도시와 비행기, 가상현실로 안전을 배우는 무료 체험관이다.",
+   "u": "https://www.incheon.go.kr/res/RE030101/lnbnsExprnView?resveGroupSn=192&resveProgrmSeCode=E&progrmSn=1855",
+   "ids": [
+    "MAN-GOV-IC1855",
+    "MAN-GOV-IC1858",
+    "MAN-GOV-IC1859",
+    "MAN-GOV-IC1861"
+   ]
+  },
+  {
+   "id": "gov-icwood",
+   "n": "인천대공원 목재문화체험장",
+   "k": "과학관·박물관",
+   "r": "인천",
+   "c": "인천 남동구",
+   "d": "나무 놀이터와 나이별 나무 공방이 있다.",
+   "u": "https://www.incheon.go.kr/res/RE030101/lnbnsExprnView?resveGroupSn=135&resveProgrmSeCode=E&progrmSn=1867",
+   "ids": [
+    "MAN-GOV-IC1867",
+    "MAN-GOV-IC1868",
+    "MAN-GOV-IC1869"
+   ]
+  },
+  {
+   "id": "gov-bsfish",
+   "n": "부산어촌민속관",
+   "k": "과학관·박물관",
+   "r": "부산",
+   "c": "부산 북구",
+   "d": "겨울방학마다 바다를 주제로 만들기와 연극을 연다.",
+   "u": "https://reserve.busan.go.kr/exprn/list",
+   "ids": [
+    "MAN-GOV-BS1777",
+    "MAN-GOV-BS3331",
+    "MAN-GOV-BS1799",
+    "MAN-GOV-BS1776",
+    "MAN-GOV-BS2584",
+    "MAN-GOV-BS1760",
+    "MAN-GOV-BS1761"
+   ]
+  },
+  {
+   "id": "gov-bskkum",
+   "n": "꿈누리 키즈카페(부산 아동보호종합센터)",
+   "k": "공공 키즈카페",
+   "r": "부산",
+   "c": "부산 서구",
+   "d": "미취학 어린이가 노는 공공 실내 놀이터다.",
+   "u": "https://reserve.busan.go.kr/exprn/view?resveGroupSn=530&progrmSn=2851",
+   "ids": [
+    "MAN-GOV-BS2851"
+   ]
+  },
+  {
+   "id": "gov-sewage",
+   "n": "서울하수도과학관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 성동구",
+   "d": "버린 물이 깨끗해지는 과정을 실험으로 배우는 무료 과학관이다.",
+   "u": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219145739780092",
+   "ids": [
+    "MAN-GOV-Y261219145739780092",
+    "MAN-GOV-Y261219111633720670",
+    "MAN-GOV-Y261219143213377827",
+    "MAN-GOV-Y261219143600504667",
+    "MAN-GOV-Y261219144310844273"
+   ]
+  },
+  {
+   "id": "gov-butterfly",
+   "n": "불암산 나비정원",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 노원구",
+   "d": "겨울에도 온실에서 곤충 수업을 연다.",
+   "u": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209112602895714",
+   "ids": [
+    "MAN-GOV-Y261209112602895714",
+    "MAN-GOV-Y261211182023733087",
+    "MAN-GOV-Y261211183623485512"
+   ]
+  },
+  {
+   "id": "gov-gvalley",
+   "n": "G밸리산업박물관",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 구로구",
+   "d": "구로공단의 역사를 가족이 함께 배우는 박물관이다.",
+   "u": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261205100409255788",
+   "ids": [
+    "MAN-GOV-Y261205100409255788",
+    "MAN-GOV-Y261215112426463435"
+   ]
+  },
+  {
+   "id": "gov-mapo365",
+   "n": "마포365천문대",
+   "k": "과학관·박물관",
+   "r": "서울",
+   "c": "서울 마포구",
+   "d": "낮에도 밤에도 망원경으로 하늘을 보는 구립 천문대다.",
+   "u": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261023162909946017",
+   "ids": [
+    "MAN-GOV-Y261023162909946017",
+    "MAN-GOV-Y261019141333223259",
+    "MAN-GOV-Y261222175736374896",
+    "MAN-GOV-Y261222180606456537",
+    "MAN-GOV-Y261222180954380180"
+   ]
   }
  ]
 }
