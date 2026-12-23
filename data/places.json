@@ -2660,7 +2660,9 @@
    "ids": [
     "MAN-JJ-mnhm-xmas",
     "MAN-JJ-mnhm"
-   ]
+   ],
+   "f": "photos/place-jj-mnhm.jpg",
+   "cr": "목포자연사박물관 | 사진: S Shamima Nasrin, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "jj-gjnm",
@@ -2672,7 +2674,9 @@
    "u": "https://gwangju.museum.go.kr/child/index.do",
    "ids": [
     "MAN-JJ-gjnm-kids"
-   ]
+   ],
+   "f": "photos/place-jj-gjnm.jpg",
+   "cr": "국립광주박물관 | 사진: Leedkmn, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "jj-garden",
@@ -2685,7 +2689,9 @@
    "ids": [
     "MAN-JJ-garden",
     "MAN-JJ-garden-magic"
-   ]
+   ],
+   "f": "photos/place-jj-garden.jpg",
+   "cr": "순천만국가정원 | 사진: 한국문화관광연구원, 공공누리 1유형, 위키미디어 공용"
   },
   {
    "id": "jj-gokseong",
@@ -2697,7 +2703,9 @@
    "u": "https://www.gokseong.go.kr/tour/tourist/region?idx=53&mode=view",
    "ids": [
     "MAN-JJ-gokseong"
-   ]
+   ],
+   "f": "photos/place-jj-gokseong.jpg",
+   "cr": "섬진강기차마을 | 사진: Smiley.toerist, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "jj-ymms",
@@ -2737,7 +2745,9 @@
    "ids": [
     "MAN-JJ-jnm-kids",
     "MAN-JJ-jnm-play"
-   ]
+   ],
+   "f": "photos/place-jj-jnm.jpg",
+   "cr": "국립전주박물관 어린이박물관 | 사진: 강동원0, CC0, 위키미디어 공용"
   },
   {
    "id": "jj-dino",
@@ -2799,7 +2809,9 @@
    "u": "https://www.tpf.or.kr/t1/contents/tkdprogram1_2.do",
    "ids": [
     "MAN-JJ-tkd"
-   ]
+   ],
+   "f": "photos/place-jj-tkd.jpg",
+   "cr": "무주 태권도원 | 사진: 대한민국 정부 코리아넷, CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "jj-jam",
@@ -2816,7 +2828,9 @@
     "MAN-JJ-jam-kaleido",
     "MAN-JJ-jam-heli",
     "MAN-JJ-jam-lamp"
-   ]
+   ],
+   "f": "photos/place-jj-jam.jpg",
+   "cr": "제주항공우주박물관(2014년) | 사진: Hunini, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "jj-jejunm",
