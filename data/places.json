@@ -1236,10 +1236,32 @@
    "k": "과학관·박물관",
    "r": "광주",
    "c": "광주 북구",
-   "d": "포켓몬 화석 특별전이 열리고 있다.",
+   "d": "포켓몬 화석 특별전과 액체질소 실험쇼, 주말 과학교실을 연다.",
    "u": "https://www.sciencecenter.or.kr/",
    "ids": [
-    "MAN-GSM-pokemon"
+    "MAN-JJ-gsm-santa",
+    "MAN-JJ-gsm-xmas",
+    "MAN-JJ-gsm-sled",
+    "MAN-JJ-gsm-show",
+    "MAN-GSM-pokemon",
+    "MAN-JJ-gsm-steam",
+    "MAN-JJ-gsm-ddoru",
+    "MAN-JJ-gsm-albert",
+    "MAN-JJ-gsm-star",
+    "MAN-JJ-gsm-brick",
+    "MAN-JJ-gsm-hamster",
+    "MAN-JJ-gsm-artemis",
+    "MAN-JJ-gsm-med",
+    "MAN-JJ-gsm-csi",
+    "MAN-JJ-gsm-gifted",
+    "MAN-JJ-gsm-3d",
+    "MAN-JJ-gsm-space",
+    "MAN-JJ-gsm-safe",
+    "MAN-JJ-gsm-bio",
+    "MAN-JJ-gsm-lab",
+    "MAN-JJ-gsm-ai3",
+    "MAN-JJ-gsm-ai2",
+    "MAN-JJ-gsm-ai1"
    ],
    "f": "photos/place-gsm.jpg",
    "cr": "이강철, CC BY-SA 4.0, 위키미디어 공용"
@@ -2576,6 +2598,316 @@
    "u": "https://m.aquaplanet.co.kr/gwanggyo/index.do",
    "ids": [
     "MAN-RS-aq-gwanggyo"
+   ]
+  },
+  {
+   "id": "jj-acc",
+   "n": "ACC 어린이문화원",
+   "k": "어린이 문화센터",
+   "r": "광주·전남",
+   "c": "광주 동구",
+   "d": "아시아를 몸으로 겪는 체험관과 아기 전용 놀이터가 함께 있다.",
+   "u": "https://www.accf.or.kr/main/product/detail/ko/1",
+   "ids": [
+    "MAN-JJ-acc-museum",
+    "MAN-JJ-acc-toddler",
+    "MAN-JJ-acc-scent",
+    "MAN-JJ-acc-lantern",
+    "MAN-JJ-acc-bread",
+    "MAN-JJ-acc-body",
+    "MAN-JJ-acc-calendar",
+    "MAN-JJ-acc-camp",
+    "MAN-JJ-acc-belly",
+    "MAN-JJ-acc-wood",
+    "MAN-JJ-acc-block",
+    "MAN-JJ-acc-ukulele"
+   ]
+  },
+  {
+   "id": "jj-scjw",
+   "n": "순천만잡월드",
+   "k": "어린이 문화센터",
+   "r": "광주·전남",
+   "c": "순천",
+   "d": "아이가 소방관과 로봇 공학자, 케이팝 가수가 되어 본다.",
+   "u": "https://www.scjw.or.kr/",
+   "ids": [
+    "MAN-JJ-jobworld-santa",
+    "MAN-JJ-jobworld"
+   ]
+  },
+  {
+   "id": "jj-mmsm",
+   "n": "목포어린이바다과학관",
+   "k": "과학관·박물관",
+   "r": "광주·전남",
+   "c": "목포",
+   "d": "바닷속 과학을 만지고 타며 배우는 어린이 전용 과학관이다.",
+   "u": "https://mmsm.mokpo.go.kr/",
+   "ids": [
+    "MAN-JJ-mmsm-xmas",
+    "MAN-JJ-mmsm"
+   ]
+  },
+  {
+   "id": "jj-mnhm",
+   "n": "목포자연사박물관",
+   "k": "과학관·박물관",
+   "r": "광주·전남",
+   "c": "목포",
+   "d": "공룡과 바다 생물을 한자리에서 만난다.",
+   "u": "https://museum.mokpo.go.kr/",
+   "ids": [
+    "MAN-JJ-mnhm-xmas",
+    "MAN-JJ-mnhm"
+   ]
+  },
+  {
+   "id": "jj-gjnm",
+   "n": "국립광주박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "광주·전남",
+   "c": "광주 북구",
+   "d": "유물을 놀이로 만나고, 아기는 유아도담뜰에서 논다.",
+   "u": "https://gwangju.museum.go.kr/child/index.do",
+   "ids": [
+    "MAN-JJ-gjnm-kids"
+   ]
+  },
+  {
+   "id": "jj-garden",
+   "n": "순천만국가정원",
+   "k": "놀이공원",
+   "r": "광주·전남",
+   "c": "순천",
+   "d": "대형 트리와 하늘을 달리는 스카이큐브, 놀이터가 있는 정원이다.",
+   "u": "https://scbay.suncheon.go.kr/garden/0016/",
+   "ids": [
+    "MAN-JJ-garden",
+    "MAN-JJ-garden-magic"
+   ]
+  },
+  {
+   "id": "jj-gokseong",
+   "n": "섬진강기차마을",
+   "k": "놀이공원",
+   "r": "광주·전남",
+   "c": "곡성",
+   "d": "기차와 레일바이크를 타고 도깨비 전시와 동물농장을 돈다.",
+   "u": "https://www.gokseong.go.kr/tour/tourist/region?idx=53&mode=view",
+   "ids": [
+    "MAN-JJ-gokseong"
+   ]
+  },
+  {
+   "id": "jj-ymms",
+   "n": "국립여수해양기상과학관",
+   "k": "과학관·박물관",
+   "r": "광주·전남",
+   "c": "여수",
+   "d": "눈과 비, 태풍의 원리를 실험으로 배운다.",
+   "u": "https://science.kma.go.kr/yeosu/",
+   "ids": [
+    "MAN-JJ-ymms-xmas",
+    "MAN-JJ-ymms-snow",
+    "MAN-JJ-ymms-jet",
+    "MAN-JJ-ymms"
+   ]
+  },
+  {
+   "id": "jj-fishsci",
+   "n": "전남 해양수산과학관",
+   "k": "과학관·박물관",
+   "r": "광주·전남",
+   "c": "여수",
+   "d": "물고기에게 먹이를 주고 닥터피시에 손을 담그는 체험 수족관이다.",
+   "u": "https://jgmfsm.jeonnam-gwangju.go.kr/",
+   "ids": [
+    "MAN-JJ-fishsci"
+   ]
+  },
+  {
+   "id": "jj-jnm",
+   "n": "국립전주박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "전북",
+   "c": "전주",
+   "d": "참방참방 놀이터와 선비의 방에서 무료로 논다.",
+   "u": "https://jeonju.museum.go.kr/kids/",
+   "ids": [
+    "MAN-JJ-jnm-kids",
+    "MAN-JJ-jnm-play"
+   ]
+  },
+  {
+   "id": "jj-dino",
+   "n": "익산 다이노키즈월드",
+   "k": "겨울 놀이터",
+   "r": "전북",
+   "c": "익산",
+   "d": "공룡 실내 놀이터와 높은 미끄럼틀 탑이 있다.",
+   "u": "https://www.iksan.go.kr/dino",
+   "ids": [
+    "MAN-JJ-dino",
+    "MAN-JJ-dino-slide"
+   ]
+  },
+  {
+   "id": "jj-jewel",
+   "n": "익산 보석박물관",
+   "k": "과학관·박물관",
+   "r": "전북",
+   "c": "익산",
+   "d": "반짝이는 보석을 보고 팔찌와 카드를 만든다.",
+   "u": "https://www.jewelmuseum.go.kr/",
+   "ids": [
+    "MAN-JJ-jewel-xmas",
+    "MAN-JJ-jewel-sheep"
+   ]
+  },
+  {
+   "id": "jj-sangha",
+   "n": "상하농원",
+   "k": "놀이공원",
+   "r": "전북",
+   "c": "고창",
+   "d": "젖소와 양을 만나고 소시지와 치즈를 만드는 농장이다.",
+   "u": "https://www.sanghafarm.co.kr/",
+   "ids": [
+    "MAN-JJ-sangha"
+   ]
+  },
+  {
+   "id": "jj-namwon",
+   "n": "남원항공우주천문대",
+   "k": "과학관·박물관",
+   "r": "전북",
+   "c": "남원",
+   "d": "낮에는 비행기, 밤에는 별을 본다.",
+   "u": "https://www.namwon.go.kr/tour/index.do?menuUid=ff8080818e5f3f48018e60261c5a016c",
+   "ids": [
+    "MAN-JJ-namwon-star"
+   ]
+  },
+  {
+   "id": "jj-tkd",
+   "n": "무주 태권도원",
+   "k": "어린이 문화센터",
+   "r": "전북",
+   "c": "무주",
+   "d": "태권도 시범을 보고 발차기를 배워 본다.",
+   "u": "https://www.tpf.or.kr/t1/contents/tkdprogram1_2.do",
+   "ids": [
+    "MAN-JJ-tkd"
+   ]
+  },
+  {
+   "id": "jj-jam",
+   "n": "제주항공우주박물관",
+   "k": "과학관·박물관",
+   "r": "제주",
+   "c": "서귀포",
+   "d": "진짜 비행기를 보고, 만 7세 이하는 아이잼스페이스에서 논다.",
+   "u": "https://www.jdc-jam.com/",
+   "ids": [
+    "MAN-JJ-jam-xmas",
+    "MAN-JJ-jam",
+    "MAN-JJ-jam-crab",
+    "MAN-JJ-jam-kaleido",
+    "MAN-JJ-jam-heli",
+    "MAN-JJ-jam-lamp"
+   ]
+  },
+  {
+   "id": "jj-jejunm",
+   "n": "국립제주박물관 어린이박물관",
+   "k": "과학관·박물관",
+   "r": "제주",
+   "c": "제주",
+   "d": "제주의 섬과 바다 이야기를 무료로 만지고 논다.",
+   "u": "https://jeju.museum.go.kr/html/kr/sub06/sub06_0601.html",
+   "ids": [
+    "MAN-JJ-jnm-hello"
+   ]
+  },
+  {
+   "id": "jj-snoopy",
+   "n": "스누피가든",
+   "k": "놀이공원",
+   "r": "제주",
+   "c": "제주",
+   "d": "스누피와 친구들을 만나는 실내 전시와 야외 정원이다.",
+   "u": "https://www.snoopygarden.com/",
+   "ids": [
+    "MAN-JJ-snoopy"
+   ]
+  },
+  {
+   "id": "jj-ecoland",
+   "n": "에코랜드 테마파크",
+   "k": "놀이공원",
+   "r": "제주",
+   "c": "제주",
+   "d": "산타 기차를 타고 숲을 돌며 겨울 서커스를 본다.",
+   "u": "https://www.ecolandjeju.co.kr/",
+   "ids": [
+    "MAN-JJ-ecoland"
+   ]
+  },
+  {
+   "id": "jj-arte",
+   "n": "아르떼뮤지엄 제주",
+   "k": "놀이공원",
+   "r": "제주",
+   "c": "제주",
+   "d": "파도와 별이 쏟아지는 빛의 전시관이다.",
+   "u": "https://artemuseum.com/jeju",
+   "ids": [
+    "MAN-JJ-arte"
+   ]
+  },
+  {
+   "id": "jj-citrus",
+   "n": "서귀포 감귤박물관",
+   "k": "과학관·박물관",
+   "r": "제주",
+   "c": "서귀포",
+   "d": "감귤을 배우고 특별전을 800원에 본다.",
+   "u": "https://culture.seogwipo.go.kr/citrus/index.htm",
+   "ids": [
+    "MAN-JJ-citrus"
+   ]
+  },
+  {
+   "id": "jj-jejulib",
+   "n": "제주 공공도서관",
+   "k": "도서관",
+   "r": "제주",
+   "c": "제주",
+   "d": "겨울방학 독서교실을 도서관마다 무료로 연다.",
+   "u": "https://www.jeju.go.kr/lib/index.htm",
+   "ids": [
+    "MAN-JJ-lib-smb",
+    "MAN-JJ-lib-gj",
+    "MAN-JJ-lib-ss",
+    "MAN-JJ-lib-jc",
+    "MAN-JJ-lib-ps-eng",
+    "MAN-JJ-lib-ps",
+    "MAN-JJ-lib-hk",
+    "MAN-JJ-lib-jc-poem"
+   ]
+  },
+  {
+   "id": "jj-jejukids",
+   "n": "제주유아교육진흥원",
+   "k": "어린이 문화센터",
+   "r": "제주",
+   "c": "서귀포",
+   "d": "토요일마다 가족이 함께 노는 유아 체험 시설이다.",
+   "u": "https://org.jje.go.kr/jjeExperience/list.jje?menuCd=DOM_000000501001000000",
+   "ids": [
+    "MAN-JJ-kids-sat1",
+    "MAN-JJ-kids-sat3"
    ]
   }
  ]
