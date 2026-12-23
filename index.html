@@ -484,7 +484,7 @@ const AFTER_G={'공연':{acts:['가장 기억에 남는 장면을 그림 한 장
 function afterOf(e){if(e.kind!=='관람')return null;const t=(e.raw||e.n||'');const hit=AFTER.find(([re])=>re.test(t));const base=hit?hit[1]:AFTER_G[e.g];if(!base)return null;
  const g=AFTER_G[e.g]||AFTER_G['공연'];return {acts:[...base.acts,...(hit?g.acts.slice(0,1):[])].slice(0,3),vids:base.vids}}
 function afterHtml(e){const a=afterOf(e);if(!a)return '';const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
- return `<div class="aft"><h4>다녀와서 해 보기</h4><ul>${a.acts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${a.vids.length?`<p class="vh">유튜브에서 같이 찾아보기</p><div class="vl">${a.vids.map(q=>`<a href="${yt(q)}" target="_blank" rel="noopener">▶ ${esc(q)}</a>`).join('')}</div><p class="vn">검색 결과는 유튜브에서 보여 줍니다. 아이와 볼 때는 보호자가 먼저 골라 주세요.</p>`:''}<a class="wb" href="pages/workbook.html?t=${encodeURIComponent(e.n)}" target="_blank" rel="noopener">공연 활동지 인쇄하기 →</a></div>`}
+ return `<div class="aft"><h4>다녀와서 해 보기</h4><ul>${a.acts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${a.vids.length?`<p class="vh">유튜브에서 같이 찾아보기</p><div class="vl">${a.vids.map(q=>`<a href="${yt(q)}" target="_blank" rel="noopener">▶ ${esc(q)}</a>`).join('')}</div><p class="vn">검색 결과는 유튜브에서 보여 줍니다. 아이와 볼 때는 보호자가 먼저 골라 주세요.</p>`:''}<a class="wb" href="pages/workbook.html?${esc(new URLSearchParams({t:e.n,v:e.v||'',g:e.g,p:/^(posters|photos)\//.test(e.img||'')?e.img:'',e:e.id}))}">${e.g==='전시'?'전시':'공연'} 활동지 인쇄하기 →</a></div>`}
 
 const yOf=s=>(s||'').slice(0,4),issY=()=>yOf(D&&D.date);
 const mdy=s=>s?(yOf(s)!==issY()?yOf(s)+'.':'')+md(s):'';
