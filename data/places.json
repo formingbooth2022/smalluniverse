@@ -2277,7 +2277,9 @@
    "u": "https://www.high1.com/ski/contents.do?key=2718",
    "ids": [
     "MAN-RS-high1"
-   ]
+   ],
+   "f": "photos/place-high1.jpg",
+   "cr": "하이원리조트(2025년) | CC0, 위키미디어 공용"
   },
   {
    "id": "rs-daecheon",
@@ -2448,7 +2450,9 @@
    "u": "https://www.yongpyong.co.kr/kor/convenience/leports/kidsLeisure.do",
    "ids": [
     "MAN-RS-yongpyong"
-   ]
+   ],
+   "f": "photos/place-yongpyong.jpg",
+   "cr": "용평 스키장(2012년) | 사진: Mkckim, CC BY-SA 3.0, 위키미디어 공용"
   },
   {
    "id": "rs-alpensia",
@@ -2460,7 +2464,9 @@
    "u": "https://www.alpensia.com/ski/sled.do",
    "ids": [
     "MAN-RS-alpensia"
-   ]
+   ],
+   "f": "photos/place-alpensia.jpg",
+   "cr": "알펜시아 슬라이딩센터(2017년) | 사진: 대한민국 정부, CC BY-SA 2.0, 위키미디어 공용"
   },
   {
    "id": "rs-sanjeong",
@@ -2544,7 +2550,9 @@
    "u": "https://m.aquaplanet.co.kr/yeosu/index.do",
    "ids": [
     "MAN-RS-aq-yeosu"
-   ]
+   ],
+   "f": "photos/place-aqyeosu.jpg",
+   "cr": "아쿠아플라넷 여수(2017년) | 사진: Altostratus, CC BY-SA 4.0, 위키미디어 공용"
   },
   {
    "id": "rs-aq-jeju",
