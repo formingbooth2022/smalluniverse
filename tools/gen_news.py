@@ -27,6 +27,13 @@ def when(e):
     return ' · '.join(x for x in (d, ', '.join(e.get('t') or [])) if x)
 
 
+def fee(p):
+    """카드에는 가장 낮은 요금만 적는다. '성인 15,000원 / 유아 5,000원'처럼 길면 칸이 깨진다."""
+    p = p or ''
+    n = sorted(int(x.replace(',', '')) for x in re.findall(r'([\d,]{3,})\s*원', p))
+    return p if len(p) <= 12 or not n else f'{n[0]:,}원' + ('~' if n[-1] > n[0] else '')
+
+
 def card(i, cls='ecard'):
     e = ev.get(i)
     if not e:
@@ -36,7 +43,7 @@ def card(i, cls='ecard'):
     v = re.sub(r'\s*\(.*$', '', e.get('v') or '')
     c = e.get('c') or e.get('r') or ''
     pl = v if v.startswith(c) else f'{c} {v}'
-    ch = ''.join(f'<i>{E(x)}</i>' for x in (e.get('a'), f"{e['len']}분" if e.get('len') else '', e.get('p')) if x)
+    ch = ''.join(f'<i>{E(x)}</i>' for x in (e.get('a'), f"{e['len']}분" if e.get('len') else '', fee(e.get('p'))) if x)
     im = f'<img src="../{E(p)}" alt="{E(e["n"])} 포스터" loading="lazy">' if p else f'<span class="syml">{E((e.get("g") or "").split("·")[0])}</span>'
     return (f'<a class="{cls}" href="../index.html#e={E(i)}"><span class="eimg">{im}</span><span class="etx"><b>{E(e["n"])}</b>'
             f'<span class="ewh">{E(when(e))}</span><span class="epl">{E(pl)}</span><span class="ech">{ch}</span></span></a>')
@@ -81,7 +88,7 @@ def body(a):
 
 CSS = ('<style id="nv2">:root{--m:#5c5a55;--hi:#A94409}.kick,.by,figcaption,.list small,.box h3{font-family:inherit!important;font-size:14px!important}'
        '.top nav a{font-size:15.5px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}.egrid{margin:18px 0 26px}.ecard .syml{font-weight:900;font-size:14px;text-align:center}'
-       '.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}b,h1,h2,h3,p,li,a{overflow-wrap:anywhere}header.top nav{white-space:nowrap}.wm{white-space:nowrap}@media(max-width:374px){header.top{gap:6px!important;padding:0 12px!important}.top nav a{font-size:13.5px!important;margin-left:8px!important}}'
+       ':root{--exr:99px;--exh:#A94409}.ecard .ewh,.ecard .epl,.ecard .ech i{font-size:14px!important}.ecard .ech i{border-radius:12px;padding:3px 10px;line-height:1.45}.list .syml{font-weight:900;font-size:15px}footer{font-size:14px}h2.rg{font-size:22px}b,h1,h2,h3,p,li,a{overflow-wrap:anywhere}header.top nav{white-space:nowrap}.wm{white-space:nowrap}@media(max-width:374px){header.top{gap:6px!important;padding:0 12px!important}.top nav a{font-size:13.5px!important;margin-left:8px!important}}'
        '.pho img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}.next{margin:44px 0 0;border-top:3px solid var(--k);padding-top:16px}.next h3{font-size:19px;font-weight:900;margin:0 0 10px}.next .n{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #0002;color:var(--k);text-decoration:none;font-weight:800;line-height:1.45}.next .n:hover{color:var(--hi)}.next .n img,.next .n i{width:72px;aspect-ratio:3/4;object-fit:cover;background:#f4efe4;display:block}.next small{display:block;font-size:14px;color:var(--hi)}'
        '.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--k);color:var(--k);font-weight:800;text-decoration:none}.bt a:first-child{background:var(--k);color:#fff}</style>')
 NAV = '<nav><a href="../index.html#all">찾기</a><a href="../index.html#all?c=apply">신청 받는 곳</a><a href="../news/index.html">기사</a><a href="../about.html">소개</a></nav></header>'
@@ -107,7 +114,7 @@ def page(a, src):
     art = (f'<main><article><p class="kick">{no} · {E(a["s"])}{" · 임시 기사" if TMP.match(a["t"]) else ""}</p><h1>{E(TMP.sub("", a["t"]))}</h1>\n<p class="dek">{E(a["d"])}</p>'
            f'<p class="by">글 작은 우주 편집부 · AI 초안, 편집부 검토 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{body(a)}{fix}'
            f'<div class="box"><h3>자료</h3><ol>{src_}</ol></div>'
-           '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수한다.</p></div>' + rel + '</article></main>')
+           '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수합니다.</p></div>' + rel + '</article></main>')
     return s[:s.index('<main>')] + art + s[s.index('</main>') + 7:]
 
 
@@ -130,6 +137,8 @@ for d in ('news', 'pages'):
             p = f'{d}/{f}'
             s = re.sub(r'<style id="nv2">.*?</style>', '', open(p).read(), flags=re.S)
             s = re.sub(r'<nav><a href=.*?</nav></header>', NAV, s, count=1, flags=re.S)
+            if f != 'workbook.html' and 'exit.js' not in s:
+                s = s.replace('</head>', '<script src="/exit.js?v=1" defer></script></head>', 1)
             open(p, 'w').write(s.replace('</head>', CSS + '</head>', 1))
 if miss:
     sys.exit('행사 목록에 없는 id: ' + ', '.join(miss))
