@@ -3063,6 +3063,50 @@
     "MAN-JJ-kids-sat1",
     "MAN-JJ-kids-sat3"
    ]
+  },
+  {
+   "id": "art-sadari",
+   "n": "사다리연극놀이연구소",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울 종로구",
+   "d": "25년 동안 어린이 연극놀이를 가르쳐 온 연구소다.",
+   "u": "https://www.instagram.com/playsadari/",
+   "ids": [
+    "MAN-ART-sadari-kid",
+    "MAN-ART-sadari-low",
+    "MAN-ART-sadari-high"
+   ]
+  },
+  {
+   "id": "art-hellomuseum",
+   "n": "헬로우뮤지움",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울 성동구",
+   "d": "2007년에 문을 연 어린이 미술관이다. 전시를 보고 만들기까지 한다. 일·월요일은 쉰다.",
+   "u": "https://hellomuseum.com/",
+   "ids": []
+  },
+  {
+   "id": "art-archschool",
+   "n": "건축학교(정림건축문화재단)",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울",
+   "d": "2012년부터 6세 이상 어린이에게 건축을 가르친다. 봄과 가을에 초등 수업이 열린다.",
+   "u": "https://www.archschool.org/",
+   "ids": []
+  },
+  {
+   "id": "art-moya-gd",
+   "n": "어린이작업실 모야(강동중앙도서관)",
+   "k": "예술교육",
+   "r": "서울",
+   "c": "서울 강동구",
+   "d": "초등학생이 여러 재료와 공구로 만들고 싶은 것을 만드는 작업실이다. 예약하고 간다.",
+   "u": "https://www.gdlibrary.or.kr/ja/menu/717/content",
+   "ids": []
   }
  ]
 }
