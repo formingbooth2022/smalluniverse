@@ -133,7 +133,7 @@ TR = json.load(open('data/trends.json'))['items'] if os.path.exists('data/trends
 
 def key_box(a):
     """긴 기사 앞의 요점. 기사 JSON의 k: [[이름, 한 줄], ...]"""
-    return '<section class="k3"><h3>먼저 읽는 요점</h3><dl>' + ''.join(f'<dt>{E(x)}</dt><dd>{E(y)}</dd>' for x, y in a['k']) + '</dl></section>' if a.get('k') else ''
+    return '<section class="k3"><h3>알고 가면 더 재미있어요</h3><dl>' + ''.join(f'<dt>{E(x)}</dt><dd>{E(y)}</dd>' for x, y in a['k']) + '</dl></section>' if a.get('k') else ''
 
 
 def q_box(a):
@@ -141,7 +141,7 @@ def q_box(a):
     if not a.get('q'):
         return ''
     h, _, q = a['q'].rpartition(': ')
-    return f'<aside class="qb"><small>{E(h or "보러 가기 전에")}</small><b>{E(q)}</b></aside>'
+    return f'<aside class="qb"><small>{E(h or "다녀와서 이야기해 볼까요")}</small><b>{E(q)}</b></aside>'
 
 
 def trend_box(a):
