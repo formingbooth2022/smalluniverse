@@ -180,7 +180,7 @@ def page(a, src):
                   + f'<span><small>{E(x["s"])}</small>{E(TMP.sub("", x["t"]))}</span></a>' for x in more[:4])
     rel = f'<nav class="next" aria-label="이어서 읽을 기사"><h3>이어서 읽을 기사</h3>{rel}<div class="bt"><a href="../index.html">메인으로</a><a href="index.html">기사 모두 보기</a><a href="../index.html#all">갈 곳 찾기</a></div></nav>'
     art = (f'<main><article><p class="kick">{no} · {E(a["s"])}{" · 임시 기사" if TMP.match(a["t"]) else ""}</p><h1>{E(TMP.sub("", a["t"]))}</h1>\n<p class="dek">{E(a["d"])}</p>'
-           f'<p class="by">글 작은 우주 편집부 · AI 초안, 편집부 검토 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{key_box(a)}{body(a)}{q_box(a)}{trend_box(a)}{fix}'
+           f'<p class="by">글 작은 우주 편집부 · 입력 {E(a["at"])}{" · 수정 " + E(a["up"]) if a.get("up") else ""}</p>\n{fig}{key_box(a)}{body(a)}{q_box(a)}{trend_box(a)}{fix}'
            f'<div class="box"><h3>자료</h3><ol>{src_}</ol></div>'
            '<div class="box"><h3>정정·반론</h3><p>사실과 다른 내용은 <a href="../pages/correction.html">정정·반론 보도 절차</a>에 따라 접수합니다.</p></div>' + rel + '</article></main>')
     return s[:s.index('<main>')] + art + s[s.index('</main>') + 7:]
