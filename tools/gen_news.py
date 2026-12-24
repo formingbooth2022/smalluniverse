@@ -3,6 +3,8 @@
 사용: python3 tools/gen_news.py No.02   (저장소 맨 위에서 실행)
 본문에 [[행사 id]]만 적은 줄은 그 행사의 포스터 카드가 된다."""
 import html, json, os, re, sys
+import doubt
+doubt.gate('data')
 E = lambda s: html.escape(str(s or ''))
 no = sys.argv[1]
 D = json.load(open(f'data/{no}.json'))

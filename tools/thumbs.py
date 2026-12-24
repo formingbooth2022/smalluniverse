@@ -4,6 +4,8 @@
 import io, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
+import doubt
+doubt.gate('data')
 os.makedirs('thumbs', exist_ok=True)
 
 
