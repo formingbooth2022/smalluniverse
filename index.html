@@ -344,6 +344,9 @@ footer a{text-decoration:underline}
 <div class="sec" id="exs"><h2>아이와 볼 전시</h2><p><a href="#all?g=전시">전시 모두 보기 →</a></p></div>
 <div class="exl" id="exl"></div>
 
+<div class="sec" id="fes"><h2>겨울 축제·행사</h2><p><a href="#all?g=축제·행사">모두 보기 →</a></p></div>
+<div class="exl" id="fsl"></div>
+
 <div class="sec" id="apply"><h2>지금 신청 받는 곳</h2><p><a href="#all?c=apply">모두 보기 →</a></p></div>
 <div class="apl" id="apl"></div>
 
@@ -647,8 +650,15 @@ const isLast=e=>{const s=D.date,u=new Date(Date.parse(s+'T00:00:00Z')+864e5).toI
 const CT={free:e=>e.free||e.pm===0,cheap:e=>e.free||(e.pm!=null&&e.pm<=10000),sat:e=>WHEN&&WHEN!=='we'?!!onDate(e,satOf(wDays(WHEN)[0])):onSat(e),last:isLast,apply:e=>e.kind==='참여·모집'};
 /* 메인 전시 칸: 두 달 안에 문을 연 기획전을 앞에, 최근에 연 순서로 */
 function drawEx(){const ago=new Date(Date.now()-60*864e5).toISOString().slice(0,10),old=e=>!e.sd||e.sd<ago||!e.ed;
- const L=ALL.filter(e=>e.g==='전시'&&e.kind==='관람'&&e.ed&&e.ed!==e.sd&&!/체험|행사|상영|강연/.test(e.n)&&(!age||e.ages.includes(age))&&inReg(e)).sort((x,y)=>old(x)-old(y)||/원/.test(y.p||'')-/원/.test(x.p||'')||y.sd.localeCompare(x.sd)).sort((x,y)=>(PH[y.id]?2:y.img?1:0)-(PH[x.id]?2:x.img?1:0)).slice(0,9);if(L.length&&!PH[L[0].id])L.length=Math.min(8,L.length);
- document.getElementById('exs').hidden=!L.length;document.getElementById('exl').innerHTML=L.map((e,i)=>{const h=PH[e.id];return `<button type="button" data-e="${esc(e.id)}"${h&&!i?' class="x2"':''}><span class="exi" style="--tc:${tint(i)}"${h&&h.length>1?` data-cy="${esc(JSON.stringify(h.map(x=>x.f)))}"`:''}>${h||e.img?`<img src="${esc(h?h[0].f:e.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}${svgI(exIcon(e))}</span><i>${esc(mdy(e.ed))}까지</i><b>${esc(e.n)}</b><small>${esc([place(e),won(e)].filter(Boolean).join(' · '))}</small>${h?`<em>사진 ${esc(crs(h))}</em>`:''}</button>`}).join('')}
+ const L=ALL.filter(e=>e.g==='전시'&&e.kind==='관람'&&e.ed&&e.ed!==e.sd&&!/체험|행사|상영|강연/.test(e.n)&&(!age||e.ages.includes(age))&&inReg(e)).sort((x,y)=>old(x)-old(y)||/원/.test(y.p||'')-/원/.test(x.p||'')||y.sd.localeCompare(x.sd)).sort((x,y)=>exSc(y)-exSc(x)).slice(0,61);drawFes();
+ document.getElementById('exs').hidden=!L.length;document.getElementById('exl').innerHTML=L.map(exCard).join('')}
+/* 직접 찍은 사진, 포스터, 참고 사진 순서로 앞에 둔다 */
+const exSc=e=>{const h=PH[e.id];return h&&!/^참고 사진/.test(h[0].cr)?3:(e.img?2:h?1:0)+(e.ages.includes('a1')?.5:0)};
+/* 메인 축제 칸: 이번 주말에 여는 것을 끝나는 순서로, 그다음 곧 여는 것을 여는 순서로. 지난 것은 뺀다 */
+function drawFes(){const lim=new Date(Date.parse(D.date+'T00:00:00Z')+45*864e5).toISOString().slice(0,10),end=new Date(Date.parse(D.date+'T00:00:00Z')+864e5).toISOString().slice(0,10),soon=e=>e.sd>end;
+ const L=ALL.filter(e=>e.g==='축제·행사'&&!PAST(e)&&e.sd&&e.sd<=lim&&(PH[e.id]||e.img)&&(!age||e.ages.includes(age))&&inReg(e)).sort((x,y)=>soon(x)-soon(y)||(soon(x)?x.sd.localeCompare(y.sd):(x.ed||'9').localeCompare(y.ed||'9')));const big=e=>PH[e.id]&&!soon(e)&&PH[e.id][0].w>PH[e.id][0].h,f=L.findIndex(e=>big(e)&&/한국관광공사/.test(PH[e.id][0].cr)),k=f<0?L.findIndex(e=>big(e)&&!/^참고 사진/.test(PH[e.id][0].cr)):f;if(k>0)L.unshift(...L.splice(k,1));
+ document.getElementById('fes').hidden=!L.length;document.getElementById('fsl').innerHTML=L.map(exCard).join('')}
+const exCard=(e,i)=>{const h=PH[e.id],up=e.sd>D.date;return `<button type="button" data-e="${esc(e.id)}"${h&&!i?' class="x2"':''}><span class="exi" style="--tc:${tint(i)}"${h&&h.length>1?` data-cy="${esc(JSON.stringify(h.map(x=>x.f)))}"`:''}>${h||e.img?`<img src="${esc(h?h[0].f:e.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}${svgI(exIcon(e))}</span><i>${esc(up&&e.g!=='전시'?(e.sd===e.ed?mdy(e.sd):period(e)):mdy(e.ed||e.sd)+'까지')}</i><b>${esc(e.n)}</b><small>${esc([place(e),won(e)].filter(Boolean).join(' · '))}</small>${h?`<em>사진 ${esc(crs(h))}</em>`:''}</button>`};
 const exIcon=e=>{const t=e.n;return /공룡|화석|과학|로봇|안데르센|자석/.test(t)?'rocket':/책|앨리스|동화/.test(t)?'book':/해리포터|호그와트|마법/.test(t)?'hat':/별|밤/.test(t)?'moon':/바다|상어|해양/.test(t)?'wave':/날개|종이/.test(t)?'kite':/양/.test(t)?'star':'palette'};
 /* 찾기의 '언제': ''(전체 기간), we(이번 주말), w1~w5(다음 주말부터), 날짜 */
 const adD=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),dw=s=>new Date(s+'T00:00:00Z').getUTCDay(),satOf=s=>adD(s,dw(s)?6-dw(s):-1);
@@ -824,11 +834,11 @@ window.__meDraw=draw;draw();window.__route&&window.__route()}catch(err){console.
 
 <script>
 /* 긴 목록 접기: 보이는 항목 n개까지만, 나머지는 '더 보기' */
-(function(){const CL=[['apl',8,'신청 프로그램'],['grid',8,'추천']];
-function clamp(id,n,lab){const el=document.getElementById(id);if(!el)return;let b=document.getElementById(id+'More');
+(function(){const CL=[['apl',8,'신청 프로그램'],['grid',8,'추천'],['exl',12,'전시'],['fsl',12,'축제·행사']];
+function clamp(id,n,lab){const el=document.getElementById(id);if(!el)return;if(n===12&&el.querySelector('.x2'))n=13;let b=document.getElementById(id+'More');
  const kids=[...el.children].filter(k=>!k.hidden&&!k.classList.contains('empty'));const lim=+(el.dataset.lim||n);
  kids.forEach((k,i)=>k.classList.toggle('clx',i>=lim));const rest=kids.length-lim;
- if(rest>0){if(!b){b=document.createElement('button');b.type='button';b.id=id+'More';b.className='clmore';b.onclick=()=>{el.dataset.lim=lim+(+b.dataset.step);clamp(id,n,lab)};el.after(b)}b.dataset.step=Math.max(n,12);b.hidden=false;b.textContent=`${Math.min(rest,Math.max(n,12))}개 더 보기 · 남은 ${rest}개`}else if(b)b.hidden=true}
+ if(rest>0){if(!b){b=document.createElement('button');b.type='button';b.id=id+'More';b.className='clmore';b.onclick=()=>{el.dataset.lim=lim+(+b.dataset.step);clamp(id,n,lab)};el.after(b)}b.dataset.step=12;b.hidden=false;b.textContent=`${Math.min(rest,12)}개 더 보기 · 남은 ${rest}개`}else if(b)b.hidden=true}
 function all(){CL.forEach(c=>clamp(...c))}
 let t;const mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{mo.disconnect();all();obs()},60)});
 function obs(){CL.forEach(([id])=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:false,attributes:true,attributeFilter:['hidden','style'],subtree:true})})}
