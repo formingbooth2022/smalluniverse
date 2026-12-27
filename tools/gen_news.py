@@ -33,6 +33,8 @@ def when(e):
 def fee(p):
     """카드에는 가장 낮은 요금만 적는다. '성인 15,000원 / 유아 5,000원'처럼 길면 칸이 깨진다."""
     p = p or ''
+    if p.startswith('무료 ('):
+        return '무료'  # 괄호 안은 곁들이 체험 값이다
     n = sorted(int(x.replace(',', '')) for x in re.findall(r'([\d,]{3,})\s*원', p))
     return p if len(p) <= 12 or not n else f'{n[0]:,}원' + ('~' if n[-1] > n[0] else '')
 
