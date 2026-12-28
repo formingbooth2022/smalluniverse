@@ -133,6 +133,24 @@ base = open(f'news/{no}-cover.html').read()
 TR = json.load(open('data/trends.json'))['items'] if os.path.exists('data/trends.json') else []
 
 
+def trend_images():
+    """첫 화면 '요즘 흐름'은 흐름마다 큰 사진(img)이 하나씩 있어야 하고 서로 겹치면 안 된다"""
+    p = 'data/trends.json'
+    if not os.path.exists(p):
+        return
+    seen = {}
+    for t in json.load(open(p))['items']:
+        g = t.get('img')
+        if not g or not os.path.exists(g):
+            sys.exit(f'흐름 사진 없음: {t["t"]}. data/trends.json의 img에 가로로 넓은 사진 경로를 적는다.')
+        if g in seen:
+            sys.exit(f'흐름 사진 겹침: {t["t"]} / {seen[g]}. 서로 다른 사진을 쓴다.')
+        seen[g] = t['t']
+
+
+trend_images()
+
+
 def key_box(a):
     """긴 기사 앞의 요점. 기사 JSON의 k: [[이름, 한 줄], ...]"""
     return '<section class="k3"><h3>알고 가면 더 재미있어요</h3><dl>' + ''.join(f'<dt>{E(x)}</dt><dd>{E(y)}</dd>' for x, y in a['k']) + '</dl></section>' if a.get('k') else ''
