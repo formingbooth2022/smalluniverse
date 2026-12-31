@@ -17,3 +17,6 @@
 - 활동지는 `pages/workbook.html`과 `pages/workbook.js`다. 한 장이 A4 크기 SVG 하나(단위 mm)이고, 공연용과 전시용 문구가 따로 있다. 주소 조건 `t`(이름) `v`(장소) `g`(전시) `p`(포스터) `e`(행사 id)는 행사 상세의 버튼이 붙인다. 고치면 인쇄가 한 장에 한 쪽인지 확인하고 `?v=` 숫자를 올린다. 제목 글꼴은 `fonts/Jua.woff2`(OFL).
 - 찾기는 이번 호 목록 뒤에 다음 번호의 `data/all_No.XX.json`을 없을 때까지 다섯 개까지 읽어 합친다(번호가 이어져야 한다). 번호 뒤 `@날짜`를 뗀 id가 같으면 같은 행사다. 주마다 다른 공연 시각은 `sat`별로 둔다.
 - '아기랑 볼 수 있는 공연 모음'은 `baby/index.html`이 `data/baby.json`을 읽어 그린다. 행사 목록을 새로 올릴 때 `python3 tools/gen_baby.py`를 돌리면 새 공연이 더해지고 끝난 공연이 빠진다. 주소 조건은 `/baby/#r=서울&a=0&m=2027-02`.
+
+## 별 로고
+- `star.svg`가 원본이다(2026-12-31부터 볼이 있는 통통한 별). 머리말 로고, about.html의 그림, 아이콘(`icon-*.png`, `apple-touch-icon.png`, `favicon-32.png`), `og.png`, `chat/` 그림이 모두 이 모양이다. 뾰족한 옛 별은 쓰지 않는다.

@@ -23,13 +23,13 @@ button,select,input{font:inherit;color:inherit}button{background:none;border:0;p
 .mono{font-family:var(--mono)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* 아이콘 */
-.ic{display:block;width:100%;height:100%;overflow:visible}.ic .t0{fill:var(--k)}.ic .t1{fill:var(--a)}.ic .t2{fill:var(--a2)}.ic .t3{fill:#fff}
+.ic{display:block;width:100%;height:100%;overflow:visible}.ic .t0{fill:var(--k)}.ic .t1{fill:var(--a)}.ic .t2{fill:var(--a2)}.ic .t3{fill:#fff}.ic .ts{fill:#EF7D3C;stroke:#EF7D3C;stroke-width:4;stroke-linejoin:round}.ic .tc{fill:#ff9d8a}
 .ic .l{fill:none!important;stroke:var(--k);stroke-width:4;stroke-linecap:round}
 .ic path{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
 .hv:hover .ic path{transform:rotate(calc((var(--n) - 1.5)*14deg)) translateY(calc(var(--n)*-6%))}
 /* 상단 */
 .nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;height:60px;padding:0 var(--px);background:#fff;border-bottom:1px solid var(--k)}
-.wm{font-size:22px;font-weight:900;letter-spacing:-.05em;margin-right:auto}.wm span{color:var(--a2)}
+.wm{font-size:22px;font-weight:900;letter-spacing:-.05em;margin-right:auto}.wm span{color:var(--a2)}.wm{white-space:nowrap}.wm img{width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:.22em}@media(max-width:350px){.wm img{display:none}}
 .mn{display:flex;gap:18px;font-size:14.5px;font-weight:700}.mn a:hover{color:var(--hi)}
 .mine{font-size:14px;font-weight:800;padding:8px 16px;background:var(--a2);color:var(--k);border-radius:999px}
 .tick{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--k);padding:8px var(--px);overflow:hidden}
@@ -311,7 +311,7 @@ footer a{text-decoration:underline}
 </style>
 <script src="/count.js?v=2" defer></script></head>
 <body>
-<header class="nav"><a class="wm" href="./">작은 우주<span>.</span></a>
+<header class="nav"><a class="wm" href="./"><img src="star.svg" alt="" width="30" height="30">작은 우주<span>.</span></a>
 <nav class="mn" aria-label="주 메뉴"><a href="#all" data-p="all">찾기</a><a href="#all?c=apply" data-p="apply">신청 받는 곳</a><a href="news/index.html">기사</a><a href="about.html">소개</a></nav>
 <a class="mine" href="#all?m=1">내 주말 <b>0</b></a></header>
 <main id="hm">
@@ -418,7 +418,7 @@ function meRegOptions(list,first){/* list: [{r,c,v}] -> select html */
 const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
 const S=(cx,cy,R,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1))}return 'M'+p.join('L')+'z'};
 const ICON={
-star:[[1,S(50,52,40,17)],[0,C(41,50,3)+C(59,50,3)],[0,'M42 62q8 6 16 0',1]],
+star:[['s',S(50,53,37,18.5)],[0,C(42.5,51,3)+C(57.5,51,3)],['c',C(37,58,3)+C(63,58,3)],[0,'M46 57q4 4.5 8 0',1]],
 snow:[[1,'M50 22a28 28 0 1 0 .1 0z'],[2,'M50 32v36M34 41l32 18M34 59l32-18',1],[2,'M44 35l6 6 6-6M44 65l6-6 6 6',1],[3,'M34 34c4-4 8-6 13-7',1]],
 balloon:[[1,'M50 10c18 0 28 14 28 28 0 18-16 30-28 34-12-4-28-16-28-34 0-14 10-28 28-28z'],[0,'M46 72h8l-2 6h-4z'],[0,'M50 78c-6 6 6 10 0 18',1],[3,'M36 30c2-6 6-9 10-10',1]],
 book:[[1,'M8 26c14-6 28-6 42 4v54c-14-10-28-10-42-4z'],[2,'M92 26c-14-6-28-6-42 4v54c14-10 28-10 42-4z'],[0,'M50 30v54',1],[3,'M18 40c8-2 16-2 24 2M18 52c8-2 16-2 24 2M58 42c8-4 16-4 24-2',1]],
